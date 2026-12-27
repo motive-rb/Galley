@@ -2,21 +2,13 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Galley
-  # The words of a text, as Filling and Leveling take them: pieces, each
-  # after the first with the space before it at its start.
+  # The words of a text, as Filling and Leveling take them.
   #
   # Private to Galley: a caller can't name it.
   module Words
     # What stands between whitespace in `text`, in order, each word after the
     # first with one space before it, however wide `measure` says it is. A text
-    # of whitespace alone has none.
-    def self.of: (String text, Measure _measure) -> Array[String]
-
-    # `piece` as it starts a line, without the space before it.
-    def self.start: (String piece) -> String
-
-    # The characters of `piece` as pieces, the first with the space before it.
-    # A letter and the marks that combine with it are one character.
-    def self.characters: (String piece) -> Array[String]
+    # of whitespace alone has one, which is empty.
+    def self.of: (String text, Measure _measure) -> Array[Piece]
   end
 end

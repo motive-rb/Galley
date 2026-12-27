@@ -106,7 +106,7 @@ module Galley
 
     private def broken: (String written, Measure measure) -> Array[String]
 
-    private def pieces: (String written, Measure measure) -> Array[String]
+    private def pieces: (String written, Measure measure) -> Array[Piece]
 
     private def measure: (Box space) -> Measure
   end

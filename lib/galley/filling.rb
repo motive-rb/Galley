@@ -7,7 +7,7 @@ module Galley
   class Filling < Data.define(:measure, :lines)
     def self.lines(pieces, measure) = pieces.reduce(new(measure, [])) { |filling, piece| filling.add(piece) }.lines
 
-    def add(piece) = with(lines: joins?(piece) ? [*before, joined(piece)] : [*lines, Words.start(piece)])
+    def add(piece) = with(lines: joins?(piece) ? [*before, joined(piece)] : [*lines, piece.string])
 
     private def joins?(piece) = lines.any? && measure.fits?(joined(piece))
 

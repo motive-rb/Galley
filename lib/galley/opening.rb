@@ -11,7 +11,7 @@ module Galley
 
     private_class_method def self.of(pieces, measure) = text(pieces).then { new(it, pieces.size, measure.width.call(it)) }
 
-    private_class_method def self.text(pieces) = Words.start(pieces.join)
+    private_class_method def self.text(pieces) = pieces.reduce(:+).string
 
     def stands?(room) = size == 1 || width <= room
 

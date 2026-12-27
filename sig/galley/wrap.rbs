@@ -40,7 +40,9 @@ module Galley
     # so that a line that continues another lines up with it.
     def hanging: (String line) -> Array[String]
 
-    private def filled: (Array[String] pieces) -> Array[String]
+    private def characters: (String line) -> Array[Piece]
+
+    private def filled: (Array[Piece] pieces) -> Array[String]
 
     private def measure: () -> Measure
   end

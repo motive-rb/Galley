@@ -5,11 +5,7 @@
 
 module Galley
   module Words
-    def self.of(text, _measure) = text.split.join(" ").split(/(?= )/)
-
-    def self.start(piece) = piece.delete_prefix(" ")
-
-    def self.characters(piece) = piece.each_grapheme_cluster.chunk_while { |before, _| before == " " }.map(&:join)
+    def self.of(text, _measure) = Piece.new("", text.split.join(" ")).words
   end
   private_constant :Words
 end

@@ -7,7 +7,7 @@ module Galley
   class Fixing < Data.define(:wrap)
     def self.wrong?(line, following) = line.size > 1 && torn?(line, following)
 
-    def self.kept(pieces) = pieces.chunk_while { |piece, following| torn?(piece, Words.start(following)) }.map(&:join)
+    def self.kept(pieces) = pieces.chunk_while { |piece, following| torn?(piece.string, following.string) }.map { it.reduce(:+) }
 
     private_class_method def self.torn?(line, following) = starts_wrong?(following) || ends_wrong?(line)
 

@@ -3,8 +3,6 @@
 
 module Galley
   # Lines being filled with pieces of text, each line with as many as fit it.
-  # A piece is what a line may not be broken inside, such as a word, and has
-  # the space before it at its start (Words).
   #
   # Private to Galley: a caller can't name it.
   class Filling < Data
@@ -13,7 +11,7 @@ module Galley
 
     # +pieces+ in lines, each line as many as fit after the first, which
     # starts a line whatever its width. No pieces make no lines.
-    def self.lines: (Array[String] pieces, Measure measure) -> Array[String]
+    def self.lines: (Array[Piece] pieces, Measure measure) -> Array[String]
 
     def initialize: (Measure measure, Array[String] lines) -> void
 
@@ -25,11 +23,11 @@ module Galley
 
     # The lines with +piece+ at the end of the last one, when it fits there,
     # or starting another, without the space before it.
-    def add: (String piece) -> Filling
+    def add: (Piece piece) -> Filling
 
-    private def joins?: (String piece) -> bool
+    private def joins?: (Piece piece) -> bool
 
-    private def joined: (String piece) -> String
+    private def joined: (Piece piece) -> String
 
     private def before: () -> Array[String]
   end

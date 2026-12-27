@@ -19,7 +19,7 @@ module Galley
 
     private def broken(written, measure) = WRAPS.fetch(wrap).lines(pieces(written, measure), measure)
 
-    private def pieces(written, measure) = WORDS.fetch(wide_words).of(written, measure).then { it.empty? ? [""] : it }
+    private def pieces(written, measure) = WORDS.fetch(wide_words).of(written, measure)
 
     private def measure(space) = Measure.new(Room.new(space).widest, -> (text) { font.width(text) })
   end

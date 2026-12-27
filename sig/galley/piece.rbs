@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # What a line may not be broken inside, such as a word, and the space between
+  # it and the piece before it. A line that is broken before a piece starts with
+  # its #string, and its #space is lost.
+  #
+  # Private to Galley: a caller can't name it.
+  class Piece < Data
+    # The piece `text`, with the whitespace it starts with as its space.
+    def self.after: (String text) -> Piece
+
+    # The piece `string`, after `space`.
+    def self.new: (String space, String string) -> instance
+
+    def initialize: (String space, String string) -> void
+
+    # The whitespace before the piece.
+    attr_reader space: String
+
+    # The piece without that space.
+    attr_reader string: String
+
+    # The words of the piece, each after the first with the whitespace before it
+    # as its space. A piece with an empty string is its only word.
+    def words: () -> Array[Piece]
+
+    # The characters of the piece, each after whitespace with that as its space.
+    # A letter and the marks that combine with it are one character.
+    def characters: () -> Array[Piece]
+
+    # The piece, when a line it starts has room for it as `measure` says, or its
+    # characters.
+    def within: (Measure measure) -> Array[Piece]
+
+    # This piece and `other` as one.
+    def +: (Piece other) -> Piece
+
+    # The piece after its space, as it stands in the middle of a line.
+    def to_s: () -> String
+
+    # Each character with the whitespace before it, as separate strings.
+    private def clusters: () -> Enumerator[Array[String], void]
+
+    # The piece in the strings it consists of. The first keeps the space before
+    # it.
+    private def cut: (?String first, *String rest) -> Array[Piece]
+  end
+end

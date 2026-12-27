@@ -10,13 +10,13 @@ module Galley
     # The lines that `pieces` can start with, shortest first: the first piece,
     # whatever its width, and with it each number of the pieces after it that
     # `measure` says fits.
-    def self.all: (Array[String] pieces, Measure measure) -> Enumerator::Lazy[Opening, void]
+    def self.all: (Array[Piece] pieces, Measure measure) -> Enumerator::Lazy[Opening, void]
 
-    private def self.growing: (Array[String] pieces, Measure measure) -> Enumerator::Lazy[Opening, void]
+    private def self.growing: (Array[Piece] pieces, Measure measure) -> Enumerator::Lazy[Opening, void]
 
-    private def self.of: (Array[String] pieces, Measure measure) -> Opening
+    private def self.of: (Array[Piece] pieces, Measure measure) -> Opening
 
-    private def self.text: (Array[String] pieces) -> String
+    private def self.text: (Array[Piece] pieces) -> String
 
     # The line `string`, of `size` pieces, `width` wide.
     def self.new: (String string, Integer size, Float width) -> instance
