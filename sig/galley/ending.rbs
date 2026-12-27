@@ -31,6 +31,8 @@ module Galley
     # uneven its lines are.
     def cost: () -> [Integer, Integer, Float]
 
+    # As many lines as wide together are more even the less the squares of
+    # their widths add up to.
     private def unevenness: () -> Float
   end
 end

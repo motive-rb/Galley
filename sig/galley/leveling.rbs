@@ -12,6 +12,10 @@ module Galley
     # `pieces` in as few lines as `measure` lets Filling make, no piece left
     # alone on the last where as many lines can give it company, and then as
     # nearly alike in width as they can be. No pieces make no lines.
+    #
+    # The best way to break a text is one of the lines it can start with, over
+    # the best way to break what follows that line. So the endings are found
+    # from the text's last piece back, each from those already found.
     def self.lines: (Array[String] pieces, Measure measure) -> Array[String]
 
     # The leveling of a text for which the best `endings` are found, from its

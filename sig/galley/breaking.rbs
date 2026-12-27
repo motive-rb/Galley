@@ -20,8 +20,11 @@ module Galley
     # How wide a line may be, and how wide text is.
     attr_reader measure: Measure
 
-    # `words` (Words) as such pieces. A piece can still be too wide: a
-    # character wider than a line, or some that Kinsoku keeps together.
+    # `words` (Words) as such pieces. Two words kept together can be too wide
+    # though each of them fits, so words are kept together before they are
+    # measured, and the characters of those that are broken after. A piece can
+    # still be too wide: a character wider than a line, or some that Kinsoku
+    # keeps together.
     def pieces: (Array[String] words) -> Array[String]
 
     private def broken: (String piece) -> Array[String]

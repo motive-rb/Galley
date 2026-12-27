@@ -15,8 +15,6 @@ module Galley
 
     def cost = [lines.size, lines.last.alone, unevenness]
 
-    # As many lines as wide together are more even the less the squares of their
-    # widths add up to.
     private def unevenness = lines.sum(&:square)
   end
   private_constant :Ending

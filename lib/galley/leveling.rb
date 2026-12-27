@@ -5,9 +5,6 @@
 
 module Galley
   class Leveling < Data.define(:measure, :endings)
-    # The best way to break a text is one of the lines it can start with, over
-    # the best way to break what follows that line. So the endings are found
-    # from the text's last piece back, each from those already found.
     def self.lines(pieces, measure) = (1..(pieces.size)).reduce(new(measure, [Ending::NONE])) { |leveling, size| leveling.add(pieces.last(size)) }.strings
 
     def add(pieces) = with(endings: [ways(pieces).min, *endings])

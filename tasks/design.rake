@@ -8,7 +8,7 @@ require_relative "lib/gate/ratings"
 
 # Flog, Flay, Reek, and RubyCritic read the code that the packages run: each
 # Ruby file under a package's lib/. They read every package at once, so Flay
-# finds code that two packages repeat.
+# finds code that one repeats from another.
 DESIGN_SOURCES = PACKAGES.flat_map(&:lib_files).freeze
 
 # The highest Flog score a method may have, and the smallest mass of code that
@@ -63,7 +63,7 @@ end
 # rake process. It writes its report outside the repository.
 desc "Fail when RubyCritic rates a file of a package's lib/ below A"
 task :rubycritic do
-  Dir.mktmpdir("galley-rubycritic-") do |report|
+  Dir.mktmpdir("gate-rubycritic-") do |report|
     sh "bundle", "exec", "rubycritic", "--no-browser", "--format", "json", "--path", report, *PACKAGES.map(&:lib)
     below_a = Gate::Ratings.new(File.read(File.join(report, "report.json"))).below_a
     puts below_a
