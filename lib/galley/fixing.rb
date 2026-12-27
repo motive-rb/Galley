@@ -7,6 +7,8 @@ module Galley
   class Fixing < Data.define(:wrap)
     def self.wrong?(line, following) = line.size > 1 && torn?(line, following)
 
+    def self.kept(pieces) = pieces.chunk_while { |piece, following| torn?(piece, Words.start(following)) }.map(&:join)
+
     private_class_method def self.torn?(line, following) = starts_wrong?(following) || ends_wrong?(line)
 
     private_class_method def self.starts_wrong?(line) = Kinsoku::NOT_AT_START.include?(line[0].to_s)

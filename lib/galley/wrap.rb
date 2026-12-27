@@ -7,7 +7,7 @@ module Galley
   class Wrap < Data.define(:room, :width)
     def self.within(room, &width) = new(room, width)
 
-    def lines(text) = filled(Words.of(text))
+    def lines(text) = filled(Words.of(text, measure))
 
     def balanced(text) = lines(text).then { |lines| (lines.size < 2) ? lines : Balance.new(self, text, lines).lines }
 

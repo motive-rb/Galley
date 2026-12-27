@@ -8,6 +8,9 @@ module Galley
   # opening punctuation (「 （). Your block breaks text into lines, as a
   # font breaks it; each break that falls wrong moves back a character,
   # carrying it to the next line, and what follows is broken again.
+  #
+  # To stand Japanese text in a space, use a Paragraph whose +wide_words+ are
+  # +:broken+, which breaks its lines by the same characters.
   module Kinsoku
     # The characters that never start a line.
     NOT_AT_START: String

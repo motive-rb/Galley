@@ -5,7 +5,7 @@ module Galley
   # Text broken into lines no wider than #room, where the width of any
   # text is what #width, your measuring, says it is: words are split at
   # whitespace and joined by one space, and each line takes as many as
-  # fit.
+  # fit. To break text and stand its lines in a space, use Paragraph.
   class Wrap < Data
     # Lines no wider than +room+, as the block measures text.
     def self.within: (Float room) { (String text) -> Float } -> Wrap

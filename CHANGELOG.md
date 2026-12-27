@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `Galley::Paragraph` takes `wide_words: :broken` to break a word wider than its space between characters, as Japanese needs. No line then starts or ends with a character that `Galley::Kinsoku` keeps from there. Without it, such a word stands alone on its line, and the paragraph doesn't fit.
+
 ## [0.3.2] - 2026-12-27
 
 ### Added

@@ -47,6 +47,36 @@ class ParagraphTest < Minitest::Test
     assert_equal [%w[a supercalifragilistic b], false], [strings(set), set.fits?]
   end
 
+  def test_a_word_too_wide_can_be_broken_between_characters
+    assert_equal [["a supe", "rcalif", "ragili", "stic b"], ["a super", "califra", "gilisti", "c b"]], %i[even full].map { broken("a supercalifragilistic b", 7, wide_words: :broken, wrap: it) }
+    assert_equal [["Cutter releases", "each commit", "that passes CI."], true], CAPTION.with(wide_words: :broken).in(BOX).then { [strings(it), it.fits?] }
+  end
+
+  def test_a_word_that_just_fits_a_line_isnt_broken = assert_equal ["go to", "releases", "now"], broken("go to releases now", 8, wide_words: :broken, wrap: :full)
+
+  # Japanese has no spaces between words, so a sentence is one word.
+  JAPANESE = "「カードを、1枚引く。」と（彼は）言った。 Ruby で（！）書く。"
+
+  def test_a_broken_line_never_starts_or_ends_with_a_character_that_kinsoku_keeps_from_there = %i[even full].product((4..30).to_a).each do |wrap, characters|
+    lines = broken(JAPANESE, characters, wide_words: :broken, wrap:)
+
+    assert_empty lines.select { Kinsoku::NOT_AT_START.include?(it[0]) || Kinsoku::NOT_AT_END.include?(it[-1]) }
+    assert_empty(lines.reject { it.size <= characters })
+    assert_equal JAPANESE.delete(" "), lines.join.delete(" ")
+  end
+
+  def test_words_that_kinsoku_keeps_together_stay_together_with_their_space = assert_equal ["Go", "now !"], broken("Go now !", 6, wide_words: :broken, wrap: :full)
+
+  def test_words_that_kinsoku_keeps_together_and_that_are_too_wide_together_are_broken = assert_equal ["release", "s !"], broken("releases !", 8, wide_words: :broken, wrap: :full)
+
+  def test_a_broken_line_keeps_the_spaces_between_its_words = assert_equal ["see (this) now", "or see (that)", "in a while"], broken("see (this) now or see (that) in a while", 14, wide_words: :broken)
+
+  def test_characters_that_kinsoku_keeps_together_and_that_are_too_wide_dont_fit = assert_equal [%w[山 の 「剣」。], false], Paragraph.new(font: SANS, string: "山の「剣」。", wide_words: :broken).in(BOX.with(width: 20.0)).then { [strings(it), it.fits?] }
+
+  # A kana with its voicing mark apart is two characters in the string and one
+  # to a reader.
+  def test_a_letter_written_with_a_combining_mark_is_never_broken = assert_equal %W[か\u3099 か\u3099], broken("か\u3099か\u3099", 3, wide_words: :broken, wrap: :full)
+
   def test_the_lines_stand_where_they_go_a_leading_apart
     set = CAPTION.in(BOX, align: :start, stand: :finish, leading: 58.0)
 
@@ -74,6 +104,8 @@ class ParagraphTest < Minitest::Test
   def test_a_gap_and_a_leading_together_are_an_error = assert_equal "give a leading or a gap, not both", assert_raises(ArgumentError) { CAPTION.in(BOX, gap: 20.0, leading: 58.0) }.message
 
   def test_a_misspelled_option_is_an_error = assert_raises(ArgumentError) { CAPTION.in(BOX, aline: :start) }
+
+  def test_a_misspelled_way_to_break_is_an_error = [{ wrap: :evn }, { wide_words: :brokn }].each { |way| assert_raises(KeyError) { CAPTION.with(**way).in(BOX) } }
 
   def test_a_paragraph_fits_only_when_it_fits_down_as_well_as_across = assert_equal [true, false], [120.0, 119.0].map { |height| CAPTION.in(BOX.with(height:)).fits? }
 

@@ -13,6 +13,12 @@ module Galley
     # of Kinsoku::NOT_AT_END.
     def self.wrong?: (String line, String following) -> bool
 
+    # +pieces+ (Words), with those joined that a line break between them
+    # would leave wrong: the later one starts with a character of
+    # Kinsoku::NOT_AT_START, or the earlier one ends with one of
+    # Kinsoku::NOT_AT_END.
+    def self.kept: (Array[String] pieces) -> Array[String]
+
     # Whether +following+ starts wrong or +line+ ends wrong.
     private def self.torn?: (String line, String following) -> bool
 

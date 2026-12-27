@@ -27,6 +27,12 @@ module Galley
     # Private to Galley: a caller can't name it.
     WRAPS: Hash[Symbol, singleton(Leveling) | singleton(Filling)]
 
+    # What finds where a line may break, by the name of each way to treat words
+    # too wide for the space.
+    #
+    # Private to Galley: a caller can't name it.
+    WORDS: Hash[Symbol, singleton(Words) | singleton(Breaking)]
+
     # +string+ to be set in +font+. +wrap+ says how to break it into lines:
     #
     # [+:even+] as few lines as +:full+ makes, but as nearly alike in width as
@@ -39,9 +45,24 @@ module Galley
     # whitespace is between them in the string. A line break in the string
     # stays, and so does a blank line. A line break at the very end of the
     # string doesn't start another line.
-    def self.new: (font: _Font, string: String, ?wrap: :even | :full) -> instance
+    #
+    # +wide_words+ says what becomes of a word wider than the space:
+    #
+    # [+:whole+] it stands alone on its line, and the paragraph doesn't fit
+    #            (SetParagraph#fits?). This is what happens unless you say.
+    # [+:broken+] lines break between its characters as well. Japanese needs
+    #             this, since it's written without spaces, so a whole sentence
+    #             is one word. No line then starts with a character of
+    #             Kinsoku::NOT_AT_START or ends with one of
+    #             Kinsoku::NOT_AT_END, unless you broke the line there
+    #             yourself. Characters that have to stay together for that,
+    #             such as "剣」。", don't fit a space too narrow for them.
+    #
+    # A misspelled +wrap+ or +wide_words+ raises KeyError when the paragraph is
+    # set.
+    def self.new: (font: _Font, string: String, ?wrap: :even | :full, ?wide_words: :whole | :broken) -> instance
 
-    def initialize: (font: _Font, string: String, ?wrap: :even | :full) -> void
+    def initialize: (font: _Font, string: String, ?wrap: :even | :full, ?wide_words: :whole | :broken) -> void
 
     # The font the text is set in.
     attr_reader font: _Font
@@ -52,9 +73,11 @@ module Galley
     # +:even+ or +:full+.
     attr_reader wrap: :even | :full
 
-    # The paragraph set in +space+, in lines no wider than it. A word wider
-    # than the space stands alone on its line, and the paragraph doesn't fit
-    # (SetParagraph#fits?). An empty string sets no lines, and fits.
+    # +:whole+ or +:broken+.
+    attr_reader wide_words: :whole | :broken
+
+    # The paragraph set in +space+, in lines no wider than it where its words
+    # allow. An empty string sets no lines, and fits.
     #
     # +align+ places each line across the space, and +stand+ places the
     # paragraph down it. Both take the words that Stack.new takes, and mean
@@ -85,7 +108,7 @@ module Galley
 
     private def broken: (String written, Measure measure) -> Array[String]
 
-    private def pieces: (String written) -> Array[String]
+    private def pieces: (String written, Measure measure) -> Array[String]
 
     private def measure: (Box space) -> Measure
   end
