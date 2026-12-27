@@ -1,0 +1,14 @@
+// Alibi wrote this file. Change it only with alibi init, add, amend, or remove: an edit by hand breaks its seal.
+format 1
+
+about #"""
+    Conveyance checks every file of each package's lib/ against its sig/. Its
+    settings file keeps files from it with leave, or with narrower from and to
+    folders than the packages have, and RDoc's exclude setting keeps files from
+    both. The project bans each, so that a doc comment Conveyance doesn't check has
+    a reason on the record.
+    """#
+files "{.config/conveyance/*.kdl,**/.rdoc_options}"
+pattern #"^[ \t]*+(?:leave\b|jsdoc\b|from\b(?! "lib" "tasks/lib"$)|to\b(?! "sig" "tasks/sig"$))|^[ \t]*exclude[ \t]*:"#
+
+seal "sha256:de68ebf4aeaf4271e75eadb0727a4a57e4d9d1610d76f4e2c4d9b72043e22e60"
