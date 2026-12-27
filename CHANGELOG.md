@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The gem's homepage is `https://github.com/motive-rb/Galley`, where you find the project's source and releases and report a vulnerability.
+
 ## [0.1.0] - 2026-12-22
 
 ### Added
@@ -23,5 +27,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Galley::Wrap`: text broken into lines that fit a width, filled, balanced, or with an indent kept.
 - `Galley::Kinsoku`: Japanese line breaks fixed by the kinsoku shori rules.
 
-[Unreleased]: https://github.com/setdef/Galley/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/setdef/Galley/releases/tag/v0.1.0
+[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/motive-rb/Galley/releases/tag/v0.1.0
