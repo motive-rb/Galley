@@ -7,18 +7,16 @@ module Galley
   class Wrap < Data.define(:room, :width)
     def self.within(room, &width) = new(room, width)
 
-    def lines(text) = text.split.reduce(Filling.new(fitting, [])) { |filling, word| filling.add(word) }.lines
+    def lines(text) = filled(Words.of(text))
 
     def balanced(text) = lines(text).then { |lines| (lines.size < 2) ? lines : Balance.new(self, text, lines).lines }
 
-    def broken(text) = lines(text).flat_map { fits?(it) ? [it] : broken_word(it) }
+    def broken(text) = lines(text).flat_map { measure.fits?(it) ? [it] : filled(it.chars) }
 
     def hanging(line) = Hang.new(self, line).lines
 
-    private def fits?(text) = width.call(text) <= room
+    private def filled(pieces) = Filling.lines(pieces, measure)
 
-    private def broken_word(word) = Breaking.pieces(word, fitting)
-
-    private def fitting = -> (text) { fits?(text) }
+    private def measure = Measure.new(room, width)
   end
 end

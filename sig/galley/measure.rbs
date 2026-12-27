@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # How wide a line of text may be, and how wide text is.
+  #
+  # Private to Galley: a caller can't name it.
+  class Measure < Data
+    # Lines no wider than +room+, as +width+ measures text.
+    def self.new: (Float room, ^(String) -> Float width) -> instance
+
+    def initialize: (Float room, ^(String) -> Float width) -> void
+
+    # How wide a line may be.
+    attr_reader room: Float
+
+    # How wide a piece of text is.
+    attr_reader width: ^(String) -> Float
+
+    # Whether +text+ is no wider than #room.
+    def fits?: (String text) -> bool
+  end
+end

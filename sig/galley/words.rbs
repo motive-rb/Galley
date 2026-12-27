@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # The words of a text, as Filling takes them.
+  #
+  # Private to Galley: a caller can't name it.
+  module Words
+    # What stands between whitespace in +text+, in order, each word after the
+    # first with one space before it. A text of whitespace alone has none.
+    def self.of: (String text) -> Array[String]
+  end
+end

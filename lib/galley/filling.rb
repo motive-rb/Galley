@@ -4,12 +4,16 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Galley
-  class Filling < Data.define(:fits, :lines)
-    def add(word) = joins?(word) ? with(lines: [*lines[0...-1], joined(word)]) : with(lines: [*lines, word])
+  class Filling < Data.define(:measure, :lines)
+    def self.lines(pieces, measure) = pieces.reduce(new(measure, [])) { |filling, piece| filling.add(piece) }.lines
 
-    private def joins?(word) = lines.any? && fits.call(joined(word))
+    def add(piece) = with(lines: joins?(piece) ? [*before, joined(piece)] : [*lines, piece.delete_prefix(" ")])
 
-    private def joined(word) = "#{lines.last} #{word}"
+    private def joins?(piece) = lines.any? && measure.fits?(joined(piece))
+
+    private def joined(piece) = "#{lines.last}#{piece}"
+
+    private def before = lines.take(lines.size - 1)
   end
   private_constant :Filling
 end

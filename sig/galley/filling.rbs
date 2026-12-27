@@ -2,27 +2,35 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Galley
-  # Lines being filled with words, as Wrap#lines fills them.
+  # Lines being filled with pieces of text, each line with as many as fit it.
+  # A piece is what a line may not be broken inside, such as a word, and has
+  # the space before it at its start (Words).
   #
   # Private to Galley: a caller can't name it.
   class Filling < Data
-    # The #lines filled so far, each as wide as +fits+ says fits.
-    def self.new: (^(String) -> bool fits, Array[String] lines) -> instance
+    # The #lines filled so far, each as wide as +measure+ says fits.
+    def self.new: (Measure measure, Array[String] lines) -> instance
 
-    def initialize: (^(String) -> bool fits, Array[String] lines) -> void
+    # +pieces+ in lines, each line as many as fit after the first, which
+    # starts a line whatever its width. No pieces make no lines.
+    def self.lines: (Array[String] pieces, Measure measure) -> Array[String]
 
-    # Whether a line is no wider than the room.
-    attr_reader fits: ^(String) -> bool
+    def initialize: (Measure measure, Array[String] lines) -> void
+
+    # How wide a line may be, and how wide text is.
+    attr_reader measure: Measure
 
     # The lines so far.
     attr_reader lines: Array[String]
 
-    # The lines with +word+ after the last one's words, when it fits
-    # there, or starting a line of its own.
-    def add: (String word) -> Filling
+    # The lines with +piece+ at the end of the last one, when it fits there,
+    # or starting another, without the space before it.
+    def add: (String piece) -> Filling
 
-    private def joins?: (String word) -> bool
+    private def joins?: (String piece) -> bool
 
-    private def joined: (String word) -> String
+    private def joined: (String piece) -> String
+
+    private def before: () -> Array[String]
   end
 end
