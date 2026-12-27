@@ -32,6 +32,13 @@ RuboCop::RakeTask.new do |task|
   task.patterns = IO.popen(%w[git ls-files -z --cached --others --exclude-standard], &:read).split("\0")
 end
 
+# A doc comment in a package's lib/ belongs on its declaration in sig/
+# (.config/conveyance/config.kdl).
+desc "Fail when a doc comment is above a definition in a package's lib/"
+task :conveyance do
+  sh "conveyance", "check"
+end
+
 # CrossLint lists the project's files with git, as RuboCop's task does, and
 # fetches the shared plugins that .config/crosslint/config.kdl lists into a
 # cache of the user's, outside the repository, the first time it needs them.

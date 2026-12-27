@@ -1,0 +1,12 @@
+// SPDX-FileCopyrightText: 2026 setdef
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+// What rake conveyance checks: the gem's folders, at the root, and the
+// tooling's, in tasks/. RDoc reads each comment in a signature file as
+// Markdown.
+move {
+    rdoc as=markdown {
+        from "lib" "tasks/lib"
+        to "sig" "tasks/sig"
+    }
+}
