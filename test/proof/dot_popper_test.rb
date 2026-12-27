@@ -25,7 +25,7 @@ class DotPopperProofTest < Minitest::Test
   include Galley
 
   RECORDED = JSON.parse(File.read(File.join(__dir__, "dot_popper.json")))
-  ALIGN = { "center" => :center, "top" => :start }.freeze
+  STAND = { "center" => :center, "top" => :start }.freeze
 
   WIDER_THAN_ROOM, IN_ROOM = RECORDED.fetch("stacks").partition do |call|
     call.fetch("blocks").values.flatten(1).any? { |_name, _height, _gap, width, _drop| width > call.fetch("room")[2] }
@@ -160,7 +160,7 @@ class DotPopperProofTest < Minitest::Test
   # CreditsLines.set: every line of every block one under another, a block
   # some lines below the one before, a paragraph six tenths of a line.
   def test_the_credits_lines = RECORDED.fetch("credits").each do |call|
-    places = Stack.new(space: Box.new(x: 0.0, y: 0.0, width: 0.0, height: 0.0), align: :start).place(credit_lines(call))
+    places = Stack.new(space: Box.new(x: 0.0, y: 0.0, width: 0.0, height: 0.0), stand: :start).place(credit_lines(call))
 
     assert_equal call.fetch("ys"), places.boxes.values.map(&:center_y)
     assert_equal call.fetch("height"), places.boxes.values.last.bottom
@@ -175,7 +175,7 @@ class DotPopperProofTest < Minitest::Test
 
   private def column(call)
     by_scale = call.fetch("blocks")
-    stack = Stack.new(space: box(call.fetch("room")), align: ALIGN.fetch(call.fetch("align")))
+    stack = Stack.new(space: box(call.fetch("room")), stand: STAND.fetch(call.fetch("align")))
     stack.fit(call.fetch("scales")) { |scale| by_scale.fetch(scale.to_s).map { |name, height, gap, width, drop| Block.new(name:, height:, gap:, width:, drop:) } }
   end
 
@@ -274,7 +274,7 @@ class DotPopperProofTest < Minitest::Test
     grid = Grid.of(Box.new(x: 0.0, y: 0.0, width:, height: 0.0), columns:, gap: 12.0).centered_on(window.center_x)
     groups.each_with_index.flat_map do |kinds, column|
       column_box = grid.box(column, 0)
-      stacked = Stack.new(space: column_box, align: :start).place(kinds.map { Block.new(name: it, height: heights.fetch(it), gap: 12.0, width:) })
+      stacked = Stack.new(space: column_box, stand: :start).place(kinds.map { Block.new(name: it, height: heights.fetch(it), gap: 12.0, width:) })
       kinds.map { rect(column_box.with(y: stacked[it].y, height: stacked[it].height)) }
     end
   end

@@ -31,7 +31,7 @@ class FilmsProofTest < Minitest::Test
   def test_every_stack_of_lines = RUBY.fetch("stacks").each do |call|
     top = call.fetch("top")
     lines = call.fetch("caps").zip([0, *call.fetch("gaps")]).each_with_index.map { |(cap, gap), index| Type.new(ascent: 0.0, descent: 0.0, cap_height: cap).caps(index, gap:) }
-    places = Stack.new(space: top ? FRAME.with(y: top) : FRAME, align: top ? :start : :center).place(lines)
+    places = Stack.new(space: top ? FRAME.with(y: top) : FRAME, stand: top ? :start : :center).place(lines)
 
     assert_equal call.fetch("baselines"), places.boxes.values.map { it.bottom.round }, call.inspect
   end

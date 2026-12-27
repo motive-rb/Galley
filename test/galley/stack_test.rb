@@ -29,7 +29,9 @@ class StackTest < Minitest::Test
     assert placed.fits?
   end
 
-  def test_a_stack_can_start_at_the_top_of_its_space = assert_equal 100.0, Stack.new(space: ROOM, align: :start).place([Block.new(name: :a, height: 40.0)])[:a].y
+  def test_a_stack_stands_at_the_top_of_its_space_in_its_middle_or_at_its_bottom = assert_equal [100.0, 230.0, 360.0], %i[start middle finish].map { Stack.new(space: ROOM, stand: it).place([Block.new(name: :a, height: 40.0)])[:a].y }
+
+  def test_a_group_too_tall_runs_past_both_ends_standing_in_the_middle_and_past_the_top_standing_at_the_bottom = assert_equal [50.0, 0.0], %i[middle finish].map { Stack.new(space: ROOM, stand: it).place([Block.new(name: :a, height: 400.0)])[:a].y }
 
   def test_a_group_too_tall_starts_at_the_top_and_runs_past_the_bottom
     placed = Stack.new(space: ROOM).place([Block.new(name: :a, height: 400.0)])
@@ -109,7 +111,7 @@ class StackTest < Minitest::Test
 
   def test_lines_stacked_by_their_line_boxes_center_from_the_first_ascent_to_the_last_descent = assert_equal [471.0, 601.0], Stack.new(space: Box.new(x: 0.0, y: 0.0, width: 1000.0, height: 1000.0)).lines(CARD, by: :box, gap: 10.0).values.map(&:baseline)
 
-  def test_lines_stacked_from_the_top_hang_their_first_capitals_from_it = assert_equal 170.0, Stack.new(space: ROOM, align: :start).lines(CARD, by: :caps)[:title].baseline
+  def test_lines_stacked_from_the_top_hang_their_first_capitals_from_it = assert_equal 170.0, Stack.new(space: ROOM, stand: :start).lines(CARD, by: :caps)[:title].baseline
 
   # A title over a row of buttons 200 wide and 50 tall, in a frame 1000
   # units square.
