@@ -13,6 +13,9 @@ module Galley
     # of Kinsoku::NOT_AT_END.
     def self.wrong?: (String line, String following) -> bool
 
+    # Whether +following+ starts wrong or +line+ ends wrong.
+    private def self.torn?: (String line, String following) -> bool
+
     # Whether +line+ starts with a character of Kinsoku::NOT_AT_START.
     private def self.starts_wrong?: (String line) -> bool
 

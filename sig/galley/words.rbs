@@ -9,5 +9,8 @@ module Galley
     # What stands between whitespace in +text+, in order, each word after the
     # first with one space before it. A text of whitespace alone has none.
     def self.of: (String text) -> Array[String]
+
+    # +piece+ as it starts a line, without the space before it.
+    def self.start: (String piece) -> String
   end
 end

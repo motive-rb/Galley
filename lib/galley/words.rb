@@ -6,6 +6,8 @@
 module Galley
   module Words
     def self.of(text) = text.split.join(" ").split(/(?= )/)
+
+    def self.start(piece) = piece.delete_prefix(" ")
   end
   private_constant :Words
 end

@@ -83,9 +83,9 @@ module Galley
 
     private def strings: (Measure measure) -> Array[String]
 
-    private def written: () -> Array[Array[String]]
+    private def broken: (String written, Measure measure) -> Array[String]
 
-    private def pieces: (String line) -> Array[String]
+    private def pieces: (String written) -> Array[String]
 
     private def measure: (Box space) -> Measure
   end
