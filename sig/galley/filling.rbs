@@ -7,16 +7,16 @@ module Galley
   # Private to Galley: a caller can't name it.
   class Filling < Data
     # The #lines filled so far, each as wide as +measure+ says fits.
-    def self.new: (Measure measure, Array[String] lines) -> instance
+    def self.new: (_Gauge measure, Array[String] lines) -> instance
 
     # +pieces+ in lines, each line as many as fit after the first, which
     # starts a line whatever its width. No pieces make no lines.
-    def self.lines: (Array[Piece] pieces, Measure measure) -> Array[String]
+    def self.lines: (Array[Piece] pieces, _Gauge measure) -> Array[String]
 
-    def initialize: (Measure measure, Array[String] lines) -> void
+    def initialize: (_Gauge measure, Array[String] lines) -> void
 
-    # How wide a line may be, and how wide text is.
-    attr_reader measure: Measure
+    # What says whether text fits on a line.
+    attr_reader measure: _Gauge
 
     # The lines so far.
     attr_reader lines: Array[String]

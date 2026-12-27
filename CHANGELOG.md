@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** `Galley::Kinsoku.lines` breaks text where a `Galley::Paragraph` with `wide_words: :broken` and `wrap: :full` breaks it. Each line takes as much of the text as your block leaves on one line, so lines that your block evens out come out full: for even lines, use a `Paragraph`. A line break in the text stays. Characters that have to stay together, such as "剣」。", share a line even when your block has no room for them. They no longer come apart.
+
+### Fixed
+
+- `Galley::Kinsoku.lines` never starts a line with a character of `NOT_AT_START`, or ends one with a character of `NOT_AT_END`, however many come together. In a room for 3 characters, "です。」と" broke before "。」", and now breaks into "で", "す。」", and "と".
+- `Galley::Kinsoku.lines` keeps the space between two words that share a line. It lost some, such as the one between ")" and "now" in "see (this) now".
+
 ## [0.3.3] - 2026-12-27
 
 ### Added

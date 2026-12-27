@@ -7,7 +7,7 @@ module Galley
   class Breaking < Data.define(:measure)
     def self.of(text, measure) = new(measure).pieces(Words.of(text, measure))
 
-    def pieces(words) = Fixing.kept(Fixing.kept(words).flat_map { it.within(measure) })
+    def pieces(words) = Piece.kept(Piece.kept(words).flat_map { it.within(measure) })
   end
   private_constant :Breaking
 end

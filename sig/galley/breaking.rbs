@@ -13,12 +13,12 @@ module Galley
     def self.of: (String text, Measure measure) -> Array[Piece]
 
     # Words broken to fit `measure`.
-    def self.new: (Measure measure) -> instance
+    def self.new: (_Gauge measure) -> instance
 
-    def initialize: (Measure measure) -> void
+    def initialize: (_Gauge measure) -> void
 
-    # How wide a line may be, and how wide text is.
-    attr_reader measure: Measure
+    # What says whether text fits on a line.
+    attr_reader measure: _Gauge
 
     # `words` as such pieces. Two words kept together can be too wide
     # though each of them fits, so words are kept together before they are

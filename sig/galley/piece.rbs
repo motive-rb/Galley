@@ -8,6 +8,21 @@ module Galley
   #
   # Private to Galley: a caller can't name it.
   class Piece < Data
+    # Matches the string of a piece that mustn't start a line, by
+    # Kinsoku::NOT_AT_START.
+    #
+    # Private to Galley: a caller can't name it.
+    CLINGING: Regexp
+
+    # Matches the string of a piece that mustn't end a line, by
+    # Kinsoku::NOT_AT_END.
+    #
+    # Private to Galley: a caller can't name it.
+    HOLDING: Regexp
+
+    # `pieces`, with those joined that Kinsoku lets no line break part.
+    def self.kept: (Array[Piece] pieces) -> Array[Piece]
+
     # The piece `text`, with the whitespace it starts with as its space.
     def self.after: (String text) -> Piece
 
@@ -32,7 +47,11 @@ module Galley
 
     # The piece, when a line it starts has room for it as `measure` says, or its
     # characters.
-    def within: (Measure measure) -> Array[Piece]
+    def within: (_Gauge measure) -> Array[Piece]
+
+    # Whether a line break between this piece and the `following` one would leave
+    # a line that starts or ends as Kinsoku says none may.
+    def holds?: (Piece following) -> bool
 
     # This piece and `other` as one.
     def +: (Piece other) -> Piece

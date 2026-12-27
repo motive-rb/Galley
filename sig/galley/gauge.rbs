@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # What says whether text fits on a line: a Measure, by its width, or a Trial,
+  # by a caller's block.
+  interface _Gauge
+    # Whether `text` fits.
+    def fits?: (String text) -> bool
+  end
+end

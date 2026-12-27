@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # What fits on a line, found by trying it on a caller's block that breaks text
+  # into lines: the text fits when the block leaves it on one line.
+  #
+  # Private to Galley: a caller can't name it.
+  class Trial < Data
+    # The trial of text on `wrap`.
+    def self.new: (^(String) -> Array[String] wrap) -> instance
+
+    def initialize: (^(String) -> Array[String] wrap) -> void
+
+    # Breaks text into lines, as a font does.
+    attr_reader wrap: ^(String) -> Array[String]
+
+    # `text`, which has no line break in it, in lines that break only where
+    # Kinsoku lets them, each as #wrap sets it, or as it is when #wrap would
+    # break it. An empty text is one empty line.
+    def lines: (String text) -> Array[String]
+
+    # Whether #wrap leaves `text` on one line.
+    def fits?: (String text) -> bool
+
+    # The lines before #wrap sets them. Spaces at the end of the text that don't
+    # fit on its last line don't start another.
+    private def filled: (String text) -> Array[String]
+
+    private def pieces: (String text) -> Array[Piece]
+
+    private def set: (String line) -> String
+  end
+end

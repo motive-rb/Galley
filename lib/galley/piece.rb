@@ -5,6 +5,12 @@
 
 module Galley
   class Piece < Data.define(:space, :string)
+    CLINGING = /\A#{Regexp.union(Kinsoku::NOT_AT_START.chars)}/
+    HOLDING = /#{Regexp.union(Kinsoku::NOT_AT_END.chars)}\z/
+    private_constant :CLINGING, :HOLDING
+
+    def self.kept(pieces) = pieces.chunk_while { |piece, following| piece.holds?(following) }.map { it.reduce(:+) }
+
     def self.after(text) = new(text[/\A\s*/].to_s, text.sub(/\A\s*/, ""))
 
     def words = cut(*string.split(/(?<=\S)(?=\s)/))
@@ -12,6 +18,8 @@ module Galley
     def characters = cut(*clusters.map(&:join))
 
     def within(measure) = measure.fits?(string) ? [self] : characters
+
+    def holds?(following) = string.match?(HOLDING) || following.string.match?(CLINGING)
 
     def +(other) = with(string: "#{string}#{other}")
 

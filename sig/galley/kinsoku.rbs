@@ -2,15 +2,14 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Galley
-  # Line breaking for Japanese by kinsoku shori, the rule Japanese
-  # typesetters follow: a line never starts with closing punctuation, a
-  # small kana, or the long-vowel mark (。、」ー ぁ), and never ends with
-  # opening punctuation (「 （). Your block breaks text into lines, as a
-  # font breaks it; each break that falls wrong moves back a character,
-  # carrying it to the next line, and what follows is broken again.
+  # Line breaking for Japanese by kinsoku shori, the rule that Japanese
+  # typesetters follow: a line never starts with closing punctuation, a small
+  # kana, or the long-vowel mark (。、」ー ぁ), and never ends with opening
+  # punctuation (「 （).
   #
-  # To stand Japanese text in a space, use a Paragraph whose +wide_words+ are
-  # +:broken+, which breaks its lines by the same characters.
+  # ::lines breaks text for a font that breaks lines itself. To stand Japanese
+  # text in a space, use a Paragraph whose `wide_words` are `:broken`, which
+  # breaks lines by the same rule.
   module Kinsoku
     # The characters that never start a line.
     NOT_AT_START: String
@@ -18,8 +17,33 @@ module Galley
     # The characters that never end a line.
     NOT_AT_END: String
 
-    # +text+ in lines as the block breaks text, with every break fixed. No
-    # text makes no lines, and a line of one character is never emptied.
+    # `text` in lines, each with as much of it as your block leaves on one line.
+    # The block takes a string and answers it in lines, as a font breaks it.
+    #
+    #     wrap = Galley::Wrap.within(3.0) { |text| text.size.to_f }
+    #     Galley::Kinsoku.lines("です。」と") { |text| wrap.broken(text) }  # => ["で", "す。」", "と"]
+    #
+    # Lines break between words, and between the characters of a word that your
+    # block doesn't leave on one line. No line starts with a character of
+    # NOT_AT_START or ends with one of NOT_AT_END, however many come together,
+    # unless the text, or a line break in it, puts one there.
+    #
+    # Characters that have to stay together for that, such as "剣」。", share a
+    # line even when your block has no room for them. You can tell such a line,
+    # since your block breaks it.
+    #
+    # Joined up, the lines have every character of the text, in order. Only the
+    # spaces at which a line breaks are left out, and those at the end of the
+    # text that its last line has no room for. Each line is as your block answers
+    # it, though, so a block that makes the spaces between two words one, as
+    # Wrap does, does it here too.
+    #
+    # A line break in the text stays, and so does a blank line. No text makes no
+    # lines.
+    #
+    # The block is called at least once for each word, and for each character of
+    # a word that it breaks. So keep the lines, rather than break the text again
+    # for each frame you draw.
     def self.lines: (String text) { (String text) -> Array[String] } -> Array[String]
   end
 end
