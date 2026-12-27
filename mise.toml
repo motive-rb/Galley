@@ -21,6 +21,29 @@ lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64", "windows-arm64"
 description = "Install the gems, after mise installs the tools"
 run = "bundle install"
 
+# The checks that would take the gate too long. GitHub Actions makes them for
+# each push to trunk (.github/workflows/checks.yml). mise installs the tools
+# under a task only when it runs the task, so bin/setup doesn't wait for them.
+[tasks.thorough]
+description = "Make the checks that are too slow for the gate"
+depends = ["cutter", "oldest_ruby", "site"]
+
+# Keep Cutter the release that the workflows in .github/workflows/ pin, so that
+# the check goes by their rules.
+[tasks.cutter]
+description = "Fail when Cutter's workflows would refuse .config/cutter.yml or CHANGELOG.md"
+run = "cutter lint"
+
+[tasks.cutter.tools."github:setdef/Cutter"]
+version = "2.12.3"
+strip_components = 1
+bin_path = "."
+platforms.macos-arm64.asset_pattern = "cutter-arm64-darwin.tar.gz"
+platforms.linux-x64.asset_pattern = "cutter-x86_64-linux.tar.gz"
+platforms.linux-arm64.asset_pattern = "cutter-aarch64-linux.tar.gz"
+platforms.windows-x64.asset_pattern = "cutter-x64-mingw-ucrt.zip"
+platforms.windows-arm64.asset_pattern = "cutter-x64-mingw-ucrt.zip"
+
 # The gem's tests don't need the bundle's check group, and several gems of that
 # group compile.
 [tasks.oldest_ruby]
@@ -28,6 +51,23 @@ description = "Run the gem's tests on the oldest Ruby that the gemspec allows"
 tools.ruby = "4.0.10"
 env.BUNDLE_WITHOUT = "check"
 run = ["bundle install", "bundle exec ruby -w tasks/run_tests.rb ."]
+
+# RDoculous builds the last commit, and each release from its tag. Keep it the
+# release that .github/workflows/docs.yml pins, so that the check builds the
+# site that is published.
+[tasks.site]
+description = "Fail when RDoculous can't build the documentation site, as at a broken link"
+run = "rdoculous build"
+
+[tasks.site.tools."github:setdef/RDoculous"]
+version = "0.12.4"
+strip_components = 1
+bin_path = "."
+platforms.macos-arm64.asset_pattern = "rdoculous-arm64-darwin.tar.gz"
+platforms.linux-x64.asset_pattern = "rdoculous-x86_64-linux.tar.gz"
+platforms.linux-arm64.asset_pattern = "rdoculous-aarch64-linux.tar.gz"
+platforms.windows-x64.asset_pattern = "rdoculous-x64-mingw-ucrt.zip"
+platforms.windows-arm64.asset_pattern = "rdoculous-aarch64-mingw-ucrt.zip"
 
 [tools]
 # pre-commit runs the gate before each commit (.pre-commit-config.yaml), in a

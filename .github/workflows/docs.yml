@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# The documentation site, built by the release of RDoculous that this
+# workflow pins, from trunk's tip and from each release, and published to
+# GitHub Pages. .config/rdoculous/config.kdl holds its settings.
+#
+# The site has a workflow to itself, which the build cop doesn't watch:
+# publishing to GitHub Pages can fail for no commit's fault. checks.yml builds
+# the site for each push, so the build cop reverts a commit that stops the
+# build.
+
+name: Docs site
+
+# A push made with a run's token, such as Cutter's version commit, starts no
+# workflow, so ci.yml starts this one after a release.
+on:
+  push:
+    branches: [trunk]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  docs:
+    # Keep this release the one mise.toml lists, so that checks.yml builds what
+    # this workflow publishes.
+    uses: setdef/RDoculous/.github/workflows/github-pages.yml@a593acceedd8cca2fe976fdbf3c9a754a637cba5 # v0.12.4
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

@@ -1,11 +1,11 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-# The release workflow: the gate, and the gem built and uploaded, for pushes to
-# trunk in batches and for each pushed version tag, ending with Cutter's
+# The release workflow: the checks, and the gem built and uploaded, for pushes
+# to trunk in batches and for each pushed version tag, ending with Cutter's
 # release workflow. Cutter tags and publishes a passing run's commit as a
 # GitHub release when CHANGELOG.md lists something new under Unreleased.
-# gate.yml gives each push a separate verdict, and this workflow tests the
+# checks.yml gives each push a separate verdict, and this workflow tests the
 # pushes that arrive while a run goes together.
 
 name: CI
@@ -36,70 +36,25 @@ defaults:
   run:
     shell: bash
 
-env:
-  # Install exactly what Gemfile.lock locks, or fail.
-  BUNDLE_FROZEN: "true"
-
 jobs:
   # The version this run would release, or nothing. Cutter's release job
   # releases only what this job named, and both jobs pin one commit of Cutter.
   version:
     name: Version
-    uses: setdef/Cutter/.github/workflows/version.yml@245f05b4c758a70689a83c9ce91db830f723fba7 # v2.11.0
+    uses: setdef/Cutter/.github/workflows/version.yml@ea5412b8eb13e4fa490505cbf46f12c7009a6623 # v2.12.3
     permissions:
       contents: read
 
-  # As in gate.yml.
-  gate:
-    name: Gate
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+  # The gate and the thorough checks. Cutter releases only when both passed.
+  checks:
+    name: Checks
+    uses: ./.github/workflows/checks.yml
 
-      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
-        env:
-          LOCKS: ${{ hashFiles('Gemfile.lock') }}
-        with:
-          version: 2026.12.20
-          install: false
-          cache_save_post: true
-          cache_key: "{{default}}-{{env.LOCKS}}"
-
-      - name: Set up
-        run: bin/setup
-
-      - name: Run the gate
-        run: mise x -- bundle exec rake
-
-  # The gem's tests on the oldest Ruby that galley.gemspec allows, since the
-  # gate runs on the newer one that mise.toml pins. MISE_ENABLE_TOOLS leaves out
-  # the tools of mise.toml's [tools], that Ruby included.
-  oldest-ruby:
-    name: Ruby 4.0
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    env:
-      MISE_ENABLE_TOOLS: ruby
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
-        with:
-          version: 2026.12.20
-          install: false
-
-      - name: Run the gem's tests
-        run: mise run oldest_ruby
-
-  # The gem a release publishes. Cutter writes the version into galley.gemspec
+  # The gem a release publishes. Cutter writes the version into the gemspec
   # before it releases (.config/cutter.yml), so the gem built from a commit
-  # that Cutter releases states the release's version. Only Ruby is installed:
-  # MISE_ENABLE_TOOLS leaves out the other tools of mise.toml.
+  # that Cutter releases states the release's version.
+  # Only Ruby is installed: MISE_ENABLE_TOOLS leaves out the other tools of
+  # mise.toml.
   package:
     name: Package
     runs-on: ubuntu-24.04
@@ -116,7 +71,7 @@ jobs:
           version: 2026.12.20
 
       - name: Build the gem
-        run: mise x -- gem build galley.gemspec
+        run: mise x -- gem build
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -137,9 +92,9 @@ jobs:
   # and version tags may use.
   release:
     name: Release
-    needs: [version, gate, oldest-ruby, package]
+    needs: [version, checks, package]
     if: ${{ !cancelled() }}
-    uses: setdef/Cutter/.github/workflows/release.yml@245f05b4c758a70689a83c9ce91db830f723fba7 # v2.11.0
+    uses: setdef/Cutter/.github/workflows/release.yml@ea5412b8eb13e4fa490505cbf46f12c7009a6623 # v2.12.3
     permissions:
       contents: write
       actions: write
@@ -151,19 +106,21 @@ jobs:
     secrets:
       app-private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
 
-  # Galley's documentation site, built by the release of RDoculous that this
-  # job pins: the workflow installs the release whose tag points at the
-  # commit pinned here, and builds trunk's docs from its tip. Each run for trunk
-  # deploys, whether or not it released the gem, so the site has trunk's docs as
-  # they are now. Only trunk may deploy to the github-pages environment. The
-  # job runs after the release job, so that the site has the release that the
-  # run published.
+  # GitHub starts no workflow for a tag that Cutter makes with the run's
+  # token, so a run that released starts docs.yml again, which then builds the
+  # release too. Nothing turns this job red, so that the build cop reverts no
+  # commit for it.
   docs:
-    name: Docs site
+    name: Start the docs site
     needs: release
-    if: ${{ github.ref == 'refs/heads/trunk' }}
-    uses: setdef/RDoculous/.github/workflows/github-pages.yml@8630f03e5fdf44c159633a99adea13d02e3764fb # v0.8.2
+    if: ${{ !cancelled() && needs.release.outputs.published == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    continue-on-error: true
     permissions:
-      contents: read
-      pages: write
-      id-token: write
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run docs.yml --ref trunk || echo "::warning title=Docs site not started::Start docs.yml by hand."
