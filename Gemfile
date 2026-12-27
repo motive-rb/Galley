@@ -9,11 +9,15 @@ gemspec
 
 gem "rake", "~> 13.0"
 
-# The gems that only the checks use.
-group :check do
+# What the tests need, on the oldest Ruby too, where nothing else of the bundle
+# but Rake is installed (mise run oldest_ruby).
+group :test do
   gem "minitest", "~> 6.0"
   gem "simplecov", "~> 1.3"
+end
 
+# The gems that only the other checks use.
+group :check do
   gem "rubocop", "~> 1.93"
   gem "rubycritic", "~> 5.0"
   # RubyCritic loads virtus, which requires ostruct without listing it, and

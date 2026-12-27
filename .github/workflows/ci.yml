@@ -59,11 +59,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
         env:
           LOCKS: ${{ hashFiles('Gemfile.lock') }}
         with:
-          version: 2026.12.7
+          version: 2026.12.20
           install: false
           cache_save_post: true
           cache_key: "{{default}}-{{env.LOCKS}}"
@@ -76,7 +76,7 @@ jobs:
 
   # The gem's tests on the oldest Ruby that galley.gemspec allows, since the
   # gate runs on the newer one that mise.toml pins. MISE_ENABLE_TOOLS leaves out
-  # the tools of mise.toml, that Ruby included.
+  # the tools of mise.toml's [tools], that Ruby included.
   oldest-ruby:
     name: Ruby 4.0
     runs-on: ubuntu-24.04
@@ -88,16 +88,13 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
         with:
-          version: 2026.12.7
+          version: 2026.12.20
           install: false
 
-      - name: Install the gems
-        run: mise x ruby@4.0.0 -- bundle install
-
       - name: Run the gem's tests
-        run: mise x ruby@4.0.0 -- bundle exec rake test:galley
+        run: mise run oldest_ruby
 
   # The gem a release publishes. Cutter writes the version into galley.gemspec
   # before it releases (.config/cutter.yml), so the gem built from a commit
@@ -114,9 +111,9 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
         with:
-          version: 2026.12.7
+          version: 2026.12.20
 
       - name: Build the gem
         run: mise x -- gem build galley.gemspec
