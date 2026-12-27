@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `Galley::Paragraph`: text broken into lines and stood in a space in one step. `Paragraph.new(font:, string:).in(box, align: :start, stand: :finish, leading: 58.0)` answers a `Galley::SetParagraph`, whose `lines` already stand where they go and whose `fits?` says whether they fit the space both ways. Lines come out as even as the words allow, or each as full as it goes with `wrap: :full`. They stand `leading:` apart, from one baseline to the next, or `gap:` apart, from one line box to the next or, with `by: :caps`, from one baseline to the next line's capitals.
+
 ## [0.3.1] - 2026-12-27
 
 ### Fixed

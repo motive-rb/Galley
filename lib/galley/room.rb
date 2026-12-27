@@ -11,9 +11,9 @@ module Galley
 
     def wide_enough?(block) = block.width <= widest
 
-    private def deepest = space.height + Stack::SLACK
+    def widest = space.width + Stack::SLACK
 
-    private def widest = space.width + Stack::SLACK
+    private def deepest = space.height + Stack::SLACK
   end
   private_constant :Room
 end

@@ -1,0 +1,18 @@
+# frozen_string_literal: true
+
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  class Frame < Data.define(:stack, :leading)
+    PLACING = %i[align stand].freeze
+    private_constant :PLACING
+
+    def self.of(space, **how) = new(Stack.new(space:, **how.slice(*PLACING)), Leading.of(**how.except(*PLACING)))
+
+    def set(lines) = placed(lines).then { SetParagraph.new(it.lines.values, it.fits?) }
+
+    private def placed(lines) = stack.place(leading.blocks(lines))
+  end
+  private_constant :Frame
+end

@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # A space, and how a paragraph's lines go in it.
+  #
+  # Private to Galley: a caller can't name it.
+  class Frame < Data
+    # Which options of Paragraph#in are a Stack's.
+    PLACING: Array[Symbol]
+
+    # +space+, with the options of Paragraph#in.
+    def self.of: (Box space, ?align: Symbol, ?stand: Symbol, ?by: :caps | :box, ?gap: Float?, ?leading: Float?) -> Frame
+
+    # Lines that +leading+ keeps apart, placed by +stack+.
+    def self.new: (Stack stack, Leading leading) -> instance
+
+    def initialize: (Stack stack, Leading leading) -> void
+
+    # What places the lines.
+    attr_reader stack: Stack
+
+    # How far apart the lines go.
+    attr_reader leading: Leading
+
+    # +lines+ standing in the space.
+    def set: (Array[Line] lines) -> SetParagraph
+
+    private def placed: (Array[Line] lines) -> Places
+  end
+end

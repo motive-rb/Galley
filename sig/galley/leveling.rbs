@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # Lines as even as their pieces allow. A piece is what a line may not be
+  # broken inside, such as a word, and has the space before it at its start
+  # (Words). Wrap#balanced tries some widths and takes the first that will do;
+  # this finds the best of every way there is.
+  #
+  # Private to Galley: a caller can't name it.
+  class Leveling < Data
+    # +pieces+ in as few lines as +measure+ lets Filling make, no piece left
+    # alone on the last where as many lines can give it company, and then as
+    # nearly alike in width as they can be. No pieces make no lines.
+    def self.lines: (Array[String] pieces, Measure measure) -> Array[String]
+
+    # The leveling of a text for which the best +endings+ are found, from its
+    # last pieces back.
+    def self.new: (Measure measure, Array[Ending] endings) -> instance
+
+    def initialize: (Measure measure, Array[Ending] endings) -> void
+
+    # How wide a line may be, and how wide text is.
+    attr_reader measure: Measure
+
+    # The best ending from each piece reached so far, the longest first, and
+    # Ending::NONE last.
+    attr_reader endings: Array[Ending]
+
+    # The leveling with the best ending found for +pieces+: a piece, and
+    # those after it, for which the endings are found.
+    def add: (Array[String] pieces) -> Leveling
+
+    # The lines of the longest ending.
+    def strings: () -> Array[String]
+
+    private def ways: (Array[String] pieces) -> Enumerator::Lazy[Ending, void]
+
+    private def after: (Opening opening) -> Ending
+  end
+end

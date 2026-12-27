@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # A Paragraph set in a space, as Paragraph#in answers it.
+  class SetParagraph < Data
+    # The paragraph set in +lines+, which all fit their space when +fits+.
+    def self.new: (Array[Line] lines, bool fits) -> instance
+                | (lines: Array[Line], fits: bool) -> instance
+
+    def initialize: (lines: Array[Line], fits: bool) -> void
+
+    # The lines, from the top down, each standing where it goes. The text of
+    # one is its text named +:text+: <tt>line.texts[:text].string</tt>.
+    attr_reader lines: Array[Line]
+
+    # Whether the paragraph fits its space, as #fits? says.
+    attr_reader fits: bool
+
+    # Whether the paragraph fits its space both ways: no line is wider than
+    # the space, and together they are no taller.
+    def fits?: () -> bool
+  end
+end

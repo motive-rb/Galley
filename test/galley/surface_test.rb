@@ -9,7 +9,7 @@ require "fonts"
 # A caller can name the classes the README teaches, and no other, so the
 # gem can change the classes that only its own classes use.
 class SurfaceTest < Minitest::Test
-  TAUGHT = %i[Block Box Grid Grow Kinsoku Line Places Row Shrink Span Spread Stack Text Type Wrap].freeze
+  TAUGHT = %i[Block Box Grid Grow Kinsoku Line Paragraph Places Row SetParagraph Shrink Span Spread Stack Text Type Wrap].freeze
 
   def test_a_caller_can_name_only_the_classes_the_readme_teaches = assert_equal TAUGHT, Galley.constants.sort
 

@@ -28,8 +28,10 @@ module Galley
     # Whether +block+ is no wider than the #space, within Stack::SLACK.
     def wide_enough?: (_Stacked block) -> bool
 
-    private def deepest: () -> Float
+    # How wide a thing in the room may be: the #space's width and
+    # Stack::SLACK.
+    def widest: () -> Float
 
-    private def widest: () -> Float
+    private def deepest: () -> Float
   end
 end

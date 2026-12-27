@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # One way to break a text from some piece to its end.
+  #
+  # Private to Galley: a caller can't name it.
+  class Ending < Data
+    # The end of the text, with nothing left to break.
+    NONE: Ending
+
+    # An ending of +lines+.
+    def self.new: (Array[Opening] lines) -> instance
+
+    def initialize: (Array[Opening] lines) -> void
+
+    # The lines, in order.
+    attr_reader lines: Array[Opening]
+
+    # This ending with +opening+ as the line before it.
+    def under: (Opening opening) -> Ending
+
+    # The lines' texts.
+    def strings: () -> Array[String]
+
+    # Endings of one text in order from the best, by #cost.
+    def <=>: (Ending other) -> Integer?
+
+    # What makes the ending worse, the most important first: how many lines it
+    # has, whether its last line is a single piece (1) or not (0), and how
+    # uneven its lines are.
+    def cost: () -> [Integer, Integer, Float]
+
+    private def unevenness: () -> Float
+  end
+end

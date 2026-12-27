@@ -1,0 +1,92 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # Text to set in a space, such as a caption: a #string and the #font it's
+  # set in. #in breaks the text into lines, measures them, and stands them in
+  # the space.
+  #
+  #   box = Galley::Box.new(x: 0.0, y: 0.0, width: 640.0, height: 360.0)
+  #   caption = Galley::Paragraph.new(font:, string: "Cutter releases each commit that passes CI.")
+  #   set = caption.in(box, align: :start, stand: :finish)
+  #
+  #   set.lines.each { |line| draw(line.texts[:text].string, line.left, line.baseline) } if set.fits?
+  #
+  # +font+ is any object with the methods of _Font, such as a Font of Fount,
+  # and +draw+ is your drawing code.
+  #
+  # One paragraph can be set in many spaces, such as one for each screen.
+  # Setting it measures the text of many lines, so keep what #in answers
+  # rather than set it again for each frame you draw.
+  #
+  # To break text into lines without placing them, use Wrap. To set texts of
+  # several fonts on one line, use Line.
+  class Paragraph < Data
+    # What breaks the lines, by the name of each way to.
+    #
+    # Private to Galley: a caller can't name it.
+    WRAPS: Hash[Symbol, singleton(Leveling) | singleton(Filling)]
+
+    # +string+ to be set in +font+. +wrap+ says how to break it into lines:
+    #
+    # [+:even+] as few lines as +:full+ makes, but as nearly alike in width as
+    #           they can be, which is how a paragraph breaks unless you say. A
+    #           word is left alone on the last line only when as many lines
+    #           can't give it company.
+    # [+:full+] each line with as many words as fit.
+    #
+    # Lines break between words, which stand one space apart however much
+    # whitespace is between them in the string. A line break in the string
+    # stays, and so does a blank line. A line break at the very end of the
+    # string doesn't start another line.
+    def self.new: (font: _Font, string: String, ?wrap: :even | :full) -> instance
+
+    def initialize: (font: _Font, string: String, ?wrap: :even | :full) -> void
+
+    # The font the text is set in.
+    attr_reader font: _Font
+
+    # The text.
+    attr_reader string: String
+
+    # +:even+ or +:full+.
+    attr_reader wrap: :even | :full
+
+    # The paragraph set in +space+, in lines no wider than it. A word wider
+    # than the space stands alone on its line, and the paragraph doesn't fit
+    # (SetParagraph#fits?). An empty string sets no lines, and fits.
+    #
+    # +align+ places each line across the space, and +stand+ places the
+    # paragraph down it. Both take the words that Stack.new takes, and mean
+    # what they mean there: +:start+, +:center+, +:middle+, and +:finish+.
+    # Unless you say, a paragraph is centered both ways, as a Stack is:
+    # +:middle+ across and +:center+ down.
+    #
+    # +leading+ is the distance from one baseline to the next. Without it,
+    # +gap+ is the distance from the bottom of one line's box to the top of the
+    # next one's: 0, unless given. Giving both raises ArgumentError.
+    #
+    # The box is the one that +by+ says, as in Stack#lines:
+    #
+    # [+:box+] the line box, from the font's ascent to its descent, unless you
+    #          say.
+    # [+:caps+] the box of the capitals. A gap then runs from one baseline to
+    #           the top of the next line's capitals.
+    #
+    # The paragraph reaches from the top of its first line's box to the bottom
+    # of its last line's, and that is what +stand+ places and what has to fit.
+    # By their capitals, then, a paragraph can fit though the tails of letters
+    # such as "g" on its last line hang below the space.
+    def in: (Box space, ?align: Symbol, ?stand: Symbol, ?by: :caps | :box, ?gap: Float?, ?leading: Float?) -> SetParagraph
+
+    private def lines: (Measure measure) -> Array[Line]
+
+    private def strings: (Measure measure) -> Array[String]
+
+    private def written: () -> Array[Array[String]]
+
+    private def pieces: (String line) -> Array[String]
+
+    private def measure: (Box space) -> Measure
+  end
+end
