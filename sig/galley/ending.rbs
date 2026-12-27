@@ -9,7 +9,7 @@ module Galley
     # The end of the text, with nothing left to break.
     NONE: Ending
 
-    # An ending of +lines+.
+    # An ending of `lines`.
     def self.new: (Array[Opening] lines) -> instance
 
     def initialize: (Array[Opening] lines) -> void
@@ -17,7 +17,7 @@ module Galley
     # The lines, in order.
     attr_reader lines: Array[Opening]
 
-    # This ending with +opening+ as the line before it.
+    # This ending with `opening` as the line before it.
     def under: (Opening opening) -> Ending
 
     # The lines' texts.

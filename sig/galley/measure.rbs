@@ -6,7 +6,7 @@ module Galley
   #
   # Private to Galley: a caller can't name it.
   class Measure < Data
-    # Lines no wider than +room+, as +width+ measures text.
+    # Lines no wider than `room`, as `width` measures text.
     def self.new: (Float room, ^(String) -> Float width) -> instance
 
     def initialize: (Float room, ^(String) -> Float width) -> void
@@ -17,7 +17,7 @@ module Galley
     # How wide a piece of text is.
     attr_reader width: ^(String) -> Float
 
-    # Whether +text+ is no wider than #room.
+    # Whether `text` is no wider than #room.
     def fits?: (String text) -> bool
   end
 end

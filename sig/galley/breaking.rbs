@@ -7,12 +7,12 @@ module Galley
   #
   # Private to Galley: a caller can't name it.
   class Breaking < Data
-    # The pieces of +text+ that a line may break between: its words, each too
-    # wide for +measure+ broken into characters, and those that Kinsoku keeps
+    # The pieces of `text` that a line may break between: its words, each too
+    # wide for `measure` broken into characters, and those that Kinsoku keeps
     # together joined.
     def self.of: (String text, Measure measure) -> Array[String]
 
-    # Words broken to fit +measure+.
+    # Words broken to fit `measure`.
     def self.new: (Measure measure) -> instance
 
     def initialize: (Measure measure) -> void
@@ -20,7 +20,7 @@ module Galley
     # How wide a line may be, and how wide text is.
     attr_reader measure: Measure
 
-    # +words+ (Words) as such pieces. A piece can still be too wide: a
+    # `words` (Words) as such pieces. A piece can still be too wide: a
     # character wider than a line, or some that Kinsoku keeps together.
     def pieces: (Array[String] words) -> Array[String]
 

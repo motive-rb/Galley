@@ -9,12 +9,12 @@ module Galley
   #
   # Private to Galley: a caller can't name it.
   class Leveling < Data
-    # +pieces+ in as few lines as +measure+ lets Filling make, no piece left
+    # `pieces` in as few lines as `measure` lets Filling make, no piece left
     # alone on the last where as many lines can give it company, and then as
     # nearly alike in width as they can be. No pieces make no lines.
     def self.lines: (Array[String] pieces, Measure measure) -> Array[String]
 
-    # The leveling of a text for which the best +endings+ are found, from its
+    # The leveling of a text for which the best `endings` are found, from its
     # last pieces back.
     def self.new: (Measure measure, Array[Ending] endings) -> instance
 
@@ -27,7 +27,7 @@ module Galley
     # Ending::NONE last.
     attr_reader endings: Array[Ending]
 
-    # The leveling with the best ending found for +pieces+: a piece, and
+    # The leveling with the best ending found for `pieces`: a piece, and
     # those after it, for which the endings are found.
     def add: (Array[String] pieces) -> Leveling
 

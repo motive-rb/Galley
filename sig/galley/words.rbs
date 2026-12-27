@@ -7,15 +7,15 @@ module Galley
   #
   # Private to Galley: a caller can't name it.
   module Words
-    # What stands between whitespace in +text+, in order, each word after the
-    # first with one space before it, however wide +measure+ says it is. A text
+    # What stands between whitespace in `text`, in order, each word after the
+    # first with one space before it, however wide `measure` says it is. A text
     # of whitespace alone has none.
     def self.of: (String text, Measure _measure) -> Array[String]
 
-    # +piece+ as it starts a line, without the space before it.
+    # `piece` as it starts a line, without the space before it.
     def self.start: (String piece) -> String
 
-    # The characters of +piece+ as pieces, the first with the space before it.
+    # The characters of `piece` as pieces, the first with the space before it.
     # A letter and the marks that combine with it are one character.
     def self.characters: (String piece) -> Array[String]
   end

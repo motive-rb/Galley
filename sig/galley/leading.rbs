@@ -7,8 +7,8 @@ module Galley
   #
   # Private to Galley: a caller can't name it.
   class Leading < Data
-    # Lines that stand by their +by+ box, +:box+ or +:caps+, each one's
-    # baseline +leading+ below the last's, or its box +gap+ below the last's.
+    # Lines that stand by their `by` box, `:box` or `:caps`, each one's
+    # baseline `leading` below the last's, or its box `gap` below the last's.
     # Raises ArgumentError for both.
     def self.of: (?by: :caps | :box, ?gap: Float?, ?leading: Float?) -> Leading
 
@@ -26,7 +26,7 @@ module Galley
     # From one baseline to the next.
     attr_reader leading: Float?
 
-    # Each of +lines+ as a thing in a Stack, named by its place among them,
+    # Each of `lines` as a thing in a Stack, named by its place among them,
     # from 0.
     def blocks: (Array[Line] lines) -> Array[_Stacked]
 

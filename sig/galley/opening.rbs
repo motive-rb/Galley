@@ -7,9 +7,9 @@ module Galley
   #
   # Private to Galley: a caller can't name it.
   class Opening < Data
-    # The lines that +pieces+ can start with, shortest first: the first piece,
+    # The lines that `pieces` can start with, shortest first: the first piece,
     # whatever its width, and with it each number of the pieces after it that
-    # +measure+ says fits.
+    # `measure` says fits.
     def self.all: (Array[String] pieces, Measure measure) -> Enumerator::Lazy[Opening, void]
 
     private def self.growing: (Array[String] pieces, Measure measure) -> Enumerator::Lazy[Opening, void]
@@ -18,7 +18,7 @@ module Galley
 
     private def self.text: (Array[String] pieces) -> String
 
-    # The line +string+, of +size+ pieces, +width+ wide.
+    # The line `string`, of `size` pieces, `width` wide.
     def self.new: (String string, Integer size, Float width) -> instance
 
     def initialize: (String string, Integer size, Float width) -> void
@@ -32,7 +32,7 @@ module Galley
     # How wide the line is.
     attr_reader width: Float
 
-    # Whether the line can stand in +room+: it fits, or is one piece, which
+    # Whether the line can stand in `room`: it fits, or is one piece, which
     # can't be broken.
     def stands?: (Float room) -> bool
 

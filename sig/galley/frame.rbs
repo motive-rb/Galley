@@ -9,10 +9,10 @@ module Galley
     # Which options of Paragraph#in are a Stack's.
     PLACING: Array[Symbol]
 
-    # +space+, with the options of Paragraph#in.
+    # `space`, with the options of Paragraph#in.
     def self.of: (Box space, ?align: Symbol, ?stand: Symbol, ?by: :caps | :box, ?gap: Float?, ?leading: Float?) -> Frame
 
-    # Lines that +leading+ keeps apart, placed by +stack+.
+    # Lines that `leading` keeps apart, placed by `stack`.
     def self.new: (Stack stack, Leading leading) -> instance
 
     def initialize: (Stack stack, Leading leading) -> void
@@ -23,7 +23,7 @@ module Galley
     # How far apart the lines go.
     attr_reader leading: Leading
 
-    # +lines+ standing in the space.
+    # `lines` standing in the space.
     def set: (Array[Line] lines) -> SetParagraph
 
     private def placed: (Array[Line] lines) -> Places

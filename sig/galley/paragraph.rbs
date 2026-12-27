@@ -2,22 +2,22 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Galley
-  # Text to set in a space, such as a caption: a #string and the #font it's
-  # set in. #in breaks the text into lines, measures them, and stands them in
-  # the space.
+  # A #string to set in a space, such as a caption, and the #font it's set in.
+  # #in breaks the string into lines, measures them, and stands them in the
+  # space.
   #
-  #   box = Galley::Box.new(x: 0.0, y: 0.0, width: 640.0, height: 360.0)
-  #   caption = Galley::Paragraph.new(font:, string: "Cutter releases each commit that passes CI.")
-  #   set = caption.in(box, align: :start, stand: :finish)
+  #     box = Galley::Box.new(x: 0.0, y: 0.0, width: 640.0, height: 360.0)
+  #     caption = Galley::Paragraph.new(font:, string: "Cutter releases each commit that passes CI.")
+  #     set = caption.in(box, align: :start, stand: :finish)
   #
-  #   set.lines.each { |line| draw(line.texts[:text].string, line.left, line.baseline) } if set.fits?
+  #     set.lines.each { |line| draw(line.texts[:text].string, line.left, line.baseline) } if set.fits?
   #
-  # +font+ is any object with the methods of _Font, such as a Font of Fount,
-  # and +draw+ is your drawing code.
+  # `font` is any object with the methods of _Font, such as a Font of Fount,
+  # and `draw` is your drawing code.
   #
-  # One paragraph can be set in many spaces, such as one for each screen.
-  # Setting it measures the text of many lines, so keep what #in answers
-  # rather than set it again for each frame you draw.
+  # One paragraph can be set in many spaces, such as one for each screen. Each
+  # time, #in measures more lines than it answers, so keep what it answers
+  # rather than set the paragraph again for each frame you draw.
   #
   # To break text into lines without placing them, use Wrap. To set texts of
   # several fonts on one line, use Line.
@@ -33,32 +33,30 @@ module Galley
     # Private to Galley: a caller can't name it.
     WORDS: Hash[Symbol, singleton(Words) | singleton(Breaking)]
 
-    # +string+ to be set in +font+. +wrap+ says how to break it into lines:
+    # `string` to be set in `font`. `wrap` says how to break it into lines:
     #
-    # [+:even+] as few lines as +:full+ makes, but as nearly alike in width as
-    #           they can be, which is how a paragraph breaks unless you say. A
-    #           word is left alone on the last line only when as many lines
-    #           can't give it company.
-    # [+:full+] each line with as many words as fit.
+    # - `:even`, the default: as few lines as `:full` makes, but as nearly
+    #   alike in width as they can be. A word is left alone on the last line
+    #   only when as many lines can't give it company.
+    # - `:full`: each line with as many words as fit.
     #
     # Lines break between words, which stand one space apart however much
     # whitespace is between them in the string. A line break in the string
     # stays, and so does a blank line. A line break at the very end of the
     # string doesn't start another line.
     #
-    # +wide_words+ says what becomes of a word wider than the space:
+    # `wide_words` says what becomes of a word wider than the space:
     #
-    # [+:whole+] it stands alone on its line, and the paragraph doesn't fit
-    #            (SetParagraph#fits?). This is what happens unless you say.
-    # [+:broken+] lines break between its characters as well. Japanese needs
-    #             this, since it's written without spaces, so a whole sentence
-    #             is one word. No line then starts with a character of
-    #             Kinsoku::NOT_AT_START or ends with one of
-    #             Kinsoku::NOT_AT_END, unless you broke the line there
-    #             yourself. Characters that have to stay together for that,
-    #             such as "剣」。", don't fit a space too narrow for them.
+    # - `:whole`, the default: it stands alone on its line, and the paragraph
+    #   doesn't fit (SetParagraph#fits?).
+    # - `:broken`: lines break between its characters as well. Japanese needs
+    #   this, since it's written without spaces, so a whole sentence is one
+    #   word. No line then starts with a character of Kinsoku::NOT_AT_START or
+    #   ends with one of Kinsoku::NOT_AT_END, unless you broke the line there
+    #   yourself. Characters that have to stay together for that, such as
+    #   "剣」。", don't fit a space too narrow for them.
     #
-    # A misspelled +wrap+ or +wide_words+ raises KeyError when the paragraph is
+    # A misspelled `wrap` or `wide_words` raises KeyError when the paragraph is
     # set.
     def self.new: (font: _Font, string: String, ?wrap: :even | :full, ?wide_words: :whole | :broken) -> instance
 
@@ -70,34 +68,34 @@ module Galley
     # The text.
     attr_reader string: String
 
-    # +:even+ or +:full+.
+    # `:even` or `:full`.
     attr_reader wrap: :even | :full
 
-    # +:whole+ or +:broken+.
+    # `:whole` or `:broken`.
     attr_reader wide_words: :whole | :broken
 
-    # The paragraph set in +space+, in lines no wider than it where its words
-    # allow. An empty string sets no lines, and fits.
+    # The paragraph set in `space`, in lines no wider than it where its words
+    # allow. With an empty string, it has no lines, and fits.
     #
-    # +align+ places each line across the space, and +stand+ places the
+    # `align` places each line across the space, and `stand` places the
     # paragraph down it. Both take the words that Stack.new takes, and mean
-    # what they mean there: +:start+, +:center+, +:middle+, and +:finish+.
+    # what they mean there: `:start`, `:center`, `:middle`, and `:finish`.
     # Unless you say, a paragraph is centered both ways, as a Stack is:
-    # +:middle+ across and +:center+ down.
+    # `:middle` across and `:center` down.
     #
-    # +leading+ is the distance from one baseline to the next. Without it,
-    # +gap+ is the distance from the bottom of one line's box to the top of the
+    # `leading` is the distance from one baseline to the next. Without it,
+    # `gap` is the distance from the bottom of one line's box to the top of the
     # next one's: 0, unless given. Giving both raises ArgumentError.
     #
-    # The box is the one that +by+ says, as in Stack#lines:
+    # The box is the one that `by` says, as in Stack#lines:
     #
-    # [+:box+] the line box, from the font's ascent to its descent, unless you
-    #          say.
-    # [+:caps+] the box of the capitals. A gap then runs from one baseline to
-    #           the top of the next line's capitals.
+    # - `:box`, the default: the line box, from the font's ascent to its
+    #   descent.
+    # - `:caps`: the box of the capitals. A gap then runs from one baseline to
+    #   the top of the next line's capitals.
     #
     # The paragraph reaches from the top of its first line's box to the bottom
-    # of its last line's, and that is what +stand+ places and what has to fit.
+    # of its last line's, and that is what `stand` places and what has to fit.
     # By their capitals, then, a paragraph can fit though the tails of letters
     # such as "g" on its last line hang below the space.
     def in: (Box space, ?align: Symbol, ?stand: Symbol, ?by: :caps | :box, ?gap: Float?, ?leading: Float?) -> SetParagraph

@@ -4,14 +4,14 @@
 module Galley
   # A Paragraph set in a space, as Paragraph#in answers it.
   class SetParagraph < Data
-    # The paragraph set in +lines+, which all fit their space when +fits+.
+    # The paragraph set in `lines`, which all fit their space when `fits`.
     def self.new: (Array[Line] lines, bool fits) -> instance
                 | (lines: Array[Line], fits: bool) -> instance
 
     def initialize: (lines: Array[Line], fits: bool) -> void
 
     # The lines, from the top down, each standing where it goes. The text of
-    # one is its text named +:text+: <tt>line.texts[:text].string</tt>.
+    # one is its text named `:text`: `line.texts[:text].string`.
     attr_reader lines: Array[Line]
 
     # Whether the paragraph fits its space, as #fits? says.
