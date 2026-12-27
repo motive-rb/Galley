@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-27
+
 ### Fixed
 
 - `Galley::Stack#fit` leaves out only the blocks whose absence helps. At the smallest scale, it leaves out each block that has a `drop` rank and is too wide itself, and then, while the rest is too tall, the one with the lowest rank. A block that has to stay and is too wide no longer costs other blocks their place, and a block that's too wide no longer takes narrower ones of a lower rank with it.
@@ -55,7 +57,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Galley::Wrap`: text broken into lines that fit a width, filled, balanced, or with an indent kept.
 - `Galley::Kinsoku`: Japanese line breaks fixed by the kinsoku shori rules.
 
-[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/motive-rb/Galley/releases/tag/v0.3.1
 [0.3.0]: https://github.com/motive-rb/Galley/releases/tag/v0.3.0
 [0.2.0]: https://github.com/motive-rb/Galley/releases/tag/v0.2.0
 [0.1.2]: https://github.com/motive-rb/Galley/releases/tag/v0.1.2
