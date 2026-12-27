@@ -5,15 +5,17 @@
 
 module Galley
   class Dropping < Data.define(:room, :blocks)
-    def names = optional.each_with_object([]) do |block, names|
-      break names if room.holds?(without(names))
+    def names = next_to_go.flat_map { |block| [block.name, *without(block).names] }
 
-      names << block.name
-    end
+    private def next_to_go = [too_wide || lowest].compact
+
+    private def too_wide = optional.find { !room.wide_enough?(it) }
+
+    private def lowest = (optional.first unless room.deep_enough?(blocks))
 
     private def optional = blocks.select(&:drop).sort_by { it.drop.to_f }
 
-    private def without(names) = blocks.reject { names.include?(it.name) }
+    private def without(block) = with(blocks: blocks - [block])
   end
   private_constant :Dropping
 end

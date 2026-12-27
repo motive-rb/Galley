@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Galley
-  # Which of +blocks+ to leave out so that the rest fit #stack: those with
-  # a drop rank, the lowest first, as few as it takes, or all of them.
+  # Which of #blocks to leave out, among those with a drop rank: each one
+  # too wide for the #room, and then, the lowest rank first, as many as it
+  # takes for the rest to be no taller than the room, or all of them.
   #
   # Private to Galley: a caller can't name it.
   class Dropping < Data
@@ -21,8 +22,14 @@ module Galley
     # The names of the blocks to leave out.
     def names: () -> Array[untyped]
 
+    private def next_to_go: () -> Array[_Stacked]
+
+    private def too_wide: () -> _Stacked?
+
+    private def lowest: () -> _Stacked?
+
     private def optional: () -> Array[_Stacked]
 
-    private def without: (Array[untyped] names) -> Array[_Stacked]
+    private def without: (_Stacked block) -> Dropping
   end
 end

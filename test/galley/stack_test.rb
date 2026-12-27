@@ -91,10 +91,37 @@ class StackTest < Minitest::Test
     assert_equal [false, true], [placed.key?(:hint), placed.fits?]
   end
 
-  def test_a_thing_that_must_stay_and_is_too_wide_stays_and_everything_that_may_go_goes
-    placed = Stack.new(space: ROOM).fit([1.0]) { [Block.new(name: :score, height: 10.0, width: 201.0), Block.new(name: :hint, height: 10.0, drop: 1)] }
+  def test_a_thing_that_must_stay_and_is_too_wide_costs_nothing_else_its_place
+    placed = Stack.new(space: ROOM).fit([1.0, 0.9]) { [Block.new(name: :score, height: 10.0, width: 201.0), Block.new(name: :hint, height: 10.0, drop: 1)] }
 
-    assert_equal [true, false, false], [placed.key?(:score), placed.key?(:hint), placed.fits?]
+    assert_equal [%i[score hint], 0.9, false], [placed.boxes.keys, placed.scale, placed.fits?]
+  end
+
+  # A score that must stay, 200 tall, and a hint, a summary, and a banner that
+  # may go, in that order.
+  def column(score: 50.0, banner: 50.0) = [
+    Block.new(name: :score, height: 200.0, width: score),
+    Block.new(name: :hint, height: 50.0, drop: 1),
+    Block.new(name: :summary, height: 50.0, drop: 2),
+    Block.new(name: :banner, height: 50.0, width: banner, drop: 3),
+  ]
+
+  def test_a_block_too_wide_goes_whatever_its_rank_and_what_then_fits_stays
+    placed = Stack.new(space: ROOM).fit([1.0]) { column(banner: 201.0) }
+
+    assert_equal [%i[score hint summary], true], [placed.boxes.keys, placed.fits?]
+  end
+
+  def test_only_a_group_still_too_tall_leaves_out_its_lowest_ranks
+    placed = Stack.new(space: ROOM.with(height: 250.0)).fit([1.0]) { column(banner: 201.0) }
+
+    assert_equal [%i[score summary], true], [placed.boxes.keys, placed.fits?]
+  end
+
+  def test_a_thing_that_must_stay_and_is_too_wide_changes_nothing_about_what_else_goes
+    left = [300.0, 250.0].map { |height| Stack.new(space: ROOM.with(height:)).fit([1.0]) { column(score: 201.0, banner: 201.0) } }
+
+    assert_equal [[%i[score hint summary], false], [%i[score summary], false]], left.map { [it.boxes.keys, it.fits?] }
   end
 
   def test_type_shrinks_to_the_largest_scale_that_fits

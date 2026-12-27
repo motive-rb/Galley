@@ -12,9 +12,11 @@ module Galley
   #
   # #fit shrinks and drops what doesn't fit: given the blocks at each of
   # some scales, largest first, it places them at the largest scale they
-  # fit at, and only when even the smallest is too large does it leave out
-  # blocks with a drop rank, the lowest first, and then grows back to the
-  # largest scale that what is left fits at.
+  # fit at. Only when even the smallest is too large does it leave out
+  # blocks that have a drop rank: first each one that's too wide itself,
+  # whatever its rank, and then, while the rest is too tall, the one with
+  # the lowest rank. What is left grows back to the largest scale it fits
+  # at.
   class Stack < Data
     # How far past its space a group, or one thing in it, may run and still
     # fit, so that sizes that add up to the space's with a little rounding
@@ -58,8 +60,10 @@ module Galley
 
     # The places of the blocks that +blocks+ gives for a scale, at the
     # largest of +scales+ they fit at, with as few blocks dropped as that
-    # takes; at the last of +scales+, with every block that must stay, when
-    # nothing fits.
+    # takes. When a block without a drop rank is too wide even at the last
+    # of +scales+, or such blocks are too tall together, the places are at
+    # that scale and don't fit (Places#fits?). One that's too wide costs no
+    # other block its place.
     def fit: (Array[Float] scales) { (Float scale) -> Array[_Stacked] } -> Places
 
     # Each of +lines+, by name, standing where the stack puts it: one under

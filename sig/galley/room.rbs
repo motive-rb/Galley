@@ -21,9 +21,12 @@ module Galley
     # little rounding fit.
     def holds?: (Array[_Stacked] blocks) -> bool
 
-    private def deep_enough?: (Array[_Stacked] blocks) -> bool
+    # Whether +blocks+, their heights and the gaps between them, are no
+    # taller than the #space, within Stack::SLACK.
+    def deep_enough?: (Array[_Stacked] blocks) -> bool
 
-    private def wide_enough?: (Array[_Stacked] blocks) -> bool
+    # Whether +block+ is no wider than the #space, within Stack::SLACK.
+    def wide_enough?: (_Stacked block) -> bool
 
     private def deepest: () -> Float
 

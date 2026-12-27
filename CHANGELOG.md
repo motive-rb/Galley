@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `Galley::Stack#fit` leaves out only the blocks whose absence helps. At the smallest scale, it leaves out each block that has a `drop` rank and is too wide itself, and then, while the rest is too tall, the one with the lowest rank. A block that has to stay and is too wide no longer costs other blocks their place, and a block that's too wide no longer takes narrower ones of a lower rank with it.
+
 ## [0.3.0] - 2026-12-27
 
 ### Added
