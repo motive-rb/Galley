@@ -20,5 +20,16 @@ module Galley
     # Whether the paragraph fits its space both ways: no line is wider than
     # the space, and together they are no taller.
     def fits?: () -> bool
+
+    # The paragraph's words, in reading order, whichever line each is on: those
+    # of its first line, then those of the next (Line#words). So they count as a
+    # voice says them.
+    #
+    #     caption = Galley::Paragraph.new(font:, string: "Cutter releases each commit that passes CI.")
+    #     caption.in(box).words[6].string  # => "CI."
+    #
+    # A word that was broken between lines is a word on each of them
+    # (Paragraph.new's `wide_words`). A paragraph without lines has no words.
+    def words: () -> Array[Word]
   end
 end

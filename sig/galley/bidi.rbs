@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # The words of a text, stood where a reader of their scripts looks for them:
+  # the Unicode Bidirectional Algorithm (https://www.unicode.org/reports/tr9/),
+  # by whole words. A text goes the way its first letter does, and words that go
+  # the other way stand together, as a group, in the order of their script.
+  #
+  # Private to Galley: a caller can't name it.
+  class Bidi < Data
+    # The words `words` of a text that stands `across`, each where it would stand
+    # if every script went from left to right.
+    def self.new: (Array[Part] words, Span across) -> instance
+
+    def initialize: (Array[Part] words, Span across) -> void
+
+    # The words, in reading order.
+    attr_reader words: Array[Part]
+
+    # Where the text stands across.
+    attr_reader across: Span
+
+    # The words, in reading order, each standing where a reader looks for it.
+    def placed: () -> Array[Part]
+
+    # The words when all of them go the way of the text.
+    private def based: () -> Array[Part]
+
+    private def directions: () -> Directions
+  end
+end

@@ -23,6 +23,8 @@ module Galley
 
     def caps = stance.caps
 
+    def words = spelling.words
+
     def column(index) = stance.column(index)
 
     def columns_within(room) = set.columns_within(room)
@@ -30,6 +32,8 @@ module Galley
     def block(name, by:, gap: 0.0) = Standing.new(name, self, by, gap)
 
     private def stance = Stance.new(set, left, baseline)
+
+    private def spelling = Spelling.new(set, box)
 
     private def set = Texts.new(texts)
   end

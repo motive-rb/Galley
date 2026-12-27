@@ -25,6 +25,9 @@ module Galley
     # each standing on +baseline+.
     def boxes: (Float left, Float baseline) -> Hash[untyped, Box]
 
+    # Where each text starts across, by name, the first at `left`.
+    def starts: (Float left) -> Hash[untyped, Float]
+
     # How wide one character of the first text's font is.
     def cell: () -> Float
 

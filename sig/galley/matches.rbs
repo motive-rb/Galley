@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # Every place where a string matches a pattern.
+  #
+  # Private to Galley: a caller can't name it.
+  module Matches
+    # Each match of `pattern` in `string`, in order, after what is before it in
+    # `string`.
+    def self.in: (String string, Regexp pattern) -> Array[[String, String]]
+  end
+end

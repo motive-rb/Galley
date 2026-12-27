@@ -25,6 +25,18 @@ module Fonts
     def width(text) = text.size * advance
   end
 
+  # A font whose every character is 10 wide, but that kerns: each of +pairs+ is
+  # so much closer together, or further apart, than its two characters are.
+  Kerned = Data.define(:pairs) do
+    def ascent = 8.0
+
+    def descent = 2.0
+
+    def cap_height = 7.0
+
+    def width(text) = (text.size * 10.0) + text.each_char.each_cons(2).sum { pairs.fetch(it.join, 0.0) }
+  end
+
   # A font that notes in +measured+ each text it measures.
   Counting = Data.define(:measured) do
     def ascent = 1.0

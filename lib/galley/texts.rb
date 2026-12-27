@@ -9,7 +9,9 @@ module Galley
 
     def type = Type.around(settings.values.map(&:type))
 
-    def boxes(left, baseline) = lineup.starts(left).to_h { |name, start| [name, settings.fetch(name).box(start, baseline)] }
+    def boxes(left, baseline) = starts(left).to_h { |name, start| [name, settings.fetch(name).box(start, baseline)] }
+
+    def starts(left) = lineup.starts(left)
 
     def cell = by_name.values.first.cell
 

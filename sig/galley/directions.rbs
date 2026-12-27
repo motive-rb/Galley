@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # Which way each word of a text goes, and so which of them stand together.
+  #
+  # Private to Galley: a caller can't name it.
+  class Directions < Data
+    # Matches a letter of a script written from right to left, such as Hebrew
+    # and Arabic: the ranges that Unicode keeps for those scripts
+    # (DerivedBidiClass.txt).
+    #
+    # Private to Galley: a caller can't name it.
+    RIGHT_TO_LEFT: Regexp
+
+    # The code of each direction, by what a word of that direction matches. The
+    # first match counts. "R" is right to left, and "L" left to right, as the
+    # word's first letter goes. Without a letter, it's "D" for a number, and "N"
+    # for anything else, such as a dash.
+    #
+    # Private to Galley: a caller can't name it.
+    CODES: Hash[Regexp, String]
+
+    # Matches the #codes of a group, by the direction of the text: words that go
+    # the other way, and what stands between them, up to the last such word or
+    # number. Any other word is a group by itself.
+    #
+    # Private to Galley: a caller can't name it.
+    GROUPS: Hash[String, Regexp]
+
+    # The directions of `words`.
+    def self.of: (Array[String] words) -> Directions
+
+    private def self.code: (String word) -> String?
+
+    # Directions by their `codes`.
+    def self.new: (String codes) -> instance
+
+    def initialize: (String codes) -> void
+
+    # The code of each word's direction, in reading order.
+    attr_reader codes: String
+
+    # Whether the text goes from right to left, as its first letter does.
+    def leftward?: () -> bool
+
+    # `words`, of which these are the directions, in groups. The words of a group
+    # of several go the other way from the text.
+    def groups: (Array[Part] words) -> Array[Array[Part]]
+
+    private def matches: () -> Array[[String, String]]
+
+    private def base: () -> String
+  end
+end

@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # What a line's text is made of, and where each of it stands in the line.
+  #
+  # Private to Galley: a caller can't name it.
+  class Spelling < Data
+    # The spelling of a line of `texts` whose line box is `box`.
+    def self.new: (Texts texts, Box box) -> instance
+
+    def initialize: (Texts texts, Box box) -> void
+
+    # The line's texts.
+    attr_reader texts: Texts
+
+    # The line's box.
+    attr_reader box: Box
+
+    # The line's words, in reading order.
+    def words: () -> Array[Word]
+
+    private def parts: () -> Array[Part]
+
+    private def readings: () -> Array[Reading]
+
+    private def reading: (untyped name, Float start) -> Reading
+
+    # How many characters are in the texts before the one named `name`.
+    private def before: (untyped name) -> Integer
+
+    private def strings: () -> Hash[untyped, Text]
+  end
+end

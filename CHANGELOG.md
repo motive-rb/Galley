@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `Galley::Line#words` answers a line's words in reading order, each a `Galley::Word` with its `string` and the `box` it stands in, so you can highlight a word as a voice says it. It works with every font. A word that's set in several of the line's texts is one word, and words in Arabic, Hebrew, and other right-to-left scripts stand where their readers look for them.
+- `Galley::SetParagraph#words` answers the words of a whole paragraph in reading order, whichever line each is on.
+
 ## [0.4.0] - 2026-12-27
 
 ### Changed

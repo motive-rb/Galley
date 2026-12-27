@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # A word, or the piece of one that's in one of a line's texts, and where it
+  # stands across.
+  #
+  # Private to Galley: a caller can't name it.
+  class Part < Data
+    # `parts`, with those joined that have no character between them: a word
+    # that's set in several texts.
+    def self.joined: (Array[Part] parts) -> Array[Part]
+
+    # `parts`, each turned about the middle of the span `about`, which is the
+    # one they take up together unless given.
+    def self.turned: (Array[Part] parts, ?Span about) -> Array[Part]
+
+    # The part `string`, with `first` characters before it in the line, `width`
+    # wide from `start`.
+    def self.new: (Integer first, String string, Float start, Float width) -> instance
+
+    def initialize: (Integer first, String string, Float start, Float width) -> void
+
+    # How many characters of the line are before the part.
+    attr_reader first: Integer
+
+    # The part's characters.
+    attr_reader string: String
+
+    # Where the part starts across.
+    attr_reader start: Float
+
+    # How wide the part is.
+    attr_reader width: Float
+
+    # How many characters of the line are before the end of the part.
+    def last: () -> Integer
+
+    # Where the part ends across.
+    def finish: () -> Float
+
+    # Where the part stands across.
+    def span: () -> Span
+
+    # This part and `other`, which follows it, as one.
+    def +: (Part other) -> Part
+
+    # The part as far from the start of `about` as it was from its finish.
+    def turned: (Span about) -> Part
+
+    # The part as a word of the line whose line box is `line`.
+    def word: (Box line) -> Word
+  end
+end

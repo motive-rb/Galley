@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # A word of a Line, and where it stands: what Line#words and
+  # SetParagraph#words answer.
+  class Word < Data
+    # The word `string`, standing in `box`.
+    def self.new: (String string, Box box) -> instance
+                | (string: String, box: Box) -> instance
+
+    def initialize: (string: String, box: Box) -> void
+
+    # The word's characters, the punctuation beside them included.
+    attr_reader string: String
+
+    # Where the word stands: as wide as its font measures it, and as tall as the
+    # box of its line (Line#box). A word that's set in several of a line's texts
+    # reaches from the first of them to the last.
+    attr_reader box: Box
+  end
+end
