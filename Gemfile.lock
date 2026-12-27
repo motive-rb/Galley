@@ -1,5 +1,5 @@
 GIT
-  remote: https://github.com/setdef/Fount
+  remote: https://github.com/motive-rb/Fount
   revision: 23879539df6928d97d833599bc4b2de215431e84
   specs:
     fount (0.1.0)

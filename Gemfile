@@ -30,5 +30,5 @@ group :check do
   # seams). No code of the gem needs Fount to run, so it belongs to the checks
   # alone. Fount isn't on RubyGems.org, so Bundler installs it from GitHub, at
   # the commit that Gemfile.lock locks.
-  gem "fount", git: "https://github.com/setdef/Fount"
+  gem "fount", git: "https://github.com/motive-rb/Fount"
 end
