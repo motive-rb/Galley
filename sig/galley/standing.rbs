@@ -36,9 +36,9 @@ module Galley
     # +nil+: a line always stays when a stack leaves blocks out.
     def drop: () -> nil
 
-    # The line's #name and its box, with its top at +top+ and its middle
-    # across at +middle+.
-    def placed: (Float top, Float middle) -> [untyped, Box]
+    # The line's #name and its box, with its top at +top+, placed in the
+    # span +across+ as +align+ says.
+    def placed: (Float top, Span across, Symbol align) -> [untyped, Box]
 
     # The line, by its #name, standing where +boxes+ places its box.
     def lines: (Hash[untyped, Box] boxes) -> Hash[untyped, Line]

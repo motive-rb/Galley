@@ -6,8 +6,8 @@ module Galley
   # wide as given and #gap after the one before, as tall as the space. As
   # a group they are centered in the space by their middle (#align
   # +:middle+), even when too wide for it; centered only when they fit
-  # (+:center+), starting at the left otherwise; or from its left
-  # (+:start+). To center a row on a point, give it a space with no width
+  # (+:center+), starting at the left otherwise; from its left (+:start+);
+  # or finishing at its right (+:finish+). To center a row on a point, give it a space with no width
   # at that point.
   class Row < Data
     # A row in +space+, its things +gap+ apart, aligned as +align+ says.
@@ -21,7 +21,7 @@ module Galley
     # The gap between one thing and the next.
     attr_reader gap: Float
 
-    # +:middle+, +:center+, or +:start+.
+    # +:start+, +:center+, +:middle+, or +:finish+.
     attr_reader align: Symbol
 
     # Whether +widths+, and the gaps between them, are no wider than the

@@ -19,6 +19,8 @@ class RowTest < Minitest::Test
     assert_equal [Box.new(x: 240.0, y: 300.0, width: 120.0, height: 50.0), true], [places[:play], places.fits?]
   end
 
+  def test_a_row_can_finish_at_the_right_of_its_space = assert_equal BAR.right, Row.new(space: BAR, gap: 10.0, align: :finish).place(BUTTONS).bounds.right
+
   def test_a_row_can_start_at_the_left_of_its_space = assert_equal 0.0, Row.new(space: BAR, gap: 10.0, align: :start).place(BUTTONS)[:back].x
 
   def test_a_row_centered_on_a_point_is_centered_in_a_space_with_no_width = assert_equal 40.0, Row.new(space: BAR.with(x: 200.0, width: 0.0), gap: 10.0).place(BUTTONS)[:back].x

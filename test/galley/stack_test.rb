@@ -29,6 +29,24 @@ class StackTest < Minitest::Test
     assert placed.fits?
   end
 
+  # A block 80 wide and a line 90 wide in a space from 100 across, 200 wide.
+  def test_a_stack_places_each_thing_across_its_space_as_align_says
+    space = ROOM.with(x: 100.0)
+    things = [Block.new(name: :a, height: 40.0, width: 80.0), CARD[:title].block(:title, by: :caps)]
+    lefts = %i[start center middle finish].map { Stack.new(space:, align: it).place(things).boxes.values.map(&:x) }
+
+    assert_equal [[100.0, 100.0], [160.0, 155.0], [160.0, 155.0], [220.0, 210.0]], lefts
+  end
+
+  def test_a_thing_too_wide_runs_past_both_sides_by_default_and_as_align_says_otherwise
+    wide = [Block.new(name: :a, height: 40.0, width: 300.0)]
+    stacks = [Stack.new(space: ROOM), *%i[start center middle finish].map { Stack.new(space: ROOM, align: it) }]
+
+    assert_equal [-50.0, 0.0, 0.0, -50.0, -100.0], stacks.map { it.place(wide)[:a].x }
+  end
+
+  def test_stacked_lines_start_where_their_places_do = assert_equal [0.0, 0.0], Stack.new(space: ROOM, align: :start).lines(CARD, by: :caps).values.map(&:left)
+
   def test_a_stack_stands_at_the_top_of_its_space_in_its_middle_or_at_its_bottom = assert_equal [100.0, 230.0, 360.0], %i[start middle finish].map { Stack.new(space: ROOM, stand: it).place([Block.new(name: :a, height: 40.0)])[:a].y }
 
   def test_a_group_too_tall_runs_past_both_ends_standing_in_the_middle_and_past_the_top_standing_at_the_bottom = assert_equal [50.0, 0.0], %i[middle finish].map { Stack.new(space: ROOM, stand: it).place([Block.new(name: :a, height: 400.0)])[:a].y }

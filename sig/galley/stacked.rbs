@@ -21,9 +21,9 @@ module Galley
     # +nil+ for a thing that always stays.
     def drop: () -> Float?
 
-    # The thing's name and its box, with its top at +top+ and its middle
-    # across at +middle+.
-    def placed: (Float top, Float middle) -> [untyped, Box]
+    # The thing's name and its box, with its top at +top+, placed in the
+    # span +across+ as +align+ says.
+    def placed: (Float top, Span across, Symbol align) -> [untyped, Box]
 
     # The lines that stand in the thing's place among +boxes+, by name:
     # none for a block, and the line itself for a line.

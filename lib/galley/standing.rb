@@ -11,7 +11,7 @@ module Galley
 
     def drop = nil
 
-    def placed(top, middle) = block.placed(top, middle)
+    def placed(top, across, align) = block.placed(top, across, align)
 
     def lines(boxes) = { name => stand(boxes.fetch(name)) }
 

@@ -7,9 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `Galley::Stack` takes `align:` to place each thing across its space: `:start` at its left, `:center`, `:middle` (the default), or `:finish` at its right. `:center` starts a thing too wide for the space at its left, and `:middle` keeps it centered.
+
 ### Changed
 
 - **Breaking:** `Galley::Stack` takes `stand:`, not `align:`, to place its things down its space: `Stack.new(space: box, stand: :start)` starts them at the top. It takes `:start`, `:center` (the default), `:middle`, and `:finish`.
+- **Breaking:** `Galley::Block#placed` takes the span across and an alignment, `placed(top, across, align)`, not a middle.
 
 ## [0.1.2] - 2026-12-27
 

@@ -4,10 +4,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Galley
-  class Stack < Data.define(:space, :stand)
+  class Stack < Data.define(:space, :align, :stand)
     SLACK = 1e-6
 
-    def initialize(space:, stand: :center) = super
+    def initialize(space:, align: :middle, stand: :center) = super
 
     def place(blocks, scale: 1.0) = placing(blocks, boxes(blocks), scale)
 
@@ -23,9 +23,9 @@ module Galley
 
     private def boxes(blocks) = placed(blocks, tops(blocks))
 
-    private def placed(blocks, tops) = blocks.each_with_index.to_h { |block, index| block.placed(tops.fetch(index), middle) }
+    private def placed(blocks, tops) = blocks.each_with_index.to_h { |block, index| block.placed(tops.fetch(index), across, align) }
 
-    private def middle = space.center_x
+    private def across = space.across
 
     private def tops(blocks) = Run.of(blocks).starts_in(space.down, stand)
   end

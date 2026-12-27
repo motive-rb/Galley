@@ -9,7 +9,7 @@ module Galley
 
     def self.center(span, length) = span.start + [(span.length - length) / 2.0, 0.0].max
 
-    def self.middle(span, length) = span.start + ((span.length - length) / 2.0)
+    def self.middle(span, length) = span.middle - (length / 2.0)
 
     def self.finish(span, length) = span.finish - length
 

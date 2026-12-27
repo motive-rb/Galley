@@ -3,9 +3,9 @@
 
 module Galley
   # Blocks one under another inside a #space, each its gap below the one
-  # before, centered across the space. #stand places them down it, as a
-  # group. Lines of type go among the blocks, each standing by one of its
-  # boxes (Line#block).
+  # before. #align places each one across the space, and #stand places them
+  # down it, as a group. Lines of type go among the blocks, each standing by
+  # one of its boxes (Line#block).
   #
   # Things fit when, one under another, they are no taller than the space,
   # and none of them is wider than it.
@@ -21,7 +21,17 @@ module Galley
     # fit.
     SLACK: Float
 
-    # A stack in +space+ whose things stand down it as +stand+ says:
+    # A stack in +space+ whose things go across it as +align+ says, each by
+    # its own width:
+    #
+    # [+:start+] starting at its left, a thing too wide running past its
+    #            right.
+    # [+:center+] centered, or starting at its left when too wide.
+    # [+:middle+] centered, a thing too wide running past both sides alike.
+    # [+:finish+] finishing at its right, a thing too wide running past its
+    #             left.
+    #
+    # and whose things, as a group, stand down it as +stand+ says:
     #
     # [+:start+] from its top, a group too tall running past its bottom.
     # [+:center+] in its middle, or from its top when too tall.
@@ -29,12 +39,15 @@ module Galley
     #             its bottom alike.
     # [+:finish+] ending at its bottom, a group too tall running past its
     #             top.
-    def self.new: (space: Box, ?stand: Symbol) -> instance
+    def self.new: (space: Box, ?align: Symbol, ?stand: Symbol) -> instance
 
-    def initialize: (space: Box, ?stand: Symbol) -> void
+    def initialize: (space: Box, ?align: Symbol, ?stand: Symbol) -> void
 
     # Where the blocks go.
     attr_reader space: Box
+
+    # +:start+, +:center+, +:middle+, or +:finish+.
+    attr_reader align: Symbol
 
     # +:start+, +:center+, +:middle+, or +:finish+.
     attr_reader stand: Symbol
@@ -50,8 +63,8 @@ module Galley
     def fit: (Array[Float] scales) { (Float scale) -> Array[_Stacked] } -> Places
 
     # Each of +lines+, by name, standing where the stack puts it: one under
-    # another, each +gap+ below the one before, centered across the space,
-    # and as a group down it as #stand says. Lines stack by
+    # another, each +gap+ below the one before, each across the space as
+    # #align says, and as a group down it as #stand says. Lines stack by
     # their capitals (+by+ +:caps+), each gap from one line's baseline to
     # the top of the next line's capitals, or by their line boxes (+:box+),
     # each gap from one line box's bottom to the next one's top.
@@ -67,7 +80,7 @@ module Galley
 
     private def placed: (Array[_Stacked] blocks, Array[Float] tops) -> Hash[untyped, Box]
 
-    private def middle: () -> Float
+    private def across: () -> Span
 
     private def tops: (Array[_Stacked] blocks) -> Array[Float]
   end
