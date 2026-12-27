@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-27
+
 ### Added
 
 - `Galley::Paragraph`: text broken into lines and stood in a space in one step. `Paragraph.new(font:, string:).in(box, align: :start, stand: :finish, leading: 58.0)` answers a `Galley::SetParagraph`, whose `lines` already stand where they go and whose `fits?` says whether they fit the space both ways. Lines come out as even as the words allow, or each as full as it goes with `wrap: :full`. They stand `leading:` apart, from one baseline to the next, or `gap:` apart, from one line box to the next or, with `by: :caps`, from one baseline to the next line's capitals.
@@ -61,7 +63,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Galley::Wrap`: text broken into lines that fit a width, filled, balanced, or with an indent kept.
 - `Galley::Kinsoku`: Japanese line breaks fixed by the kinsoku shori rules.
 
-[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.3.2...HEAD
+[0.3.2]: https://github.com/motive-rb/Galley/releases/tag/v0.3.2
 [0.3.1]: https://github.com/motive-rb/Galley/releases/tag/v0.3.1
 [0.3.0]: https://github.com/motive-rb/Galley/releases/tag/v0.3.0
 [0.2.0]: https://github.com/motive-rb/Galley/releases/tag/v0.2.0
