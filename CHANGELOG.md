@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-27
+
 ### Added
 
 - `Galley::Line#words` answers a line's words in reading order, each a `Galley::Word` with its `string` and the `box` it stands in, so you can highlight a word as a voice says it. It works with every font. A word that's set in several of the line's texts is one word, and words in Arabic, Hebrew, and other right-to-left scripts stand where their readers look for them.
@@ -85,7 +87,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Galley::Wrap`: text broken into lines that fit a width, filled, balanced, or with an indent kept.
 - `Galley::Kinsoku`: Japanese line breaks fixed by the kinsoku shori rules.
 
-[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/motive-rb/Galley/releases/tag/v0.4.1
 [0.4.0]: https://github.com/motive-rb/Galley/releases/tag/v0.4.0
 [0.3.3]: https://github.com/motive-rb/Galley/releases/tag/v0.3.3
 [0.3.2]: https://github.com/motive-rb/Galley/releases/tag/v0.3.2
