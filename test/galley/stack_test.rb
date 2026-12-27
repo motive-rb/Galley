@@ -47,6 +47,36 @@ class StackTest < Minitest::Test
     assert_nil Stack.new(space: ROOM).place([]).bounds
   end
 
+  def test_a_line_wider_than_its_space_does_not_fit_by_either_of_its_boxes
+    line = Line.of(Fonts::Sans.new(20.0), "Twelve chars")
+
+    assert_equal [false, false], %i[caps box].map { Stack.new(space: ROOM.with(width: 20.0)).place([line.block(:caption, by: it)]).fits? }
+  end
+
+  def test_each_thing_has_to_fit_across_and_a_rounding_error_past_the_space_does
+    widths = [[200.0, 10.0], [200.0 + 1e-9, 10.0], [10.0, 201.0]]
+
+    assert_equal [true, true, false], widths.map { |pair| Stack.new(space: ROOM).place(pair.map { Block.new(name: it, height: 1.0, width: it) }).fits? }
+  end
+
+  def test_type_shrinks_until_it_fits_across
+    placed = Stack.new(space: ROOM).fit([1.0, 0.5]) { |scale| [Block.new(name: :a, height: 10.0, width: 300 * scale)] }
+
+    assert_equal [0.5, true], [placed.scale, placed.fits?]
+  end
+
+  def test_a_block_too_wide_at_the_smallest_scale_is_left_out_when_it_may_be
+    placed = Stack.new(space: ROOM).fit([1.0]) { [Block.new(name: :score, height: 10.0), Block.new(name: :hint, height: 10.0, width: 201.0, drop: 1)] }
+
+    assert_equal [false, true], [placed.key?(:hint), placed.fits?]
+  end
+
+  def test_a_thing_that_must_stay_and_is_too_wide_stays_and_everything_that_may_go_goes
+    placed = Stack.new(space: ROOM).fit([1.0]) { [Block.new(name: :score, height: 10.0, width: 201.0), Block.new(name: :hint, height: 10.0, drop: 1)] }
+
+    assert_equal [true, false, false], [placed.key?(:score), placed.key?(:hint), placed.fits?]
+  end
+
   def test_type_shrinks_to_the_largest_scale_that_fits
     placed = Stack.new(space: ROOM).fit([1.0, 0.9, 0.8, 0.7]) { |scale| [Block.new(name: :a, height: 360 * scale)] }
 
@@ -105,7 +135,7 @@ class StackTest < Minitest::Test
   def test_only_lines_stand_among_the_places = assert_equal %i[title], Stack.new(space: FRAME).place([CARD[:title].block(:title, by: :caps), buttons(0.0)]).lines.keys
 
   def test_a_line_shrinks_with_the_scale_its_stack_fits_at
-    placed = Stack.new(space: ROOM).fit([2.0, 1.0]) { |scale| [Line.of(Fonts::Sans.new(160.0 * scale), "Over").block(:title, by: :box), buttons(10.0)] }
+    placed = Stack.new(space: ROOM.with(width: 400.0)).fit([2.0, 1.0]) { |scale| [Line.of(Fonts::Sans.new(160.0 * scale), "Over").block(:title, by: :box), buttons(10.0)] }
 
     assert_equal [1.0, 260.0], [placed.scale, placed.lines.fetch(:title).baseline]
   end

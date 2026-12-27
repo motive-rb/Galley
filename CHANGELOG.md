@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `Galley::Stack#place` and `#fit` answer that things fit only when they fit across the stack's space as well as down it. A block or line wider than the space doesn't fit, so `#fit` answers a smaller scale for it, and leaves out blocks that have a `drop` rank when the smallest scale is still too large.
+
 ## [0.1.1] - 2026-12-27
 
 ### Changed

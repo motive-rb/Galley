@@ -30,6 +30,9 @@ module Galley
     # How tall the line's box is.
     def height: () -> Float
 
+    # How wide the line's box is.
+    def width: () -> Float
+
     # +nil+: a line always stays when a stack leaves blocks out.
     def drop: () -> nil
 

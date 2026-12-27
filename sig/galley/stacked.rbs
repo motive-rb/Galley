@@ -11,6 +11,9 @@ module Galley
     # How tall the thing is.
     def height: () -> Float
 
+    # How wide the thing is.
+    def width: () -> Float
+
     # How far below the thing before it the thing goes.
     def gap: () -> Float
 

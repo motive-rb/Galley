@@ -8,14 +8,18 @@ module Galley
   # the space starts at its top and runs past its bottom. Lines of type go
   # among the blocks, each standing by one of its boxes (Line#block).
   #
+  # Things fit when, one under another, they are no taller than the space,
+  # and none of them is wider than it.
+  #
   # #fit shrinks and drops what doesn't fit: given the blocks at each of
   # some scales, largest first, it places them at the largest scale they
   # fit at, and only when even the smallest is too large does it leave out
   # blocks with a drop rank, the lowest first, and then grows back to the
   # largest scale that what is left fits at.
   class Stack < Data
-    # How far past its space a group may run and still fit, so that sizes
-    # that add up to the space's height with a little rounding fit.
+    # How far past its space a group, or one thing in it, may run and still
+    # fit, so that sizes that add up to the space's with a little rounding
+    # fit.
     SLACK: Float
 
     # A stack in +space+, centered down it (+:center+) or from its top

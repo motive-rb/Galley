@@ -15,7 +15,7 @@ module Galley
 
     def lines(lines, by:, gap: 0.0) = place(lines.map { |name, line| line.block(name, by:, gap:) }).lines
 
-    private def room = Room.new(space.height)
+    private def room = Room.new(space)
 
     private def placing(blocks, boxes, scale) = Places.new(boxes:, scale:, fits: room.holds?(blocks), lines: standing(blocks, boxes))
 

@@ -2,21 +2,31 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Galley
-  # How much of a space blocks may take up down it.
+  # The space blocks have to fit, one under another down it and each one
+  # across it.
   #
   # Private to Galley: a caller can't name it.
   class Room < Data
-    # A room +extent+ long.
-    def self.new: (Float extent) -> instance
+    # The room of +space+.
+    def self.new: (Box space) -> instance
 
-    def initialize: (Float extent) -> void
+    def initialize: (Box space) -> void
 
-    # How long the space is.
-    attr_reader extent: Float
+    # The space.
+    attr_reader space: Box
 
     # Whether +blocks+, their heights and the gaps between them, are no
-    # taller than the room's #extent, within Stack::SLACK, so that
-    # heights that add up to the extent with a little rounding fit.
+    # taller than the #space, and none of them is wider than it, both
+    # within Stack::SLACK, so that sizes that add up to the space's with a
+    # little rounding fit.
     def holds?: (Array[_Stacked] blocks) -> bool
+
+    private def deep_enough?: (Array[_Stacked] blocks) -> bool
+
+    private def wide_enough?: (Array[_Stacked] blocks) -> bool
+
+    private def deepest: () -> Float
+
+    private def widest: () -> Float
   end
 end

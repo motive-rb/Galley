@@ -17,18 +17,33 @@ require "galley"
 # places; its lines broken to a width, with every width it measured; its
 # headings and its name shrunk and grown; its rows, grids, and keypads;
 # its credits' lines; and its Stats cards.
+#
+# Dot Popper's Column looked only at heights, so a few of its stacks hold a
+# block wider than their room, which a Stack says doesn't fit. Those stacks
+# are checked for that instead of against their recorded places.
 class DotPopperProofTest < Minitest::Test
   include Galley
 
   RECORDED = JSON.parse(File.read(File.join(__dir__, "dot_popper.json")))
   ALIGN = { "center" => :center, "top" => :start }.freeze
 
-  def test_every_column_of_blocks = RECORDED.fetch("stacks").each do |call|
-    by_scale = call.fetch("blocks")
-    stack = Stack.new(space: box(call.fetch("room")), align: ALIGN.fetch(call.fetch("align")))
-    places = stack.fit(call.fetch("scales")) { |scale| by_scale.fetch(scale.to_s).map { |name, height, gap, width, drop| Block.new(name:, height:, gap:, width:, drop:) } }
+  WIDER_THAN_ROOM, IN_ROOM = RECORDED.fetch("stacks").partition do |call|
+    call.fetch("blocks").values.flatten(1).any? { |_name, _height, _gap, width, _drop| width > call.fetch("room")[2] }
+  end
 
-    assert_equal call.fetch("digest"), digest(places), call.fetch("room").inspect
+  def test_every_column_of_blocks = IN_ROOM.each do |call|
+    assert_equal call.fetch("digest"), digest(column(call)), call.fetch("room").inspect
+  end
+
+  def test_no_column_says_that_a_block_wider_than_its_room_fits
+    assert_equal 5, WIDER_THAN_ROOM.size
+
+    WIDER_THAN_ROOM.each do |call|
+      places = column(call)
+      too_wide = places.boxes.values.any? { it.width > call.fetch("room")[2] }
+
+      assert_equal !too_wide, places.fits?, call.fetch("room").inspect
+    end
   end
 
   def test_every_line_filled_balanced_broken_and_hanging = RECORDED.fetch("lines").each do |kind, calls|
@@ -156,6 +171,12 @@ class DotPopperProofTest < Minitest::Test
   # column's left edge from the grid, and its top from the column's stack.
   def test_every_set_of_stats_cards = RECORDED.fetch("stats").each do |call|
     assert_equal call.fetch("placed"), stats_cards(call)
+  end
+
+  private def column(call)
+    by_scale = call.fetch("blocks")
+    stack = Stack.new(space: box(call.fetch("room")), align: ALIGN.fetch(call.fetch("align")))
+    stack.fit(call.fetch("scales")) { |scale| by_scale.fetch(scale.to_s).map { |name, height, gap, width, drop| Block.new(name:, height:, gap:, width:, drop:) } }
   end
 
   private def heading(call, fit, safe, margin, center, back)

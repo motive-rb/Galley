@@ -7,6 +7,8 @@ module Galley
   class Standing < Data.define(:name, :line, :by, :gap)
     def height = reach.height
 
+    def width = reach.width
+
     def drop = nil
 
     def placed(top, middle) = block.placed(top, middle)
@@ -17,7 +19,7 @@ module Galley
 
     private def baseline_in(place) = place.y - reach.y
 
-    private def block = Block.new(name:, height:, gap:, width: reach.width)
+    private def block = Block.new(name:, height:, gap:, width:)
 
     private def reach = line.with(baseline: 0.0).public_send(by)
   end
