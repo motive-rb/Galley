@@ -17,21 +17,19 @@ module Galley
 
     def across(space, baseline: self.baseline, align: :start) = with(left: Align.call(align, space, width), baseline:)
 
-    def [](name) = set.boxes(left, baseline)[name]
+    def [](name) = stance[name]
 
-    def box = type.line_box(span, baseline)
+    def box = stance.box
 
-    def caps = type.caps_box(span, baseline)
+    def caps = stance.caps
 
-    def column(index) = set.column(left, baseline, index)
+    def column(index) = stance.column(index)
 
     def columns_within(room) = set.columns_within(room)
 
     def block(name, by:, gap: 0.0) = Standing.new(name, self, by, gap)
 
-    private def span = Span.new(left, width)
-
-    private def type = set.type
+    private def stance = Stance.new(set, left, baseline)
 
     private def set = Texts.new(texts)
   end

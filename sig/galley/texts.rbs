@@ -25,17 +25,11 @@ module Galley
     # each standing on +baseline+.
     def boxes: (Float left, Float baseline) -> Hash[untyped, Box]
 
-    # The box of the column at +index+, from 0, of texts whose characters
-    # are all as wide as the first text's "0", the first column starting
-    # at +left+, as tall as the line box of the texts on +baseline+.
-    def column: (Float left, Float baseline, Integer index) -> Box
+    # How wide one character of the first text's font is.
+    def cell: () -> Float
 
     # How many columns of the first text's font fit in +room+.
     def columns_within: (Float room) -> Integer
-
-    private def columns: (Float left) -> Pitch
-
-    private def cell: () -> Float
 
     private def lineup: () -> Lineup
 

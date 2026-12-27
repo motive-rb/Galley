@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # Where a Line's texts stand: the first from #left, all of them on #baseline.
+  #
+  # Private to Galley: a caller can't name it.
+  class Stance < Data
+    # The stance of `texts` from `left` on `baseline`.
+    def self.new: (Texts texts, Float left, Float baseline) -> instance
+
+    def initialize: (Texts texts, Float left, Float baseline) -> void
+
+    # The line's texts.
+    attr_reader texts: Texts
+
+    # Where the first text starts across.
+    attr_reader left: Float
+
+    # The y of the line that the texts stand on.
+    attr_reader baseline: Float
+
+    # The line box of the text named `name`, or `nil` for one that isn't there.
+    def []: (untyped name) -> Box?
+
+    # The line box of all the texts together.
+    def box: () -> Box
+
+    # The box of all the texts' capitals together.
+    def caps: () -> Box
+
+    # The box of the column at `index`, from 0, of texts whose characters are
+    # all as wide as the first text's "0".
+    def column: (Integer index) -> Box
+
+    private def type: () -> Type
+
+    private def across: () -> Span
+
+    private def columns: () -> Pitch
+  end
+end

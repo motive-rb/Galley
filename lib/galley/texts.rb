@@ -11,13 +11,9 @@ module Galley
 
     def boxes(left, baseline) = lineup.starts(left).to_h { |name, start| [name, settings.fetch(name).box(start, baseline)] }
 
-    def column(left, baseline, index) = type.line_box(columns(left).at(index), baseline)
+    def cell = by_name.values.first.cell
 
     def columns_within(room) = Columns.new(cell).within(room)
-
-    private def columns(left) = Pitch.new(Span.new(left, cell), 0.0)
-
-    private def cell = settings.values.first.cell
 
     private def lineup = Lineup.new(settings.transform_values(&:width), 0.0)
 

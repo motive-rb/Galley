@@ -9,8 +9,6 @@ module Galley
 
     def type = Type.of(text.font)
 
-    def cell = text.cell
-
     def box(left, baseline) = type.line_box(Span.new(left, width), baseline)
   end
   private_constant :Setting

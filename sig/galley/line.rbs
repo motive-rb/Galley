@@ -83,9 +83,7 @@ module Galley
     # has the line standing where that box goes.
     def block: (untyped name, by: :caps | :box, ?gap: Float) -> _Stacked
 
-    private def span: () -> Span
-
-    private def type: () -> Type
+    private def stance: () -> Stance
 
     private def set: () -> Texts
   end
