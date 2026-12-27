@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # A font that also says where the letters of a text stand, as Line#letters and
+  # Line#caret need. A Font of Fount does. For any other font, there is
+  # LettersByWidth.
+  interface _LetteredFont
+    include _Font
+
+    # A letter for each character of `text`, in order, spaces included, when
+    # `text` starts at 0. A letter can stand for several characters that the font
+    # draws as one shape. The strings of the letters add up to `text`, and the
+    # last of them ends at its width.
+    def letters: (String text) -> Array[_PlacedLetter]
+  end
+end

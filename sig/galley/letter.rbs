@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # A letter of a Line, and where it stands: what Line#letters and Word#letters
+  # answer.
+  class Letter < Data
+    # The letter `string`, standing in `box`.
+    def self.new: (String string, Box box) -> instance
+                | (string: String, box: Box) -> instance
+
+    def initialize: (string: String, box: Box) -> void
+
+    # The characters that the letter stands for: one, or several that the font
+    # draws as one shape, such as a letter and its accent. So count characters
+    # in a string, and not in letters.
+    attr_reader string: String
+
+    # Where the letter stands: as wide as it moves the pen, the kerning between it
+    # and the next letter included, and as tall as the box of its line (Line#box).
+    attr_reader box: Box
+  end
+end

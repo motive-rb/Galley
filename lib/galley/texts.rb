@@ -15,8 +15,6 @@ module Galley
 
     def cell = by_name.values.first.cell
 
-    def columns_within(room) = Columns.new(cell).within(room)
-
     private def lineup = Lineup.new(settings.transform_values(&:width), 0.0)
 
     private def settings = by_name.transform_values { Setting.new(it) }

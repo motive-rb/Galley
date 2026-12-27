@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Galley
-  # The words of one of a line's texts, measured through its font.
+  # The words and letters of one of a line's texts, measured through its font.
   #
   # Private to Galley: a caller can't name it.
   class Reading < Data
@@ -29,17 +29,20 @@ module Galley
     # The text's words, in reading order.
     def words: () -> Array[Part]
 
+    # The text's letters, in order, where they stand in a line whose line box is
+    # `line`.
+    def letters: (Box line) -> Array[Letter]
+
     private def across: () -> Span
 
     private def parts: () -> Array[Part]
 
     private def part: (String before, String word) -> Part
 
-    # A word starts where the text up to its end stops, less the word's width.
-    # That isn't always where the text before it ends, since a font can kern a
-    # word toward the space before it, which only the two together show.
-    private def start_of: (String before, String word) -> Float
+    # How many characters of the line are before a word that has `before` before
+    # it in the text.
+    private def first_of: (String before) -> Integer
 
-    private def width: (String string) -> Float
+    private def ruler: () -> Ruler
   end
 end

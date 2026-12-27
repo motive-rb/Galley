@@ -48,7 +48,7 @@ module Galley
     # The part as far from the start of `about` as it was from its finish.
     def turned: (Span about) -> Part
 
-    # The part as a word of the line whose line box is `line`.
-    def word: (Box line) -> Word
+    # The part as a word of the line that `spelling` spells.
+    def word: (Spelling spelling) -> Word
   end
 end

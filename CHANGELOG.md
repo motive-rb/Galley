@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `Galley::Line#letters` answers a line's letters in order, spaces included, each a `Galley::Letter` with its `string` and the `box` it stands in, so you can drop them in one by one. `Galley::Word#letters` answers a word's. Any run of them has a box too, such as `line.letters[2..6].box`, around the third to the seventh.
+- `Galley::Line#caret` answers where a caret stands, as a box with no width: before the first letter, between any two, or after the last.
+- Letters and carets need a font with a `letters` method that says where each letter stands, such as a `Fount::Font`. With any other font, asking for them raises NoMethodError. Their boxes are false in a script whose letters join, trade places, or go from right to left, such as Arabic. Words are right there.
+- `Galley::LettersByWidth.new(font)` places the letters of a font without that method, by its widths alone, and you can use it wherever you use a font. The places are wrong where the font moves the second letter of a pair, or joins letters.
+
+### Changed
+
+- **Breaking:** `Galley::Word.new` takes more than a string and a box: it needs the line that the word is in. `Galley::Line#words` makes words for you.
+
 ## [0.4.1] - 2026-12-27
 
 ### Added

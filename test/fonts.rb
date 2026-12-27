@@ -37,6 +37,28 @@ module Fonts
     def width(text) = (text.size * 10.0) + text.each_char.each_cons(2).sum { pairs.fetch(it.join, 0.0) }
   end
 
+  # A letter as a font places it.
+  Placed = Data.define(:string, :x, :advance)
+
+  # A font that says where its letters stand, as a Font of Fount does. Each
+  # moves the pen 10, but the second of each of +pairs+ moves it so much more or
+  # less, and "fi" is one letter.
+  Lettered = Data.define(:pairs) do
+    def ascent = 8.0
+
+    def descent = 2.0
+
+    def cap_height = 7.0
+
+    def width(text) = letters(text).sum(&:advance)
+
+    def letters(text)
+      strings = text.scan(/fi|./)
+      advances = [nil, *strings].each_cons(2).map { |before, string| 10.0 + pairs.fetch("#{before}#{string}", 0.0) }
+      strings.each_with_index.map { |string, index| Placed.new(string, advances.take(index).sum(0.0), advances.fetch(index)) }
+    end
+  end
+
   # A font that notes in +measured+ each text it measures.
   Counting = Data.define(:measured) do
     def ascent = 1.0

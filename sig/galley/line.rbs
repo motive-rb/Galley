@@ -83,6 +83,43 @@ module Galley
     # line that stays where it is, keep the words.
     def words: () -> Array[Word]
 
+    # The line's letters: its characters in order, spaces included.
+    #
+    #     line = Galley::Line.of(font, "Pay me.").at(100.0, baseline: 500.0)
+    #     line.letters[4].string    # => "m"
+    #     line.letters[4].box       # where to drop it in
+    #     line.letters[2..6].box    # around the third letter to the seventh
+    #
+    # Where a letter stands depends on the letters beside it, by rules that only
+    # the font has. So the font of each of the line's texts has to say where its
+    # letters stand (_LetteredFont), as a Font of Fount does. With any other
+    # font, this raises NoMethodError. If that font never moves the second letter
+    # of a pair, set the text in LettersByWidth instead.
+    #
+    # Don't use a letter's box in a script whose letters join, trade places, or go
+    # from right to left, such as Arabic, Devanagari, or Hebrew. It's false there,
+    # without an error. #words are right in those scripts.
+    #
+    # Each call asks the fonts for every letter again, so when you draw many
+    # frames of a line that stays where it is, keep the letters.
+    def letters: () -> Letters
+
+    # Where a caret stands in the line, as a box as tall as #box with no width:
+    # before the letter at `index`, from 0, and after the last letter when
+    # `index` is how many there are.
+    #
+    #     line.caret(0)    # before the first letter
+    #     line.caret(5)    # between the fifth letter and the sixth
+    #     line.caret(-1)   # after the last letter
+    #
+    # A negative `index` counts back from the place after the last letter. An
+    # empty line has one place, where the line starts. For a place that the line
+    # doesn't have, this raises IndexError.
+    #
+    # The places come from #letters, so a caret needs the same of the font, and is
+    # false in the same scripts.
+    def caret: (Integer index) -> Box
+
     # The box of the column at +index+, from 0, of a line in a font whose
     # characters are all as wide as each other: its start, one character
     # of the first text's font wide, as #box is tall. The width of "0"
@@ -104,9 +141,5 @@ module Galley
     def block: (untyped name, by: :caps | :box, ?gap: Float) -> _Stacked
 
     private def stance: () -> Stance
-
-    private def spelling: () -> Spelling
-
-    private def set: () -> Texts
   end
 end

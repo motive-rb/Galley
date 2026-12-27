@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # The letters of one of a line's texts, as its font places them.
+  #
+  # Private to Galley: a caller can't name it.
+  class Lettering < Data
+    # What the error says about a font that doesn't place its letters.
+    #
+    # Private to Galley: a caller can't name it.
+    LACKING: String
+
+    # The letters of `text`, which starts where `box` does, in a line as tall as
+    # `box`.
+    def self.new: (Text text, Box box) -> instance
+
+    def initialize: (Text text, Box box) -> void
+
+    # The text.
+    attr_reader text: Text
+
+    # The box that the text starts at the left of.
+    attr_reader box: Box
+
+    # The letters, in order, each where it stands. Raises NoMethodError when the
+    # text's font doesn't place its letters.
+    def letters: () -> Array[Letter]
+
+    private def placed: () -> Array[_PlacedLetter]
+
+    # The font's method that places letters.
+    private def placing: () -> Method
+
+    # The text's font, untyped because a _Font doesn't have to place letters.
+    private def font: () -> untyped
+
+    private def box_from: (Float start, Float width) -> Box
+  end
+end

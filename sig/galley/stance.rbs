@@ -20,6 +20,9 @@ module Galley
     # The y of the line that the texts stand on.
     attr_reader baseline: Float
 
+    # How wide the texts are together.
+    def width: () -> Float
+
     # The line box of the text named `name`, or `nil` for one that isn't there.
     def []: (untyped name) -> Box?
 
@@ -33,10 +36,24 @@ module Galley
     # all as wide as the first text's "0".
     def column: (Integer index) -> Box
 
+    # How many columns of the first text's font fit in `room`.
+    def columns_within: (Float room) -> Integer
+
+    # The texts' words, in reading order.
+    def words: () -> Array[Word]
+
+    # The texts' letters, in order.
+    def letters: () -> Letters
+
+    # The box of a caret before the letter at `index`, or after the last.
+    def caret: (Integer index) -> Box
+
+    private def spelling: () -> Spelling
+
     private def type: () -> Type
 
     private def across: () -> Span
 
-    private def columns: () -> Pitch
+    private def columns: () -> Columns
   end
 end

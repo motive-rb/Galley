@@ -5,19 +5,31 @@
 
 module Galley
   class Stance < Data.define(:texts, :left, :baseline)
+    def width = texts.width
+
     def [](name) = texts.boxes(left, baseline)[name]
 
     def box = type.line_box(across, baseline)
 
     def caps = type.caps_box(across, baseline)
 
-    def column(index) = type.line_box(columns.at(index), baseline)
+    def column(index) = type.line_box(columns.at(left, index), baseline)
+
+    def columns_within(room) = columns.within(room)
+
+    def words = spelling.words
+
+    def letters = spelling.letters
+
+    def caret(index) = spelling.caret(index)
+
+    private def spelling = Spelling.new(texts, box)
 
     private def type = texts.type
 
-    private def across = Span.new(left, texts.width)
+    private def across = Span.new(left, width)
 
-    private def columns = Pitch.new(Span.new(left, texts.cell), 0.0)
+    private def columns = Columns.new(texts.cell)
   end
   private_constant :Stance
 end

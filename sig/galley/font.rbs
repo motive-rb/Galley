@@ -7,6 +7,8 @@ module Galley
   # such as pixels or points. A Font of Fount has these four methods, and
   # so can any other object, such as one that counts a terminal's columns
   # and rows.
+  #
+  # A font that also says where the letters of a text stand is a _LetteredFont.
   interface _Font
     # How far the font's lines reach above their baseline.
     def ascent: () -> Float

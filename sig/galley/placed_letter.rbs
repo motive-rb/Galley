@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # A letter as a font places it in a text that starts at 0. A Letter of Fount is
+  # one.
+  interface _PlacedLetter
+    # The characters that the letter stands for.
+    def string: () -> String
+
+    # Where the letter starts.
+    def x: () -> Float
+
+    # How far the letter moves the pen, the kerning between it and the next one
+    # included.
+    def advance: () -> Float
+  end
+
+  # A letter placed by the width of the text it's in (LettersByWidth).
+  #
+  # Private to Galley: a caller can't name it.
+  class PlacedLetter < Data
+    # `letters`, each with the pen moved to where the next one starts, and without
+    # the last.
+    def self.spaced: (Array[PlacedLetter] letters) -> Array[PlacedLetter]
+
+    # The letter `string` from `x`, which moves the pen by `advance`.
+    def self.new: (String string, Float x, Float advance) -> instance
+
+    def initialize: (String string, Float x, Float advance) -> void
+
+    # The characters that the letter stands for.
+    attr_reader string: String
+
+    # Where the letter starts.
+    attr_reader x: Float
+
+    # How far the letter moves the pen.
+    attr_reader advance: Float
+
+    # The letter with the pen moved to where the `following` one starts.
+    def to: (PlacedLetter following) -> PlacedLetter
+  end
+end

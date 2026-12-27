@@ -15,6 +15,10 @@ module Galley
     # How wide each column is.
     attr_reader width: Float
 
+    # Where the column at `index`, from 0, stands across, the first starting at
+    # `left`.
+    def at: (Float left, Integer index) -> Span
+
     # How many columns fit in +room+: the most whose widths, as many
     # times #width as there are columns, add up to no more than +room+;
     # 0 when not even one does.

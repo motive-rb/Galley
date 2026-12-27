@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # The letters of a text, placed by width.
+  #
+  # Private to Galley: a caller can't name it.
+  class Spacing < Data
+    # The letters of `text`, as `ruler` measures it.
+    def self.new: (Ruler ruler, String text) -> instance
+
+    def initialize: (Ruler ruler, String text) -> void
+
+    # What measures the text.
+    attr_reader ruler: Ruler
+
+    # The text.
+    attr_reader text: String
+
+    # The letters, in order, each up to where the next one starts.
+    def letters: () -> Array[PlacedLetter]
+
+    # Where each letter starts, and last, where the text ends.
+    private def placed: () -> Array[PlacedLetter]
+
+    # Each letter after the text before it, and then the ending.
+    private def marks: () -> Array[[String, String]]
+
+    # A letter without characters, after the whole text.
+    private def ending: () -> Array[[String, String]]
+
+    private def letter: (String before, String string) -> PlacedLetter
+  end
+end

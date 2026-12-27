@@ -31,9 +31,6 @@ module Galley
     # How wide one character of the first text's font is.
     def cell: () -> Float
 
-    # How many columns of the first text's font fit in +room+.
-    def columns_within: (Float room) -> Integer
-
     private def lineup: () -> Lineup
 
     private def settings: () -> Hash[untyped, Setting]

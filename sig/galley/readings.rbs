@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # The readings of a line's texts, each knowing where it stands among them.
+  #
+  # Private to Galley: a caller can't name it.
+  class Readings < Data
+    # The readings of `texts`, the first of which starts at `left`.
+    def self.new: (Texts texts, Float left) -> instance
+
+    def initialize: (Texts texts, Float left) -> void
+
+    # The line's texts.
+    attr_reader texts: Texts
+
+    # Where the first of them starts across.
+    attr_reader left: Float
+
+    # A reading of each text, in order.
+    def all: () -> Array[Reading]
+
+    private def reading: (untyped name, Float start) -> Reading
+
+    # How many characters are in the texts before the one named `name`.
+    private def before: (untyped name) -> Integer
+
+    private def by_name: () -> Hash[untyped, Text]
+  end
+end

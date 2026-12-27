@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # Where things start in a text that starts at #origin, by the font's widths.
+  #
+  # Private to Galley: a caller can't name it.
+  class Ruler < Data
+    # The ruler of text in `font` that starts at `origin`.
+    def self.new: (_Font font, Float origin) -> instance
+
+    def initialize: (_Font font, Float origin) -> void
+
+    # The font that measures the text.
+    attr_reader font: _Font
+
+    # Where the text starts.
+    attr_reader origin: Float
+
+    # Where `string` starts after `before`: where the two end together, less the
+    # width of `string`. That isn't always where `before` ends, since a font can
+    # kern the first letter of `string` toward the last of `before`, which only
+    # the two together show.
+    def start: (String before, String string) -> Float
+
+    # How wide `string` is.
+    def width: (String string) -> Float
+  end
+end

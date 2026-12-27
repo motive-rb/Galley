@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # A line's letters, by the characters that they stand for.
+  #
+  # Private to Galley: a caller can't name it.
+  class Characters < Data
+    # The characters of `letters`.
+    def self.new: (Letters letters) -> instance
+
+    def initialize: (Letters letters) -> void
+
+    # The letters.
+    attr_reader letters: Letters
+
+    # The letters that stand for `size` characters after the `first` so many.
+    def letters_of: (Integer first, Integer size) -> Letters
+
+    # The letter of each character, one after another.
+    private def each: () -> Array[Letter]
+  end
+end

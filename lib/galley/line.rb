@@ -9,7 +9,7 @@ module Galley
 
     def initialize(texts:, left: 0.0, baseline: 0.0) = super
 
-    def width = set.width
+    def width = stance.width
 
     def fits?(room) = width <= room
 
@@ -23,18 +23,18 @@ module Galley
 
     def caps = stance.caps
 
-    def words = spelling.words
+    def words = stance.words
+
+    def letters = stance.letters
+
+    def caret(index) = stance.caret(index)
 
     def column(index) = stance.column(index)
 
-    def columns_within(room) = set.columns_within(room)
+    def columns_within(room) = stance.columns_within(room)
 
     def block(name, by:, gap: 0.0) = Standing.new(name, self, by, gap)
 
-    private def stance = Stance.new(set, left, baseline)
-
-    private def spelling = Spelling.new(set, box)
-
-    private def set = Texts.new(texts)
+    private def stance = Stance.new(Texts.new(texts), left, baseline)
   end
 end

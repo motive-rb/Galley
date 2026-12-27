@@ -19,7 +19,7 @@ module Galley
 
     def turned(about) = with(start: about.start + (about.finish - finish))
 
-    def word(line) = Word.new(string, Box.of(span, line.down))
+    def word(spelling) = Word.new(string, Box.of(span, spelling.box.down), spelling, first)
   end
   private_constant :Part
 end

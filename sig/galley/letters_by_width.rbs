@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # A font whose letters are placed by its widths alone, for a #font that doesn't
+  # say where its letters stand. It measures as that font does, so you can use it
+  # wherever you use a font:
+  #
+  #     font = Galley::LettersByWidth.new(font)
+  #     Galley::Line.of(font, "Pay me.").letters[4].box
+  #
+  # Each letter ends where the text up to and including it does, and starts its
+  # width before that. So a letter that's kerned toward the one before it stands
+  # where it should.
+  #
+  # The places are wrong, without an error, wherever the font moves the second
+  # letter of a pair, or joins letters, such as an "f" and an "i" drawn as one
+  # shape. Widths alone can't show that. Use this for a font that does neither,
+  # such as one whose characters are all as wide as each other, and otherwise use
+  # a font that places its letters (_LetteredFont).
+  class LettersByWidth < Data
+    # `font`, with its letters placed by their widths.
+    def self.new: (_Font font) -> instance
+                | (font: _Font) -> instance
+
+    def initialize: (font: _Font) -> void
+
+    # The font that measures the text.
+    attr_reader font: _Font
+
+    # The #font's ascent.
+    def ascent: () -> Float
+
+    # The #font's descent.
+    def descent: () -> Float
+
+    # The #font's cap height.
+    def cap_height: () -> Float
+
+    # How wide the #font says `text` is.
+    def width: (String text) -> Float
+
+    # The letters of `text`, in order, each where the #font's widths put it when
+    # the text starts at 0. A letter and the marks that combine with it are one.
+    # An empty text has none. The font measures twice for each letter, once with
+    # all the text before it.
+    def letters: (String text) -> Array[_PlacedLetter]
+  end
+end

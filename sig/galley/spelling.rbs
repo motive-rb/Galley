@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Galley
-  # What a line's text is made of, and where each of it stands in the line.
+  # The words and letters of a line, and where they stand in it.
   #
   # Private to Galley: a caller can't name it.
   class Spelling < Data
@@ -20,15 +20,19 @@ module Galley
     # The line's words, in reading order.
     def words: () -> Array[Word]
 
-    private def parts: () -> Array[Part]
+    # The line's letters, in order.
+    def letters: () -> Letters
+
+    # The letters that stand for `size` of the line's characters, after the
+    # `first` so many.
+    def letters_of: (Integer first, Integer size) -> Letters
+
+    # The box of a caret before the letter at `index`, or after the last.
+    def caret: (Integer index) -> Box
+
+    # Where a caret can stand across.
+    private def places: () -> Array[Float]
 
     private def readings: () -> Array[Reading]
-
-    private def reading: (untyped name, Float start) -> Reading
-
-    # How many characters are in the texts before the one named `name`.
-    private def before: (untyped name) -> Integer
-
-    private def strings: () -> Hash[untyped, Text]
   end
 end

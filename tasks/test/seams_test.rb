@@ -25,6 +25,10 @@ class SeamsTest < Minitest::Test
 
   def test_a_font_that_the_gem_asks_more_of_fails = assert_fails("sig/galley/font.rbs", "def width: (String text) -> Float", "def width: (String text) -> Float\n      def baseline: () -> Float")
 
+  def test_a_font_that_doesnt_say_where_its_letters_stand_fails = assert_fails("fount/sig/fount/font.rbs", "def letters:", "def glyphs:")
+
+  def test_a_font_whose_letters_dont_say_how_far_they_reach_fails = assert_fails("fount/sig/fount/letter.rbs", "attr_reader advance: Float", "attr_reader reach: Float")
+
   private def assert_fails(path, from, to)
     Dir.mktmpdir("galley-seams-") do |copy|
       copy_to(copy)

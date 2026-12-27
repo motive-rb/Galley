@@ -5,17 +5,17 @@
 
 module Galley
   class Spelling < Data.define(:texts, :box)
-    def words = Part.joined(parts).map { it.word(box) }
+    def words = Part.joined(readings.flat_map(&:words)).map { it.word(self) }
 
-    private def parts = readings.flat_map(&:words)
+    def letters = Letters.new(readings.flat_map { it.letters(box) })
 
-    private def readings = texts.starts(box.x).map { |name, start| reading(name, start) }
+    def letters_of(first, size) = Characters.new(letters).letters_of(first, size)
 
-    private def reading(name, start) = Reading.new(strings.fetch(name), before(name), start)
+    def caret(index) = box.with(x: places.fetch(index), width: 0.0)
 
-    private def before(name) = strings.take_while { |other, _| other != name }.sum { |_, text| text.string.size }
+    private def places = [*letters.map { it.box.x }, box.right]
 
-    private def strings = texts.by_name
+    private def readings = Readings.new(texts, box.x).all
   end
   private_constant :Spelling
 end

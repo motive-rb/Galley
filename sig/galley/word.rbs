@@ -5,11 +5,12 @@ module Galley
   # A word of a Line, and where it stands: what Line#words and
   # SetParagraph#words answer.
   class Word < Data
-    # The word `string`, standing in `box`.
-    def self.new: (String string, Box box) -> instance
-                | (string: String, box: Box) -> instance
+    # The word `string`, standing in `box`, whose first letter comes after the
+    # `first` so many characters of the line that `spelling` spells. Line#words
+    # makes each word, so your code doesn't have to.
+    def self.new: (String string, Box box, Spelling spelling, Integer first) -> instance
 
-    def initialize: (string: String, box: Box) -> void
+    def initialize: (String string, Box box, Spelling spelling, Integer first) -> void
 
     # The word's characters, the punctuation beside them included.
     attr_reader string: String
@@ -18,5 +19,19 @@ module Galley
     # box of its line (Line#box). A word that's set in several of a line's texts
     # reaches from the first of them to the last.
     attr_reader box: Box
+
+    # The words and letters of the word's line.
+    private attr_reader spelling: Spelling
+
+    # How many characters of the line are before the word.
+    private attr_reader first: Integer
+
+    # The word's letters, in order, where they stand in the line.
+    #
+    #     line.words[2].letters[0].box
+    #
+    # Line#letters says which fonts have them, and in which scripts their boxes
+    # are false.
+    def letters: () -> Letters
   end
 end

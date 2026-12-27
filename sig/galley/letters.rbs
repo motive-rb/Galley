@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # A run of letters, one after another: those of a Line (Line#letters), those of
+  # a Word (Word#letters), or any that you take from them, such as the third to
+  # the seventh:
+  #
+  #     run = line.letters[2..6]
+  #     run.box               # around all five
+  #     run.map(&:string)     # one string for each
+  #
+  # It has the methods of Enumerable, such as `each_with_index` and `map`.
+  class Letters < Data
+    include Enumerable[Letter]
+
+    # The run of the letters in `list`.
+    def self.new: (Array[Letter] list) -> instance
+
+    def initialize: (Array[Letter] list) -> void
+
+    # The letters, as an Array.
+    attr_reader list: Array[Letter]
+
+    # Calls the block with each letter, in order.
+    def each: () { (Letter letter) -> void } -> Array[Letter]
+
+    # The letter at `place`, from 0, or the run of those in a Range of places. A
+    # negative place counts back from the last letter. As with an Array, there's
+    # `nil` past the end.
+    def []: (Integer place) -> Letter?
+          | (Range[Integer] place) -> Letters?
+
+    # How many letters there are.
+    def size: () -> Integer
+
+    # The last letter, or `nil` without any.
+    def last: () -> Letter?
+
+    # The letters' characters together.
+    def string: () -> String
+
+    # The box around all the letters, or `nil` without any.
+    def box: () -> Box?
+
+    private def run: (Range[Integer] places) -> Letters?
+  end
+end
