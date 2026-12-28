@@ -17,6 +17,11 @@ root "latest"
 exclude "AGENTS.md" "CLAUDE.md" "Gemfile" "*.lock" "Rakefile" "Steepfile"
 exclude "bin" "tasks" "test" "*.toml" "*.gemspec"
 
+// The reference is made from the public signatures alone. RDoc gives a page to
+// every class it reads, the private ones too, from lib/ as from sig/_internal/,
+// and a method's source mentions them.
+exclude "lib" "sig/_internal"
+
 // Hidden rather than excluded, because pages link to them, and a link to an
 // excluded page fails the build.
 hide "CONTRIBUTING.md" "LICENSE" "LICENSES" "REUSE.toml"
