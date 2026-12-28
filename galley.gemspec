@@ -5,7 +5,7 @@
 
 Gem::Specification.new do |spec|
   spec.name = "galley"
-  spec.version = "0.7.1"
+  spec.version = "0.7.2"
   spec.authors = ["setdef"]
   spec.summary = "Layout in pure Ruby: given the sizes of lines, blocks, cards, or cells and the space they go in, where each one goes"
   spec.homepage = "https://github.com/motive-rb/Galley"
