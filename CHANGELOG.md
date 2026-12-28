@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-28
+
 ### Changed
 
 - The reference has a page for no private class or module. It's made from the signatures, so it no longer shows the source of Galley's methods.
@@ -182,7 +184,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Galley::Wrap`: text broken into lines that fit a width, filled, balanced, or with an indent kept.
 - `Galley::Kinsoku`: Japanese line breaks fixed by the kinsoku shori rules.
 
-[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.7.1...HEAD
+[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.7.2...HEAD
+[0.7.2]: https://github.com/motive-rb/Galley/releases/tag/v0.7.2
 [0.7.1]: https://github.com/motive-rb/Galley/releases/tag/v0.7.1
 [0.7.0]: https://github.com/motive-rb/Galley/releases/tag/v0.7.0
 [0.6.1]: https://github.com/motive-rb/Galley/releases/tag/v0.6.1
