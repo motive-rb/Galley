@@ -51,5 +51,16 @@ class OptionsTest < Minitest::Test
     assert_equal ["wrap: :evn", 'wide_words: "whole"', 'wrap: "even"'], givings.map { refused(&it) }
   end
 
+  def test_what_stands_a_line_by_a_box_refuses_another_by
+    givings = [
+      -> { LINE.block(:title, by: :cap) },
+      -> { Stack.new(space: SPACE).lines({}, by: "caps") },
+      -> { EMPTY.in(SPACE, by: :words) },
+      -> { Paragraph.filling(SPACE, Fonts::Face.new(Fonts::Sans), "", by: "box") },
+    ]
+
+    assert_equal ["by: :cap", 'by: "caps"', "by: :words", 'by: "box"'], givings.map { refused(&it) }
+  end
+
   private def refused(&) = assert_raises(ArgumentError, &).message[/\A.*(?= isn't)/]
 end

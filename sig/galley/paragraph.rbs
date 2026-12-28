@@ -128,6 +128,8 @@ module Galley
     # - `:caps`: the box of the capitals. A gap then runs from one baseline to
     #   the top of the next line's capitals.
     #
+    # For any other `by`, a String among them, this raises ArgumentError.
+    #
     # The paragraph reaches from the top of its first line's box to the bottom
     # of its last line's, and that is what `stand` places and what has to fit.
     # By their capitals, then, a paragraph can fit though the tails of letters

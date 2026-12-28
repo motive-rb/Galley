@@ -18,6 +18,8 @@ module Galley
     WRAP = new(:wrap, %i[even full].freeze)
 
     WIDE_WORDS = new(:wide_words, %i[whole broken].freeze)
+
+    BY = new(:by, %i[caps box].freeze)
   end
   private_constant :Choice
 end

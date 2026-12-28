@@ -8,7 +8,7 @@ module Galley
     def self.of(by: :box, gap: nil, leading: nil)
       raise ArgumentError, "give a leading or a gap, not both" if gap && leading
 
-      new(by, gap, leading)
+      new(Choice::BY.take(by), gap, leading)
     end
 
     def blocks(lines) = lines.each_with_index.map { |line, index| line.block(index, by:, gap: above(line)) }

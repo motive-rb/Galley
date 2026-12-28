@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Breaking:** `by:` takes only `:caps` or `:box`, and raises ArgumentError for anything else where you give it, naming the option, the value, and what it takes. A String such as `"caps"` worked, and another name raised NoMethodError, or nothing when there were no lines.
 - **Breaking:** `wrap:` and `wide_words:` raise ArgumentError for anything but the Symbols they list, when the paragraph is made, naming the option, the value, and what it takes. They raised KeyError, and only when the paragraph was set.
 
 ## [0.11.0] - 2026-12-28

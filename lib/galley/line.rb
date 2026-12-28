@@ -37,7 +37,7 @@ module Galley
 
     def columns_within(room) = stance.columns_within(room)
 
-    def block(name, by:, gap: 0.0) = Standing.of(Footing.new(self, by), name:, gap:)
+    def block(name, by:, gap: 0.0) = Standing.of(Footing.new(self, Choice::BY.take(by)), name:, gap:)
 
     private def stance = Stance.new(Texts.new(texts), left, baseline)
   end

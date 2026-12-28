@@ -74,7 +74,8 @@ module Galley
     # #align says, and as a group down it as #stand says. Lines stack by
     # their capitals (+by+ +:caps+), each gap from one line's baseline to
     # the top of the next line's capitals, or by their line boxes (+:box+),
-    # each gap from one line box's bottom to the next one's top.
+    # each gap from one line box's bottom to the next one's top. For any other
+    # +by+, a String among them, this raises ArgumentError.
     def lines: (Hash[untyped, Line] lines, by: :caps | :box, ?gap: Float) -> Hash[untyped, Line]
   end
 end

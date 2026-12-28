@@ -19,6 +19,9 @@ module Galley
     # The names that `wide_words:` takes.
     WIDE_WORDS: Choice
 
+    # The names that `by:` takes.
+    BY: Choice
+
     # The `option` that takes `names`.
     def self.new: (Symbol option, Array[Symbol] names) -> instance
 

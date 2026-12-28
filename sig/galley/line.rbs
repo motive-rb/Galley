@@ -178,7 +178,8 @@ module Galley
     # and +gap+ below the thing before it, as tall and as wide as the box of
     # the line's capitals (+by+ +:caps+), so that the gap runs to the top of
     # the capitals, or as its line box (+:box+). Places#lines has the line
-    # standing where the stack puts the block.
+    # standing where the stack puts the block. For any other +by+, a String
+    # among them, this raises ArgumentError.
     def block: (untyped name, by: :caps | :box, ?gap: Float) -> Block
 
     # A line prints its texts and where it stands.

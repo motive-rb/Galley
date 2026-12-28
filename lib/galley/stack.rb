@@ -17,7 +17,10 @@ module Galley
 
     def fit(scales, &blocks) = Fitting.of(room, scales, blocks).places(self)
 
-    def lines(lines, by:, gap: 0.0) = place(lines.map { |name, line| line.block(name, by:, gap:) }).lines
+    def lines(lines, by:, gap: 0.0)
+      Choice::BY.take(by)
+      place(lines.map { |name, line| line.block(name, by:, gap:) }).lines
+    end
 
     private def room = Room.new(space)
 
