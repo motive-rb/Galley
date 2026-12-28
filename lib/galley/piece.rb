@@ -7,13 +7,16 @@ module Galley
   class Piece < Data.define(:space, :string)
     CLINGING = /\A#{Regexp.union(Kinsoku::NOT_AT_START.chars)}/
     HOLDING = /#{Regexp.union(Kinsoku::NOT_AT_END.chars)}\z/
-    private_constant :CLINGING, :HOLDING
+    SPACE = /\A#{Spaces::BREAKING}*/
+    BETWEEN = /(?<!#{Spaces::BREAKING})(?=#{Spaces::BREAKING})/
+    KEPT = /\A#{Spaces::BREAKING}|[#{Spaces::NO_BREAK}]/
+    private_constant :CLINGING, :HOLDING, :SPACE, :BETWEEN, :KEPT
 
     def self.kept(pieces) = pieces.chunk_while { |piece, following| piece.holds?(following) }.map { it.reduce(:+) }
 
-    def self.after(text) = new(text[/\A\s*/].to_s, text.sub(/\A\s*/, ""))
+    def self.after(text) = new(text[SPACE].to_s, text.sub(SPACE, ""))
 
-    def words = cut(*string.split(/(?<=\S)(?=\s)/))
+    def words = cut(*string.split(BETWEEN))
 
     def characters = cut(*clusters.map(&:join))
 
@@ -25,7 +28,7 @@ module Galley
 
     def to_s = "#{space}#{string}"
 
-    private def clusters = string.grapheme_clusters.chunk_while { |before, _| before.match?(/\A\s\z/) }
+    private def clusters = string.grapheme_clusters.chunk_while { |before, after| "#{before}#{after}".match?(KEPT) }
 
     private def cut(first = "", *rest) = [with(string: first), *rest.map { Piece.after(it) }]
   end

@@ -11,11 +11,9 @@ module Galley
 
     def balanced(text) = lines(text).then { |lines| (lines.size < 2) ? lines : Balance.new(self, text, lines).lines }
 
-    def broken(text) = lines(text).flat_map { measure.fits?(it) ? [it] : filled(characters(it)) }
+    def broken(text) = lines(text).flat_map { filled(Piece.new("", it).within(measure)) }
 
     def hanging(line) = Hang.new(self, line).lines
-
-    private def characters(line) = line.chars.map { Piece.new("", it) }
 
     private def filled(pieces) = Filling.lines(pieces, measure)
 

@@ -3,9 +3,10 @@
 
 module Galley
   # Text broken into lines no wider than #room, where the width of any
-  # text is what #width, your measuring, says it is: words are split at
-  # whitespace and joined by one space, and each line takes as many as
-  # fit. To break text and stand its lines in a space, use Paragraph.
+  # text is what #width, your measuring, says it is. Lines break between
+  # words, at the spaces that Paragraph.new lists, and each line takes as many
+  # words as fit. A line break in the text counts as a space. To break text and
+  # stand its lines in a space, use Paragraph.
   class Wrap < Data
     # Lines no wider than +room+, as the block measures text.
     def self.within: (Float room) { (String text) -> Float } -> Wrap
@@ -32,15 +33,15 @@ module Galley
     # whichever is more, that makes no more lines.
     def balanced: (String text) -> Array[String]
 
-    # #lines, with each line too wide broken into pieces that fit, a
-    # character at a time; a piece holds at least one character.
+    # #lines, with each line too wide broken between characters into lines
+    # that fit. A line has at least one character, however wide. A letter and
+    # the marks that combine with it are one character here, and so is what a
+    # no-break space joins, such as the "0 k" of "10 km".
     def broken: (String text) -> Array[String]
 
     # +line+ #broken, each line it breaks into keeping its leading spaces,
     # so that a line that continues another lines up with it.
     def hanging: (String line) -> Array[String]
-
-    private def characters: (String line) -> Array[Piece]
 
     private def filled: (Array[Piece] pieces) -> Array[String]
 

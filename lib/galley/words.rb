@@ -5,7 +5,7 @@
 
 module Galley
   module Words
-    def self.of(text, _measure) = Piece.new("", text.split.join(" ")).words
+    def self.of(text, _measure) = Piece.new("", Spaces.tidied(text)).words
   end
   private_constant :Words
 end

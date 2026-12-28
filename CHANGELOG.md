@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `Galley::Paragraph`, `Galley::Wrap`, and `Galley::Kinsoku.lines` break lines at a space of any width, such as an em space (U+2003) or the full-width space of Japanese (U+3000). They broke only at ordinary spaces, tabs, and line breaks. Such a space keeps its width where a line doesn't break at it.
+
+### Fixed
+
+- No line breaks beside a no-break space (U+00A0, U+2007, or U+202F). `Galley::Wrap#broken`, `Galley::Kinsoku.lines`, and a `Galley::Paragraph` with `wide_words: :broken` could break one there, inside a word too wide for its space, and so start a line with the "!" of "Bonjour !".
+- `Galley::Wrap#broken` keeps a letter together with the marks that combine with it.
+
 ## [0.5.0] - 2026-12-28
 
 ### Added

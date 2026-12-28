@@ -37,6 +37,15 @@ class ParagraphTest < Minitest::Test
     assert_equal strings(CAPTION.in(BOX)), strings(small)
   end
 
+  # An em space, the full-width space of Japanese, and a thin space.
+  def test_a_line_can_break_at_a_space_of_any_width_and_loses_it_there = ["\u2003", "\u3000", "\u2009"].product(%i[whole broken]).each do |space, wide_words|
+    assert_equal %w[Cutter releases], broken("Cutter#{space}releases", 10, wide_words:)
+  end
+
+  def test_a_space_of_another_width_stays_as_it_is_inside_a_line = assert_equal ["\u3000カード\u3000を 引く"], broken("\u3000カード\u3000を  引く\u3000 ", 40)
+
+  def test_a_space_of_any_width_at_the_end_never_makes_a_line = assert_equal [%w[カード], [""]], [broken("カード\u3000", 3), broken("\u3000", 3)]
+
   def test_a_line_break_that_the_writer_put_in_stays = assert_equal [["Cutter", "releases each commit"], ["Cutter", "releases"]], [broken("Cutter\nreleases each commit", 40), broken("Cutter\r\nreleases\n", 40)]
 
   def test_a_blank_line_that_the_writer_put_in_takes_a_line = assert_equal [["Cutter", 80.0], ["", 120.0], ["releases", 160.0]], CAPTION.with(string: "Cutter\n \nreleases").in(BOX, stand: :start).then { strings(it).zip(it.lines.map(&:baseline)) }
@@ -72,6 +81,14 @@ class ParagraphTest < Minitest::Test
   def test_a_broken_line_keeps_the_spaces_between_its_words = assert_equal ["see (this) now", "or see (that)", "in a while"], broken("see (this) now or see (that) in a while", 14, wide_words: :broken)
 
   def test_characters_that_kinsoku_keeps_together_and_that_are_too_wide_dont_fit = assert_equal [%w[山 の 「剣」。], false], Paragraph.new(font: SANS, string: "山の「剣」。", wide_words: :broken).in(BOX.with(width: 20.0)).then { [strings(it), it.fits?] }
+
+  # A no-break space, a figure space, and a narrow no-break space.
+  def test_a_line_never_breaks_beside_a_no_break_space = ["\u00A0", "\u2007", "\u202F"].product(%i[even full], (3..20).to_a).each do |space, wrap, characters|
+    lines = broken("Bonjour#{space}! Encore 10#{space}km.", characters, wide_words: :broken, wrap:)
+
+    assert_empty(lines.select { it.start_with?(space) || it.end_with?(space) })
+    assert_equal "Bonjour#{space}!Encore10#{space}km.", lines.join.delete(" ")
+  end
 
   # A kana with its voicing mark apart is two characters in the string and one
   # to a reader.

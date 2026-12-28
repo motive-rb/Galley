@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # The spaces in a text, by whether a line may break at them.
+  #
+  # Private to Galley: a caller can't name it.
+  module Spaces
+    # The spaces beside which a line never breaks: the no-break space (U+00A0), the
+    # figure space (U+2007), and the narrow no-break space (U+202F). Unicode's line
+    # breaking algorithm (UAX #14) has the same three.
+    NO_BREAK: String
+
+    # Matches a space at which a line may break: any that isn't in NO_BREAK.
+    BREAKING: Regexp
+
+    # `text` without the spaces at its end, and with one space wherever it has
+    # ordinary spaces, tabs, or line breaks. A space of another width, such as an
+    # em space, stays as it is before the end, since whoever typed it chose that
+    # width.
+    def self.tidied: (String text) -> String
+  end
+end

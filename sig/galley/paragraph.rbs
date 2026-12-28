@@ -40,10 +40,14 @@ module Galley
     #   only when as many lines can't give it company.
     # - `:full`: each line with as many words as fit.
     #
-    # Lines break between words, which stand one space apart however much
-    # whitespace is between them in the string. A line break in the string
-    # stays, and so does a blank line. A line break at the very end of the
-    # string doesn't start another line.
+    # Lines break between words, at any space but a no-break one: U+00A0, U+2007,
+    # or U+202F. Words stand one space apart, however many ordinary spaces or tabs
+    # are between them in the string. A space of another width, such as an em space
+    # or the full-width space of Japanese, stays as it is where a line doesn't
+    # break at it.
+    #
+    # A line break in the string stays, and so does a blank line. A line break at
+    # the very end of the string doesn't start another line.
     #
     # `wide_words` says what becomes of a word wider than the space:
     #
@@ -53,8 +57,9 @@ module Galley
     #   this, since it's written without spaces, so a whole sentence is one
     #   word. No line then starts with a character of Kinsoku::NOT_AT_START or
     #   ends with one of Kinsoku::NOT_AT_END, unless you broke the line there
-    #   yourself. Characters that have to stay together for that, such as
-    #   "剣」。", don't fit a space too narrow for them.
+    #   yourself, and no line breaks beside a no-break space. Characters that have
+    #   to stay together for that, such as "剣」。", don't fit a space too narrow
+    #   for them.
     #
     # A misspelled `wrap` or `wide_words` raises KeyError when the paragraph is
     # set.

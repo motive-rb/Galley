@@ -20,10 +20,27 @@ module Galley
     # Private to Galley: a caller can't name it.
     HOLDING: Regexp
 
+    # Matches the space that a text starts with, or the empty string before a text
+    # that starts without one.
+    #
+    # Private to Galley: a caller can't name it.
+    SPACE: Regexp
+
+    # Matches between a word and the space after it.
+    #
+    # Private to Galley: a caller can't name it.
+    BETWEEN: Regexp
+
+    # Matches two characters that no line break parts: a space with what comes
+    # after it, and one of Spaces::NO_BREAK with what is on either side of it.
+    #
+    # Private to Galley: a caller can't name it.
+    KEPT: Regexp
+
     # `pieces`, with those joined that Kinsoku lets no line break part.
     def self.kept: (Array[Piece] pieces) -> Array[Piece]
 
-    # The piece `text`, with the whitespace it starts with as its space.
+    # The piece `text`, with the spaces it starts with as its space.
     def self.after: (String text) -> Piece
 
     # The piece `string`, after `space`.
@@ -31,18 +48,19 @@ module Galley
 
     def initialize: (String space, String string) -> void
 
-    # The whitespace before the piece.
+    # The spaces before the piece, at which a line may break.
     attr_reader space: String
 
     # The piece without that space.
     attr_reader string: String
 
-    # The words of the piece, each after the first with the whitespace before it
-    # as its space. A piece with an empty string is its only word.
+    # The words of the piece, each after the first with the spaces before it as
+    # its space. A piece with an empty string is its only word.
     def words: () -> Array[Piece]
 
-    # The characters of the piece, each after whitespace with that as its space.
-    # A letter and the marks that combine with it are one character.
+    # The characters of the piece, each after a space with that as its space.
+    # A letter and the marks that combine with it are one character, and so is
+    # what a no-break space joins.
     def characters: () -> Array[Piece]
 
     # The piece, when a line it starts has room for it as `measure` says, or its
@@ -59,7 +77,8 @@ module Galley
     # The piece after its space, as it stands in the middle of a line.
     def to_s: () -> String
 
-    # Each character with the whitespace before it, as separate strings.
+    # The characters of the piece, each with the spaces before it, and those that
+    # KEPT matches together.
     private def clusters: () -> Enumerator[Array[String], void]
 
     # The piece in the strings it consists of. The first keeps the space before

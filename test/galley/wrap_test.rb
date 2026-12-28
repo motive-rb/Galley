@@ -29,5 +29,9 @@ class WrapTest < Minitest::Test
 
   def test_a_character_too_wide_by_itself_still_starts_a_line = assert_equal %w[W W], Wrap.within(5) { it.size * 10 }.broken("WW")
 
+  def test_a_word_too_wide_never_breaks_beside_a_no_break_space = assert_equal %W[1 0\u00A0k m], Wrap.within(3, &:size).broken("10\u00A0km")
+
+  def test_a_word_too_wide_never_breaks_before_a_combining_mark = assert_equal %W[caf e\u0301], Wrap.within(4, &:size).broken("cafe\u0301")
+
   def test_a_hanging_line_keeps_its_indent_on_every_line_it_breaks_into = assert_equal ["  Permission is", "  granted"], MONO.with(room: 170).hanging("  Permission is granted")
 end

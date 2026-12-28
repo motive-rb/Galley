@@ -6,9 +6,10 @@ module Galley
   #
   # Private to Galley: a caller can't name it.
   module Words
-    # What stands between whitespace in `text`, in order, each word after the
-    # first with one space before it, however wide `measure` says it is. A text
-    # of whitespace alone has one, which is empty.
+    # What stands between the spaces in `text` at which a line may break, in
+    # order, however wide `measure` says it is. Each word after the first has the
+    # spaces before it as its space (Spaces::tidied). A text of such spaces alone
+    # has one word, which is empty.
     def self.of: (String text, Measure _measure) -> Array[Piece]
   end
 end
