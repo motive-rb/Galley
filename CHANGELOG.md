@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-28
+
 ### Fixed
 
 - `Galley::Line#words` and `Galley::SetParagraph#words` answer what a no-break space joins as one word, with one box around all of it, as a line keeps it together. "10 km" and "Bonjour !", each with a no-break space in it, were two words each. The word's letters include the space.
@@ -115,7 +117,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Galley::Wrap`: text broken into lines that fit a width, filled, balanced, or with an indent kept.
 - `Galley::Kinsoku`: Japanese line breaks fixed by the kinsoku shori rules.
 
-[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.5.2...HEAD
+[0.5.2]: https://github.com/motive-rb/Galley/releases/tag/v0.5.2
 [0.5.1]: https://github.com/motive-rb/Galley/releases/tag/v0.5.1
 [0.5.0]: https://github.com/motive-rb/Galley/releases/tag/v0.5.0
 [0.4.1]: https://github.com/motive-rb/Galley/releases/tag/v0.4.1
