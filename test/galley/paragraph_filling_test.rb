@@ -95,15 +95,25 @@ class ParagraphFillingTest < Minitest::Test
     assert_predicate Paragraph.filling(space, TENTHS, CAPTION), :fits?
   end
 
+  # What a face's fonts measure, by their size, when Paragraph.filling sets `string`.
+  def measured(string, **)
+    texts = Hash.new { |sizes, size| sizes[size] = [] }
+    face = Object.new.tap { |typeface| typeface.define_singleton_method(:at) { |size| Fonts::Counting.new(texts[size]) } }
+    Paragraph.filling(BOX, face, string, **)
+    texts
+  end
+
   # A line is set with the widths of its text and of "0".
   def test_each_text_is_measured_once_to_find_the_size
-    measured = Hash.new { |texts, size| texts[size] = [] }
-    face = Object.new.tap { |typeface| typeface.define_singleton_method(:at) { |size| Fonts::Counting.new(measured[size]) } }
-    Paragraph.filling(BOX, face, CAPTION)
+    measured = measured(CAPTION)
 
     assert_operator measured[1.0].size, :>, 10
     assert_empty measured[1.0].tally.except("", "0").select { |_, times| times > 1 }
   end
+
+  # Setting the text measures "b" twice, once to break the text and once for the
+  # line it's on.
+  def test_a_text_that_fits_at_no_size_is_set_at_size_0_twice_at_most = assert_operator measured("a\nb\nc", leading: 200.0)[0.0].count("b"), :<=, 4
 
   def test_an_empty_string_sets_no_lines_and_fits = assert_equal [[], true], filled("").then { [it.lines, it.fits?] }
 

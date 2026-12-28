@@ -37,6 +37,7 @@ module Galley
 
     private def tries: () { (Float size) -> SetParagraph } -> Enumerator::Lazy[SetParagraph, void]
 
+    # Each size to try, once, since every share of a size of 0 is 0.
     private def sizes: () -> Array[Float]
 
     private def finite: () -> Float

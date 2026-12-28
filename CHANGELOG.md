@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Galley::Line#words` works with text in an encoding other than UTF-8, such as ISO-8859-1. It raised `Encoding::CompatibilityError` when such text had a character outside ASCII, such as "é". A line's words and letters are in UTF-8, whatever encoding its texts are in.
 - `Galley::Kinsoku.lines` breaks text in an encoding other than UTF-8, such as Shift_JIS, and gives your block strings in UTF-8. It raised `Encoding::CompatibilityError` for Japanese in such an encoding.
 - `Galley::Wrap#hanging` answers lines in UTF-8, whatever encoding the line is in, as the other methods of `Galley::Wrap` do. It could answer some lines in UTF-8 and some in the line's encoding.
+- `Galley::Paragraph.filling` sets the text at most twice where no size fits the space, such as with a `leading` too tall for it. It set the text 55 times there, which could take seconds.
 
 ## [0.5.5] - 2026-12-28
 

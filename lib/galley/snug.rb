@@ -13,7 +13,7 @@ module Galley
 
     private def tries(&) = sizes.lazy.map(&)
 
-    private def sizes = SHARES.map { it * finite }
+    private def sizes = SHARES.map { it * finite }.uniq
 
     private def finite = size.finite? ? size : raise(ArgumentError, ENDLESS)
   end
