@@ -7,6 +7,9 @@ module Galley
   class Word < Data.define(:string, :box)
     include Printed
 
+    REFUSAL = "Galley::Word#with takes only box:, since no line has a word with another string"
+    private_constant :REFUSAL
+
     def initialize(spelling:, first:, **members)
       @spelling = spelling
       @first = first
@@ -15,7 +18,11 @@ module Galley
 
     private_class_method :new, :[]
 
-    def with(**changes) = Word.__send__(:new, **to_h, spelling: @spelling, first: @first, **changes)
+    def with(**changes)
+      raise ArgumentError, REFUSAL unless changes.except(:box).empty?
+
+      Word.__send__(:new, **to_h, spelling: @spelling, first: @first, **changes)
+    end
 
     def letters = @spelling.letters_of(@first, string.size)
 

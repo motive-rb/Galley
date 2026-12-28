@@ -58,6 +58,12 @@ class PrintingTest < Minitest::Test
 
   def test_a_word_is_made_only_by_its_line = refute_respond_to Word, :new
 
+  def test_a_word_takes_no_other_string
+    error = assert_raises(ArgumentError) { WORD.with(string: "Paying") }
+
+    assert_equal "Galley::Word#with takes only box:, since no line has a word with another string", error.message
+  end
+
   def test_a_changed_word_still_has_its_letters
     word = Line.of(Fonts::Lettered.new({}), "Pay me").words.first
 

@@ -7,10 +7,14 @@ module Galley
   class Word < Data
     private def self.new: () -> bot
 
-    # The word with `changes` to its #string or its #box, whose letters are
-    # still those of the line it came from. Data#with would make it without
-    # them.
-    def with: (?string: String, ?box: Box) -> Word
+    # The word in `box`, for a word that moves. Its string is the same, and so are
+    # its letters, which stand where they did in its line.
+    #
+    #     word.with(box: word.box.inset(-2.0))
+    #
+    # It takes no other string, since no line would have that word: for
+    # `string:`, or anything else but `box:`, this raises ArgumentError.
+    def with: (?box: Box) -> Word
 
     # The word's characters, with the punctuation beside them and any no-break
     # space among them.
@@ -22,7 +26,9 @@ module Galley
     attr_reader box: Box
 
     # The word's letters, in order, where they stand in the line, any no-break
-    # space among them included.
+    # space among them included. Two equal words can come from different lines,
+    # such as the first of "Pay me" and of "Pay us", and each still answers the
+    # letters of its own.
     #
     #     line.words[2].letters[0].box
     #

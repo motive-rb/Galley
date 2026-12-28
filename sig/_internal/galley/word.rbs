@@ -5,6 +5,9 @@ module Galley
   class Word
     include Printed
 
+    # What #with says when it's asked for more than another box.
+    REFUSAL: String
+
     @spelling: Spelling
 
     @first: Integer

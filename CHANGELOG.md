@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Breaking:** `Galley::Word#with` takes only `box:`, for a word that moves. It raises ArgumentError for `string:`, which made a word whose letters were still those of the old string.
 - **Breaking:** A `Galley::Grid` is those three. It prints them, `to_h` and pattern matching give them, and `with` takes them, where all of these had `across`, `down`, and `columns`.
 
 ## [0.8.0] - 2026-12-28
