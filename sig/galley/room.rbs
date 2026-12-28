@@ -32,6 +32,13 @@ module Galley
     # Stack::SLACK.
     def widest: () -> Float
 
+    # The size at which text is as wide as the #space, when it's `width` wide at
+    # size 1: infinite for text without a width, and 0 in a space without one.
+    def limit: (Float width) -> Float
+
+    # The least #limit of a text that fits at `size`, within Stack::SLACK.
+    def loosened: (Float size) -> Float
+
     private def deepest: () -> Float
   end
 end

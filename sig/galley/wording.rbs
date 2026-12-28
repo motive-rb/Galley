@@ -18,6 +18,9 @@ module Galley
     # Private to Galley: a caller can't name it.
     WORDS: Hash[Symbol, singleton(Words) | singleton(Breaking)]
 
+    # The wording of `paragraph`.
+    def self.of: (Paragraph paragraph) -> Wording
+
     # `string`, to break as Paragraph.new says of `wrap` and `wide_words`.
     def self.new: (String string, :even | :full wrap, :whole | :broken wide_words) -> instance
 
@@ -36,9 +39,14 @@ module Galley
     # allow.
     def set: (_Font font, Float room) -> Array[Line]
 
+    # The text in lines, each with as many words as `gauge` says fit, whatever
+    # `wrap` is. There are as many of them as `:even` lines, so to know how many
+    # there will be, nobody has to find which are the most even.
+    def filled: (_Gauge gauge) -> Array[String]
+
     # The text in lines, each as wide as `measure` lets it be.
     def lines: (Measure measure) -> Array[String]
 
-    private def pieces: (String written, Measure measure) -> Array[Piece]
+    private def pieces: (String written, _Gauge gauge) -> Array[Piece]
   end
 end

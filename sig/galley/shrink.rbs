@@ -10,8 +10,8 @@ module Galley
   #
   # Use this for sizes that have to be whole, or for a font in which text isn't
   # twice as wide at twice the size, such as one drawn in whole pixels. In any
-  # other font, Line.filling finds the exact size at which text fills a width,
-  # without trying one after another.
+  # other font, Line.filling works out the exact size at which lines fill a width,
+  # and Paragraph.filling the one at which text fills a space.
   class Shrink < Data
     # The largest of +sizes+, in any order, at which the block says the
     # type fits, such as whether a Line set at that size fits its room;

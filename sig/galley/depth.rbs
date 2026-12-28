@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # How large so many lines of a typeface can be in a space and still fit down it.
+  #
+  # Private to Galley: a caller can't name it.
+  class Depth < Data
+    # The depth of lines set in `face` that go in a space as `framing` says.
+    def self.new: (Framing framing, _Face face) -> instance
+
+    def initialize: (Framing framing, _Face face) -> void
+
+    # The space, and how the lines go in it.
+    attr_reader framing: Framing
+
+    # The typeface.
+    attr_reader face: _Face
+
+    # Whether `count` lines at `size` are taller than the space.
+    def over?: (Integer count, Float size) -> bool
+
+    # The largest of `sizes` at which `count` lines are no taller than the space,
+    # when they aren't at the smallest and are at the largest.
+    def largest: (Integer count, Range[Float] sizes) -> Float
+
+    # The largest size at which one line alone is no taller than the space.
+    def alone: () -> Float
+
+    # A line at `size`, for its height.
+    private def line: (Float size) -> Line
+  end
+end

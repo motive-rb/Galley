@@ -13,9 +13,13 @@ module Galley
 
     def blocks(lines) = lines.each_with_index.map { |line, index| line.block(index, by:, gap: above(line)) }
 
-    private def above(line) = leading ? leading - height(line) : gap.to_f
+    def length(count, line) = height(line) + ((count - 1) * step(line))
 
-    private def height(line) = line.public_send(by).height
+    def height(line) = line.public_send(by).height
+
+    private def step(line) = height(line) + above(line)
+
+    private def above(line) = leading ? leading - height(line) : gap.to_f
   end
   private_constant :Leading
 end

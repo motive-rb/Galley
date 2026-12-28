@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # A paragraph tried at one size: whether it fits there, and which smaller size
+  # is worth trying next.
+  #
+  # As the size shrinks, the lines stay the same down to the edge that Breaks
+  # finds, and only get smaller. So no size is worth trying but those edges, and
+  # between two of them, the one at which the same lines have become short enough.
+  #
+  # Private to Galley: a caller can't name it.
+  class Draft < Data
+    # The draft whose text breaks at `breaks`, in lines as tall as `depth` says.
+    def self.new: (Breaks breaks, Depth depth) -> instance
+
+    def initialize: (Breaks breaks, Depth depth) -> void
+
+    # How the text breaks.
+    attr_reader breaks: Breaks
+
+    # How tall lines are.
+    attr_reader depth: Depth
+
+    # The size tried.
+    def size: () -> Float
+
+    # Whether the search is over: the paragraph fits at this size, or the size is
+    # 0.
+    def done?: () -> bool
+
+    # The next size to try, for a draft that isn't done. The paragraph fits at no
+    # size between the two.
+    def following: () -> Float
+
+    private def fits?: () -> bool
+
+    # Whether these lines fit at no size down to the edge.
+    private def hopeless?: () -> bool
+
+    # The largest size at which these lines are short enough.
+    private def shrunk: () -> Float
+
+    private def tall?: (Float size) -> bool
+
+    private def edge: () -> Float
+  end
+end

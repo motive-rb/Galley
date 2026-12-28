@@ -8,8 +8,8 @@ module Galley
   #
   # Use this for sizes that have to be whole, or for a font in which text isn't
   # twice as wide at twice the size, such as one drawn in whole pixels. In any
-  # other font, Line.filling finds the exact size at which text fills a width,
-  # without trying one after another.
+  # other font, Line.filling works out the exact size at which lines fill a width,
+  # and Paragraph.filling the one at which text fills a space.
   class Grow < Data
     # Growing from +from+ to +most+ at the largest.
     def self.new: (from: Integer, most: Integer) -> instance

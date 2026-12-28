@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Galley
-  # A Paragraph set in a space, as Paragraph#in answers it.
+  # A Paragraph set in a space, as Paragraph#in and Paragraph.filling answer it.
   class SetParagraph < Data
     # The paragraph set in `lines`, which all fit their space when `fits`.
     def self.new: (Array[Line] lines, bool fits) -> instance

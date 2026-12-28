@@ -13,6 +13,10 @@ module Galley
 
     def widest = space.width + Stack::SLACK
 
+    def limit(width) = [space.width, 0.0].max.fdiv(width)
+
+    def loosened(size) = size * limit(widest)
+
     private def deepest = space.height + Stack::SLACK
   end
   private_constant :Room

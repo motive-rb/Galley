@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # A gauge that says whether text fits across a space at one size, and notes each
+  # text that it's asked about.
+  #
+  # Private to Galley: a caller can't name it.
+  class Noting < Data
+    # The gauge at `size`, by `breadth`.
+    def self.at: (Float size, Breadth breadth) -> Noting
+
+    # As ::at, with some texts `noted` already.
+    def self.new: (Breadth breadth, Float size, Array[String] noted) -> instance
+
+    def initialize: (Breadth breadth, Float size, Array[String] noted) -> void
+
+    # How large each text can be.
+    attr_reader breadth: Breadth
+
+    # The size.
+    attr_reader size: Float
+
+    # Every text asked about.
+    attr_reader noted: Array[String]
+
+    # Whether `text` fits.
+    def fits?: (String text) -> bool
+
+    # The largest size at which each of `texts` is no wider than the space.
+    def limits: (Array[String] texts) -> Array[Float]
+
+    private def noted_down: (String text) -> String
+  end
+end

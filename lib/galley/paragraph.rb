@@ -5,10 +5,10 @@
 
 module Galley
   class Paragraph < Data.define(:font, :string, :wrap, :wide_words)
+    def self.filling(...) = Poster.new(...).set
+
     def initialize(font:, string:, wrap: :even, wide_words: :whole) = super
 
-    def in(space, **how) = Frame.of(space, **how).set(wording, font)
-
-    private def wording = Wording.new(string, wrap, wide_words)
+    def in(space, **how) = Frame.of(space, **how).set(Wording.of(self), font)
   end
 end

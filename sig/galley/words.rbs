@@ -10,6 +10,6 @@ module Galley
     # order, however wide `measure` says it is. Each word after the first has the
     # spaces before it as its space (Spaces::tidied). A text of such spaces alone
     # has one word, which is empty.
-    def self.of: (String text, Measure _measure) -> Array[Piece]
+    def self.of: (String text, _Gauge _measure) -> Array[Piece]
   end
 end

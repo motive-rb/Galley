@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # A space, and how a paragraph's lines go in it at whatever size the type is.
+  #
+  # Private to Galley: a caller can't name it.
+  class Framing < Data
+    # `space`, with the options of Paragraph#in as Paragraph.filling takes them.
+    def self.new: (Box space, Hash[Symbol, untyped] how) -> instance
+
+    def initialize: (Box space, Hash[Symbol, untyped] how) -> void
+
+    # The space.
+    attr_reader space: Box
+
+    # The options.
+    attr_reader how: Hash[Symbol, untyped]
+
+    # The frame for type at `size`.
+    def at: (Float size) -> Frame
+
+    private def distances: (Float size) -> Hash[Symbol, Float]
+  end
+end

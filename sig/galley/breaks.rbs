@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # How a text breaks into lines at one size, and what that shows about smaller
+  # sizes. The lines stay the same down to the largest smaller size at which a text
+  # that was too wide fits.
+  #
+  # Private to Galley: a caller can't name it.
+  class Breaks < Data
+    # The breaks of `wording` at the size of `gauge`.
+    def self.of: (Wording wording, Noting gauge) -> Breaks
+
+    # The breaks at `size`. `lines` has the largest size at which each line fits
+    # across the space, and `others` has it for each other text that was tried on
+    # a line.
+    def self.new: (Float size, Array[Float] lines, Array[Float] others) -> instance
+
+    def initialize: (Float size, Array[Float] lines, Array[Float] others) -> void
+
+    # The size.
+    attr_reader size: Float
+
+    # The largest size at which each line fits across the space.
+    attr_reader lines: Array[Float]
+
+    # The largest size at which each other text fits across it.
+    attr_reader others: Array[Float]
+
+    # How many lines there are.
+    def count: () -> Integer
+
+    # Whether a line is wider than the space.
+    def wide?: () -> bool
+
+    # The largest smaller size at which the text can break into other lines, or 0
+    # when there is none.
+    def edge: () -> Float
+
+    # Which of `limits` are smaller than the size.
+    private def smaller: (Array[Float] limits) -> Array[Float]
+  end
+end

@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # The search for the largest size at which a text fits a space.
+  #
+  # Halving the sizes between one that fits and one that doesn't would find a size
+  # that fits, but not always the largest. Where words too wide are broken between
+  # characters, a text can take fewer lines at a larger size, and so fit at 22 and
+  # at 15 but not at 20. So this goes down through every size at which the lines
+  # can change (Breaks), and stops at the first at which the text fits.
+  #
+  # Private to Galley: a caller can't name it.
+  class Sizing < Data
+    # The search for the size of `wording`, which is as wide as `breadth` says, in
+    # lines as tall as `depth` says.
+    def self.new: (Wording wording, Breadth breadth, Depth depth) -> instance
+
+    def initialize: (Wording wording, Breadth breadth, Depth depth) -> void
+
+    # The text.
+    attr_reader wording: Wording
+
+    # How large each text can be across the space.
+    attr_reader breadth: Breadth
+
+    # How large lines can be down it.
+    attr_reader depth: Depth
+
+    # The largest size, up to `most`, at which the text fits the space, or 0 when
+    # it fits at none.
+    def size: (Float most) -> Float
+
+    # The largest size worth trying. A text that has lines is as tall as one line
+    # at least.
+    private def start: (Float most) -> Float
+
+    private def draft: (Float size) -> Draft
+  end
+end

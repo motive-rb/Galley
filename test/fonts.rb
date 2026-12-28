@@ -25,8 +25,9 @@ module Fonts
     def at(size) = font.new(size)
   end
 
-  # A sans whose widths don't come out exact: each character is a tenth of the
-  # size wide, and adding those up rounds.
+  # A sans whose widths don't come out exact: a "b" is two tenths of the size wide,
+  # a "c" three, and any other character one, and adding those up rounds. In what
+  # order they come changes how, so "cab" is a bit wider than "cba".
   Tenths = Data.define(:size) do
     def ascent = size * 0.8
 
@@ -34,7 +35,7 @@ module Fonts
 
     def cap_height = size * 0.7
 
-    def width(text) = text.each_char.reduce(0.0) { |width, _| width + (size * 0.1) }
+    def width(text) = text.each_char.reduce(0.0) { |width, character| width + (size * { "b" => 0.2, "c" => 0.3 }.fetch(character, 0.1)) }
   end
 
   # A font measured as given, every character +advance+ wide.

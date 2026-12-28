@@ -10,7 +10,7 @@ module Galley
     # The pieces of `text` that a line may break between: its words, each too
     # wide for `measure` broken into characters, and those that Kinsoku keeps
     # together joined.
-    def self.of: (String text, Measure measure) -> Array[Piece]
+    def self.of: (String text, _Gauge measure) -> Array[Piece]
 
     # Words broken to fit `measure`.
     def self.new: (_Gauge measure) -> instance

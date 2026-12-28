@@ -41,8 +41,9 @@ module Galley
     # it, this raises ArgumentError. Without any strings, there are no lines. In a
     # width of 0 or less, the size is 0.
     #
-    # Each string is measured at size 1, and again at the size found, so keep the
-    # lines rather than fill the width again for each frame you draw.
+    # This measures each string at size 1, and again at the size found, so keep the
+    # lines rather than fill the width again for each frame you draw. To fill a
+    # space with text that breaks into lines, use Paragraph.filling.
     def self.filling: (Float width, _Face face, Array[String] strings, ?most: Float) -> Array[Line]
 
     # A line of +texts+, by name, in order, of which there is at least

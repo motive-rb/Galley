@@ -26,9 +26,18 @@ module Galley
     # `wording` set in `font`, its lines standing in the space.
     def set: (Wording wording, _Font font) -> SetParagraph
 
+    # Whether `count` lines like `line` are taller than the space together.
+    def over?: (Integer count, Line line) -> bool
+
+    # The size at which one line is as tall as the space, when it's like `line` at
+    # size 1.
+    def alone: (Line line) -> Float
+
     private def stand: (Array[Line] lines) -> SetParagraph
 
     private def placed: (Array[Line] lines) -> Places
+
+    private def height: () -> Float
 
     private def widest: () -> Float
   end

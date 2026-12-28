@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # A paragraph that fills a space, as Paragraph.filling answers it.
+  #
+  # Private to Galley: a caller can't name it.
+  class Poster
+    # Which options of Paragraph.filling are Paragraph.new's.
+    #
+    # Private to Galley: a caller can't name it.
+    BREAKING: Array[Symbol]
+
+    @face: _Face
+
+    @most: Float
+
+    @paragraph: Paragraph
+
+    @framing: Framing
+
+    # `string` in `face` to fill `space`, with the options of Paragraph.filling.
+    def initialize: (Box space, _Face face, String string, ?most: Float, ?wrap: :even | :full, ?wide_words: :whole | :broken, ?align: Symbol, ?stand: Symbol, ?by: :caps | :box, ?gap: (Float | _Distance)?, ?leading: (Float | _Distance)?) -> void
+
+    # The paragraph, at the largest size at which it fits the space.
+    def set: () -> SetParagraph
+
+    # The largest size, but for rounding.
+    private def size: () -> Float
+
+    private def wording: () -> Wording
+
+    private def breadth: () -> Breadth
+  end
+end

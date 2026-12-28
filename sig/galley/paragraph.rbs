@@ -19,9 +19,42 @@ module Galley
   # time, #in measures more lines than it answers, so keep what it answers
   # rather than set the paragraph again for each frame you draw.
   #
-  # To break text into lines without placing them, use Wrap. To set texts of
-  # several fonts on one line, use Line.
+  # That font has one size. To find the largest at which a string fits a space,
+  # use ::filling. To break text into lines without placing them, use Wrap. To set
+  # texts of several fonts on one line, use Line.
   class Paragraph < Data
+    # `string` set in `space` at the largest size at which it fits both ways, with
+    # its lines broken for that size.
+    #
+    #     Galley::Paragraph.filling(box, face, "Cutter releases each commit that passes CI.")
+    #     Galley::Paragraph.filling(box, face, string, leading: ->(size) { size * 1.2 })
+    #
+    # `face` is a typeface: any object with a method `at(size)` that answers a
+    # font, such as a Face of Fount. Text in it has to be twice as wide, and twice
+    # as tall, at twice the size. For a font in which it isn't, such as one drawn
+    # in whole pixels, try sizes with Shrink or Grow.
+    #
+    # The size is rarely a whole number, and never more than `most`. The font of
+    # each line is `line.texts[:text].font`, and a Font of Fount says its size
+    # (`em`). What fills a space fits it, so don't make the space smaller to be
+    # safe.
+    #
+    # The other options are those of ::new and #in, and mean what they mean there.
+    # But you don't know the size when you give a `leading` or a `gap`. So each can
+    # also be anything with a method `call(size)` that answers the distance for a
+    # size, such as a lambda (_Distance). It's called with many sizes. Don't let
+    # the distance shrink as the size grows, or the size found can be too small.
+    #
+    # An empty string has no lines, and fits. Where there's room for no size, such
+    # as in a space of no width, or with a `leading` that's too tall for the space
+    # by itself, the lines are set at size 0, and SetParagraph#fits? says whether
+    # that fits.
+    #
+    # This measures a text once, however many sizes it tries, but it measures many
+    # texts, and takes several times as long as #in. So keep what it answers,
+    # rather than fill the space again for each frame you draw.
+    def self.filling: (Box space, _Face face, String string, ?most: Float, ?wrap: :even | :full, ?wide_words: :whole | :broken, ?align: Symbol, ?stand: Symbol, ?by: :caps | :box, ?gap: (Float | _Distance)?, ?leading: (Float | _Distance)?) -> SetParagraph
+
     # `string` to be set in `font`. `wrap` says how to break it into lines:
     #
     # - `:even`, the default: as few lines as `:full` makes, but as nearly
@@ -94,6 +127,5 @@ module Galley
     # such as "g" on its last line hang below the space.
     def in: (Box space, ?align: Symbol, ?stand: Symbol, ?by: :caps | :box, ?gap: Float?, ?leading: Float?) -> SetParagraph
 
-    private def wording: () -> Wording
   end
 end

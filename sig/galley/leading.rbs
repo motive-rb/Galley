@@ -30,8 +30,16 @@ module Galley
     # from 0.
     def blocks: (Array[Line] lines) -> Array[_Stacked]
 
-    private def above: (Line line) -> Float
+    # How tall `count` lines like `line` are together, from the top of the first
+    # one's box to the bottom of the last one's.
+    def length: (Integer count, Line line) -> Float
 
-    private def height: (Line line) -> Float
+    # How tall the box is that `line` stands by.
+    def height: (Line line) -> Float
+
+    # From one baseline to the next, for lines like `line`.
+    private def step: (Line line) -> Float
+
+    private def above: (Line line) -> Float
   end
 end
