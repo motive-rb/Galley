@@ -28,10 +28,15 @@ module Galley
     # words make no lines.
     def lines: (String text) -> Array[String]
 
-    # As few lines as #lines makes, but as even as they can be, so that no
-    # word is left alone on the last: the first of #lines at narrower
-    # rooms, from half the room up, in steps of a fiftieth of it or 1,
+    # As few lines as #lines makes, but more even: the first of #lines at
+    # narrower rooms, from half the room up, in steps of a fiftieth of it or 1,
     # whichever is more, that makes no more lines.
+    #
+    # A word can still be alone on the last line where as many lines could give it
+    # company: "a you we lines", in a room for 12 characters, comes out as
+    # "a you we" and "lines". In a room 1 wide, the lines stay those of #lines,
+    # because of the steps. For the most even lines, in a space of any size, set a
+    # Paragraph.
     def balanced: (String text) -> Array[String]
 
     # #lines, with each line too wide broken between characters into lines

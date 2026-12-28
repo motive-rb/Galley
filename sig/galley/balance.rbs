@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Galley
-  # Lines made as even as they can be, as Wrap#balanced makes them.
+  # Lines made more even, as Wrap#balanced makes them.
   #
   # Private to Galley: a caller can't name it.
   class Balance < Data
