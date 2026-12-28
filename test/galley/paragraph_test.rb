@@ -37,6 +37,10 @@ class ParagraphTest < Minitest::Test
     assert_equal strings(CAPTION.in(BOX)), strings(small)
   end
 
+  def test_text_in_another_encoding_breaks_as_it_does_in_utf_8 = [Encoding::ISO_8859_1, Encoding::UTF_16LE].product(%i[whole broken]).each do |encoding, wide_words|
+    assert_equal ["un café", "noir"], broken("un café noir".encode(encoding), 7, wide_words:)
+  end
+
   # An em space, the full-width space of Japanese, and a thin space.
   def test_a_line_can_break_at_a_space_of_any_width_and_loses_it_there = ["\u2003", "\u3000", "\u2009"].product(%i[whole broken]).each do |space, wide_words|
     assert_equal %w[Cutter releases], broken("Cutter#{space}releases", 10, wide_words:)

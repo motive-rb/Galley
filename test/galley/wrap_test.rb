@@ -17,6 +17,8 @@ class WrapTest < Minitest::Test
 
   def test_a_word_too_wide_stands_alone_on_its_line = assert_equal %w[a supercalifragilistic b], MONO.lines("a supercalifragilistic b")
 
+  def test_text_in_another_encoding_breaks_as_it_does_in_utf_8 = assert_equal ["un café", "noir"], MONO.lines("un café noir".encode(Encoding::ISO_8859_1))
+
   def test_no_words_make_no_lines = assert_empty MONO.lines("   ")
 
   def test_balanced_lines_are_as_few_as_filled_ones_but_as_even_as_they_can_be = assert_equal ["Pop the dots before", "the clock runs out."], Wrap.within(200) { it.size * 10 }.balanced("Pop the dots before the clock runs out.")

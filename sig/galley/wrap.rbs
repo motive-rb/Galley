@@ -5,8 +5,9 @@ module Galley
   # Text broken into lines no wider than #room, where the width of any
   # text is what #width, your measuring, says it is. Lines break between
   # words, at the spaces that Paragraph.new lists, and each line takes as many
-  # words as fit. A line break in the text counts as a space. To break text and
-  # stand its lines in a space, use Paragraph.
+  # words as fit. A line break in the text counts as a space. The lines are in
+  # UTF-8, whatever encoding the text is in. To break text and stand its lines in a
+  # space, use Paragraph.
   class Wrap < Data
     # Lines no wider than +room+, as the block measures text.
     def self.within: (Float room) { (String text) -> Float } -> Wrap

@@ -14,10 +14,10 @@ module Galley
     # Matches a space at which a line may break: any that isn't in NO_BREAK.
     BREAKING: Regexp
 
-    # `text` without the spaces at its end, and with one space wherever it has
-    # ordinary spaces, tabs, or line breaks. A space of another width, such as an
-    # em space, stays as it is before the end, since whoever typed it chose that
-    # width.
+    # `text` in UTF-8, without the spaces at its end, and with one space wherever
+    # it has ordinary spaces, tabs, or line breaks. A space of another width, such
+    # as an em space, stays as it is before the end, since whoever typed it chose
+    # that width.
     def self.tidied: (String text) -> String
   end
 end

@@ -69,7 +69,8 @@ module Galley
     # break at it.
     #
     # A line break in the string stays, and so does a blank line. A line break at
-    # the very end of the string doesn't start another line.
+    # the very end of the string doesn't start another line. The lines are in UTF-8,
+    # whatever encoding the string is in.
     #
     # `wide_words` says what becomes of a word wider than the space:
     #
