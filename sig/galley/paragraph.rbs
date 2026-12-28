@@ -22,17 +22,6 @@ module Galley
   # To break text into lines without placing them, use Wrap. To set texts of
   # several fonts on one line, use Line.
   class Paragraph < Data
-    # What breaks the lines, by the name of each way to.
-    #
-    # Private to Galley: a caller can't name it.
-    WRAPS: Hash[Symbol, singleton(Leveling) | singleton(Filling)]
-
-    # What finds where a line may break, by the name of each way to treat words
-    # too wide for the space.
-    #
-    # Private to Galley: a caller can't name it.
-    WORDS: Hash[Symbol, singleton(Words) | singleton(Breaking)]
-
     # `string` to be set in `font`. `wrap` says how to break it into lines:
     #
     # - `:even`, the default: as few lines as `:full` makes, but as nearly
@@ -105,14 +94,6 @@ module Galley
     # such as "g" on its last line hang below the space.
     def in: (Box space, ?align: Symbol, ?stand: Symbol, ?by: :caps | :box, ?gap: Float?, ?leading: Float?) -> SetParagraph
 
-    private def lines: (Measure measure) -> Array[Line]
-
-    private def strings: (Measure measure) -> Array[String]
-
-    private def broken: (String written, Measure measure) -> Array[String]
-
-    private def pieces: (String written, Measure measure) -> Array[Piece]
-
-    private def measure: (Box space) -> Measure
+    private def wording: () -> Wording
   end
 end

@@ -23,9 +23,13 @@ module Galley
     # How far apart the lines go.
     attr_reader leading: Leading
 
-    # `lines` standing in the space.
-    def set: (Array[Line] lines) -> SetParagraph
+    # `wording` set in `font`, its lines standing in the space.
+    def set: (Wording wording, _Font font) -> SetParagraph
+
+    private def stand: (Array[Line] lines) -> SetParagraph
 
     private def placed: (Array[Line] lines) -> Places
+
+    private def widest: () -> Float
   end
 end

@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # The text of a Paragraph, and how it breaks into lines, whatever font it's set
+  # in.
+  #
+  # Private to Galley: a caller can't name it.
+  class Wording < Data
+    # What breaks the lines, by the name of each way to.
+    #
+    # Private to Galley: a caller can't name it.
+    WRAPS: Hash[Symbol, singleton(Leveling) | singleton(Filling)]
+
+    # What finds where a line may break, by the name of each way to treat words
+    # too wide for the space.
+    #
+    # Private to Galley: a caller can't name it.
+    WORDS: Hash[Symbol, singleton(Words) | singleton(Breaking)]
+
+    # `string`, to break as Paragraph.new says of `wrap` and `wide_words`.
+    def self.new: (String string, :even | :full wrap, :whole | :broken wide_words) -> instance
+
+    def initialize: (String string, :even | :full wrap, :whole | :broken wide_words) -> void
+
+    # The text.
+    attr_reader string: String
+
+    # `:even` or `:full`.
+    attr_reader wrap: :even | :full
+
+    # `:whole` or `:broken`.
+    attr_reader wide_words: :whole | :broken
+
+    # The text in lines set in `font`, each no wider than `room` where its words
+    # allow.
+    def set: (_Font font, Float room) -> Array[Line]
+
+    # The text in lines, each as wide as `measure` lets it be.
+    def lines: (Measure measure) -> Array[String]
+
+    private def pieces: (String written, Measure measure) -> Array[Piece]
+  end
+end

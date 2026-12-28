@@ -6,6 +6,9 @@ module Galley
   #
   # Private to Galley: a caller can't name it.
   class Measure < Data
+    # Lines no wider than `room`, as `font` measures text.
+    def self.of: (_Font font, Float room) -> Measure
+
     # Lines no wider than `room`, as `width` measures text.
     def self.new: (Float room, ^(String) -> Float width) -> instance
 

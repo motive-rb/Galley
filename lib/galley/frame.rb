@@ -10,9 +10,13 @@ module Galley
 
     def self.of(space, **how) = new(Stack.new(space:, **how.slice(*PLACING)), Leading.of(**how.except(*PLACING)))
 
-    def set(lines) = placed(lines).then { SetParagraph.new(it.lines.values, it.fits?) }
+    def set(wording, font) = stand(wording.set(font, widest))
+
+    private def stand(lines) = placed(lines).then { SetParagraph.new(it.lines.values, it.fits?) }
 
     private def placed(lines) = stack.place(leading.blocks(lines))
+
+    private def widest = Room.new(stack.space).widest
   end
   private_constant :Frame
 end

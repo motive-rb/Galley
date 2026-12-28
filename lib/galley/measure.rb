@@ -5,6 +5,8 @@
 
 module Galley
   class Measure < Data.define(:room, :width)
+    def self.of(font, room) = new(room, -> (text) { font.width(text) })
+
     def fits?(text) = width.call(text) <= room
   end
   private_constant :Measure
