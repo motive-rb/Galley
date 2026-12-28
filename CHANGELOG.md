@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.7] - 2026-12-28
+
 ### Fixed
 
 - `Galley::Paragraph.filling` sets the text at most twice where no size fits the space, such as with a `leading` too tall for it. It set the text 55 times there, which could take seconds.
@@ -147,7 +149,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Galley::Wrap`: text broken into lines that fit a width, filled, balanced, or with an indent kept.
 - `Galley::Kinsoku`: Japanese line breaks fixed by the kinsoku shori rules.
 
-[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.5.6...HEAD
+[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.5.7...HEAD
+[0.5.7]: https://github.com/motive-rb/Galley/releases/tag/v0.5.7
 [0.5.6]: https://github.com/motive-rb/Galley/releases/tag/v0.5.6
 [0.5.5]: https://github.com/motive-rb/Galley/releases/tag/v0.5.5
 [0.5.4]: https://github.com/motive-rb/Galley/releases/tag/v0.5.4
