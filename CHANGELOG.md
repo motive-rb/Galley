@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** A `Galley::Word` is its `string` and its `box`: two words with the same ones are equal, whatever lines they're from, and `to_h` and pattern matching give those two, where they also gave `spelling` and `first`. `Galley::Word.new` is private, since `words` makes words.
+- A `Galley::Word` prints on one line, such as `#<Galley::Word "Pay" x=0.0, y=-22.8, width=40.44, height=27.96>`, where it printed its line and every text's font with it.
+
 ## [0.5.7] - 2026-12-28
 
 ### Fixed

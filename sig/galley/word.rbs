@@ -5,12 +5,28 @@ module Galley
   # A word of a Line, and where it stands: what Line#words and
   # SetParagraph#words answer.
   class Word < Data
-    # The word `string`, standing in `box`, whose first letter comes after the
-    # `first` so many characters of the line that `spelling` spells. Line#words
-    # makes each word, so your code doesn't have to.
-    def self.new: (String string, Box box, Spelling spelling, Integer first) -> instance
+    @spelling: Spelling
 
-    def initialize: (String string, Box box, Spelling spelling, Integer first) -> void
+    @first: Integer
+
+    # A word prints its string and where it stands, and `to_h`, pattern
+    # matching, and equality go by those two alone:
+    #
+    #     line.words.first  # => #<Galley::Word "Pay" x=0.0, y=-22.8, width=40.44, height=27.96>
+    include Printed
+
+    # The word `string`, standing in `box`, whose first letter comes after the
+    # `first` so many characters of the line that `spelling` spells.
+    private def self.new: (string: String, box: Box, spelling: Spelling, first: Integer) -> instance
+
+    # The spelling and the place in it aren't members, as `members` are, so a
+    # word doesn't compare by them, give them, or print them.
+    def initialize: (spelling: Spelling, first: Integer, **String | Box members) -> void
+
+    # The word with `changes` to its #string or its #box, whose letters are
+    # still those of the line it came from. Data#with would make it without
+    # them.
+    def with: (?string: String, ?box: Box) -> Word
 
     # The word's characters, with the punctuation beside them and any no-break
     # space among them.
@@ -21,12 +37,6 @@ module Galley
     # reaches from the first of them to the last.
     attr_reader box: Box
 
-    # The words and letters of the word's line.
-    private attr_reader spelling: Spelling
-
-    # How many characters of the line are before the word.
-    private attr_reader first: Integer
-
     # The word's letters, in order, where they stand in the line, any no-break
     # space among them included.
     #
@@ -35,5 +45,9 @@ module Galley
     # Line#letters says which fonts have them, and in which scripts their boxes
     # are false.
     def letters: () -> Letters
+
+    private def quoted: () -> Array[String]
+
+    private def shown: () -> Hash[Symbol, untyped]
   end
 end

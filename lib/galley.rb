@@ -3,6 +3,7 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+require_relative "galley/printed"
 require_relative "galley/span"
 require_relative "galley/box"
 require_relative "galley/run"

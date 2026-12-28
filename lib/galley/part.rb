@@ -19,7 +19,7 @@ module Galley
 
     def turned(about) = with(start: about.start + (about.finish - finish))
 
-    def word(spelling) = Word.new(string, Box.of(span, spelling.box.down), spelling, first)
+    def word(spelling) = Word.__send__(:new, string:, box: Box.of(span, spelling.box.down), spelling:, first:)
   end
   private_constant :Part
 end

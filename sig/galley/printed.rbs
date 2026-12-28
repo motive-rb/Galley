@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # What the things that hold a font, or stand beside one, print: their class
+  # and what tells a person which one they have, on one line. A Data object
+  # lists its members instead, and pp and irb list them whatever #inspect
+  # gives.
+  module Printed : Object
+    # What can print #inspect, as PP does.
+    interface _Printer
+      # Prints +text+ as it is.
+      def text: (String text) -> void
+    end
+
+    # The one line that stands for the object.
+    def inspect: () -> String
+
+    # The same line as #inspect.
+    def to_s: () -> String
+
+    # Prints #inspect for pp and irb.
+    def pretty_print: (_Printer printer) -> void
+
+    # The name of the class that the line starts with.
+    private def kind: () -> String?
+
+    # What the line has after the class's name, without a name of its own.
+    private def quoted: () -> Array[String]
+
+    # The values the line has, by name.
+    private def shown: () -> Hash[Symbol, untyped]
+  end
+end
