@@ -7,13 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
-
-- `Galley::Paragraph.filling(box, face, string)` answers a `Galley::SetParagraph` at the largest size at which the text fits the box both ways, with its lines broken for that size. It takes `most:`, and the options of `Paragraph.new` and `Paragraph#in`. You don't know the size beforehand, so `leading:` and `gap:` can also be anything that's called with a size and answers the distance for it, such as `->(size) { size * 1.2 }`.
-
 ### Fixed
 
 - `Galley::Paragraph` and `Galley::Wrap` break text in an encoding other than UTF-8, such as ISO-8859-1, into lines, which are in UTF-8. Since 0.5.1, they raised Encoding::CompatibilityError when such text had a character outside ASCII, such as "é".
+
+## [0.5.4] - 2026-12-28
+
+### Added
+
+- `Galley::Paragraph.filling(box, face, string)` answers a `Galley::SetParagraph` at the largest size at which the text fits the box both ways, with its lines broken for that size. It takes `most:`, and the options of `Paragraph.new` and `Paragraph#in`. You don't know the size beforehand, so `leading:` and `gap:` can also be anything that's called with a size and answers the distance for it, such as `->(size) { size * 1.2 }`.
 
 ## [0.5.3] - 2026-12-28
 
@@ -131,7 +133,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Galley::Wrap`: text broken into lines that fit a width, filled, balanced, or with an indent kept.
 - `Galley::Kinsoku`: Japanese line breaks fixed by the kinsoku shori rules.
 
-[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.5.3...HEAD
+[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.5.4...HEAD
+[0.5.4]: https://github.com/motive-rb/Galley/releases/tag/v0.5.4
 [0.5.3]: https://github.com/motive-rb/Galley/releases/tag/v0.5.3
 [0.5.2]: https://github.com/motive-rb/Galley/releases/tag/v0.5.2
 [0.5.1]: https://github.com/motive-rb/Galley/releases/tag/v0.5.1
