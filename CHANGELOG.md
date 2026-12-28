@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-28
+
 ### Added
 
 - `Galley::Line#letters` answers a line's letters in order, spaces included, each a `Galley::Letter` with its `string` and the `box` it stands in, so you can drop them in one by one. `Galley::Word#letters` answers a word's. Any run of them has a box too, such as `line.letters[2..6].box`, around the third to the seventh.
@@ -98,7 +100,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Galley::Wrap`: text broken into lines that fit a width, filled, balanced, or with an indent kept.
 - `Galley::Kinsoku`: Japanese line breaks fixed by the kinsoku shori rules.
 
-[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/motive-rb/Galley/releases/tag/v0.5.0
 [0.4.1]: https://github.com/motive-rb/Galley/releases/tag/v0.4.1
 [0.4.0]: https://github.com/motive-rb/Galley/releases/tag/v0.4.0
 [0.3.3]: https://github.com/motive-rb/Galley/releases/tag/v0.3.3
