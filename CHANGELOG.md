@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.5] - 2026-12-28
+
 ### Fixed
 
 - `Galley::Paragraph` and `Galley::Wrap` break text in an encoding other than UTF-8, such as ISO-8859-1, into lines, which are in UTF-8. Since 0.5.1, they raised Encoding::CompatibilityError when such text had a character outside ASCII, such as "é".
@@ -133,7 +135,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Galley::Wrap`: text broken into lines that fit a width, filled, balanced, or with an indent kept.
 - `Galley::Kinsoku`: Japanese line breaks fixed by the kinsoku shori rules.
 
-[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.5.4...HEAD
+[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.5.5...HEAD
+[0.5.5]: https://github.com/motive-rb/Galley/releases/tag/v0.5.5
 [0.5.4]: https://github.com/motive-rb/Galley/releases/tag/v0.5.4
 [0.5.3]: https://github.com/motive-rb/Galley/releases/tag/v0.5.3
 [0.5.2]: https://github.com/motive-rb/Galley/releases/tag/v0.5.2
