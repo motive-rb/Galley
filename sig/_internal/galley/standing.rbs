@@ -24,6 +24,21 @@ module Galley
     # Data#with would make it without the line.
     def with: (?name: untyped, ?height: Float, ?gap: Float, ?width: Float, ?drop: Float?) -> Standing
 
+    # A line's block is equal to another that has the same five measures
+    # and stands the same line by the same box.
+    def ==: (untyped other) -> bool
+
+    # As #==, with the measures and the footings compared as a Hash compares
+    # its keys.
+    def eql?: (untyped other) -> bool
+
+    # The same for blocks that are #eql?.
+    def hash: () -> Integer
+
+    # The line and the box it stands by, which another block is compared
+    # with.
+    def footing: () -> Footing
+
     # The line, by the block's #name, standing where +boxes+ places the
     # block.
     private def lines: (Hash[untyped, Box] boxes) -> Hash[untyped, Line]

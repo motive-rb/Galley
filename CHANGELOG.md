@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** The block of a line is equal to another only when their lines are, they stand by the same box, and their measures are the same. Blocks of two different lines with the same measures were equal, so `uniq` dropped one of them.
+
 ## [0.7.2] - 2026-12-28
 
 ### Changed

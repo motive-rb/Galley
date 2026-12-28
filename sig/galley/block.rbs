@@ -7,6 +7,11 @@ module Galley
   # above it, and how wide it is. A
   # block with a #drop rank may be left out when there is no room for it,
   # the lowest rank first; a block without one always stays.
+  #
+  # Two blocks are equal when their five measures are the same. A line's
+  # block (Line#block) is equal to another when the measures are, their
+  # lines are, and they stand by the same box. It isn't equal to a block
+  # made by ::new, which doesn't stand a line.
   class Block < Data
     # A block named +name+, +height+ tall, +gap+ below the block before
     # it, +width+ across, with an optional +drop+ rank.

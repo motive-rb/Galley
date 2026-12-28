@@ -26,6 +26,18 @@ class BlockTest < Minitest::Test
 
   def test_a_block_prints_its_five_measures = assert_equal "#<Galley::Block name=:a, height=1.0, gap=0.0, width=0.0, drop=nil>", Block.new(name: :a, height: 1.0).inspect
 
+  # Every character of this font is as wide as each other, so "Pay me" and
+  # "Pay us" measure alike, and its capitals fill its line box.
+  def test_a_lines_block_is_equal_to_another_when_their_lines_boxes_and_measures_are
+    me = Line.of(Fonts::Terminal.new, "Pay me")
+    block = me.block(:title, by: :caps)
+    others = [Line.of(Fonts::Terminal.new, "Pay me").block(:title, by: :caps), Line.of(Fonts::Terminal.new, "Pay us").block(:title, by: :caps), me.block(:title, by: :box), me.block(:title, by: :caps, gap: 1.0), Block.new(**block.to_h)]
+
+    assert_equal [true, false, false, false, false], others.map { block == it }
+  end
+
+  def test_two_different_lines_are_two_things_in_a_set = assert_equal 2, ["Pay me", "Pay us", "Pay me"].map { Line.of(Fonts::Terminal.new, it).block(:title, by: :caps) }.uniq.size
+
   # A standing line keeps its line when its measures change.
   def test_a_changed_lines_block_still_stands_its_line
     places = Stack.new(space: CARD, stand: :start).place([Block.new(name: :a, height: 10.0), LINE.block(:title, by: :box).with(gap: 5.0)])
