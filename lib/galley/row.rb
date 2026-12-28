@@ -5,7 +5,10 @@
 
 module Galley
   class Row < Data.define(:space, :gap, :align)
-    def initialize(space:, gap: 0.0, align: :middle) = super
+    def initialize(space:, gap: 0.0, align: :middle)
+      Choice::ALIGN.take(align)
+      super
+    end
 
     private def fits?(widths) = lineup(widths).length <= space.width + Stack::SLACK
 

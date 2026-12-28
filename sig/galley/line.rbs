@@ -71,15 +71,17 @@ module Galley
     # placed against +point+ across as +align+ says: starting at it
     # (+:start+), centered on it (+:middle+), or ending at it (+:finish+).
     # `:center` starts the line at the point, since it centers a line only where
-    # the line fits, and a point has no width.
-    def at: (Float point, ?baseline: Float, ?align: Symbol) -> Line
+    # the line fits, and a point has no width. For any other +align+, a String
+    # among them, this raises ArgumentError.
+    def at: (Float point, ?baseline: Float, ?align: :start | :center | :middle | :finish) -> Line
 
     # The line standing on +baseline+, by default the one it stands on,
     # placed in +space+ as +align+ says: starting at the space's start
     # (+:start+), centered in it whether it fits or not (+:middle+),
     # centered only when it fits and starting at its start otherwise
-    # (+:center+), or ending at its finish (+:finish+).
-    def across: (Span space, ?baseline: Float, ?align: Symbol) -> Line
+    # (+:center+), or ending at its finish (+:finish+). For any other +align+,
+    # a String among them, this raises ArgumentError.
+    def across: (Span space, ?baseline: Float, ?align: :start | :center | :middle | :finish) -> Line
 
     # The line box of the text named +name+, from its font's ascent above
     # the baseline to its descent below it, or +nil+ for a text the line

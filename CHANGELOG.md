@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** `align:` and `stand:` take only the Symbols that they list, and raise ArgumentError for anything else where you give it, naming the option, the value, and what it takes. A String such as `"center"` worked for some methods, and a misspelled name raised NoMethodError, or nothing when there was no text.
+
 ## [0.10.0] - 2026-12-28
 
 ### Changed

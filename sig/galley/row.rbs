@@ -10,10 +10,12 @@ module Galley
   # or finishing at its right (+:finish+). To center a row on a point, give it a space with no width
   # at that point.
   class Row < Data
-    # A row in +space+, its things +gap+ apart, aligned as +align+ says.
-    def self.new: (space: Box, ?gap: Float, ?align: Symbol) -> instance
+    # A row in +space+, its things +gap+ apart, aligned as +align+ says:
+    # +:start+, +:center+, +:middle+, or +:finish+. For anything else, a String
+    # among them, this raises ArgumentError.
+    def self.new: (space: Box, ?gap: Float, ?align: :start | :center | :middle | :finish) -> instance
 
-    def initialize: (space: Box, ?gap: Float, ?align: Symbol) -> void
+    def initialize: (space: Box, ?gap: Float, ?align: :start | :center | :middle | :finish) -> void
 
     # Where the things go.
     attr_reader space: Box
@@ -22,7 +24,7 @@ module Galley
     attr_reader gap: Float
 
     # +:start+, +:center+, +:middle+, or +:finish+.
-    attr_reader align: Symbol
+    attr_reader align: :start | :center | :middle | :finish
 
     # The places of things +widths+ wide, by name.
     def place: (Hash[untyped, Float] widths) -> Places

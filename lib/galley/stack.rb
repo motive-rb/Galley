@@ -7,7 +7,11 @@ module Galley
   class Stack < Data.define(:space, :align, :stand)
     SLACK = 1e-6
 
-    def initialize(space:, align: :middle, stand: :center) = super
+    def initialize(space:, align: :middle, stand: :center)
+      Choice::ALIGN.take(align)
+      Choice::STAND.take(stand)
+      super
+    end
 
     def place(blocks, scale: 1.0) = placing(blocks, boxes(blocks), scale)
 

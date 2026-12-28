@@ -19,7 +19,7 @@ module Galley
 
     def at(point, baseline: self.baseline, align: :start) = across(Span.new(point, 0.0), baseline:, align:)
 
-    def across(space, baseline: self.baseline, align: :start) = with(left: Align.call(align, space, width), baseline:)
+    def across(space, baseline: self.baseline, align: :start) = with(left: Align.call(Choice::ALIGN.take(align), space, width), baseline:)
 
     def [](name) = stance[name]
 

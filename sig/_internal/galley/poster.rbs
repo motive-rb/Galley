@@ -20,7 +20,7 @@ module Galley
     @framing: Framing
 
     # `string` in `face` to fill `space`, with the options of Paragraph.filling.
-    def initialize: (Box space, _Face face, String string, ?most: Float, ?wrap: :even | :full, ?wide_words: :whole | :broken, ?align: Symbol, ?stand: Symbol, ?by: :caps | :box, ?gap: (Float | _Distance)?, ?leading: (Float | _Distance)?) -> void
+    def initialize: (Box space, _Face face, String string, ?most: Float, ?wrap: :even | :full, ?wide_words: :whole | :broken, ?align: :start | :center | :middle | :finish, ?stand: :start | :center | :middle | :finish, ?by: :caps | :box, ?gap: (Float | _Distance)?, ?leading: (Float | _Distance)?) -> void
 
     # The paragraph, at the largest size at which it fits the space.
     def set: () -> SetParagraph

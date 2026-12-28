@@ -41,18 +41,21 @@ module Galley
     #             its bottom alike.
     # [+:finish+] ending at its bottom, a group too tall running past its
     #             top.
-    def self.new: (space: Box, ?align: Symbol, ?stand: Symbol) -> instance
+    #
+    # For any other +align+ or +stand+, a String among them, this raises
+    # ArgumentError.
+    def self.new: (space: Box, ?align: :start | :center | :middle | :finish, ?stand: :start | :center | :middle | :finish) -> instance
 
-    def initialize: (space: Box, ?align: Symbol, ?stand: Symbol) -> void
+    def initialize: (space: Box, ?align: :start | :center | :middle | :finish, ?stand: :start | :center | :middle | :finish) -> void
 
     # Where the blocks go.
     attr_reader space: Box
 
     # +:start+, +:center+, +:middle+, or +:finish+.
-    attr_reader align: Symbol
+    attr_reader align: :start | :center | :middle | :finish
 
     # +:start+, +:center+, +:middle+, or +:finish+.
-    attr_reader stand: Symbol
+    attr_reader stand: :start | :center | :middle | :finish
 
     # The places of +blocks+, in order, as sized at +scale+, and each line
     # among them standing in its place (Places#lines).

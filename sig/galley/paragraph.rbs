@@ -53,7 +53,7 @@ module Galley
     # This measures a text once, however many sizes it tries, but it measures many
     # texts, and takes several times as long as #in. So keep what it answers,
     # rather than fill the space again for each frame you draw.
-    def self.filling: (Box space, _Face face, String string, ?most: Float, ?wrap: :even | :full, ?wide_words: :whole | :broken, ?align: Symbol, ?stand: Symbol, ?by: :caps | :box, ?gap: (Float | _Distance)?, ?leading: (Float | _Distance)?) -> SetParagraph
+    def self.filling: (Box space, _Face face, String string, ?most: Float, ?wrap: :even | :full, ?wide_words: :whole | :broken, ?align: :start | :center | :middle | :finish, ?stand: :start | :center | :middle | :finish, ?by: :caps | :box, ?gap: (Float | _Distance)?, ?leading: (Float | _Distance)?) -> SetParagraph
 
     # `string` to be set in `font`. `wrap` says how to break it into lines:
     #
@@ -114,7 +114,8 @@ module Galley
     # paragraph down it. Both take the words that Stack.new takes, and mean
     # what they mean there: `:start`, `:center`, `:middle`, and `:finish`.
     # Unless you say, a paragraph is centered both ways, as a Stack is:
-    # `:middle` across and `:center` down.
+    # `:middle` across and `:center` down. For any other value, a String among
+    # them, this raises ArgumentError.
     #
     # `leading` is the distance from one baseline to the next. Without it,
     # `gap` is the distance from the bottom of one line's box to the top of the
@@ -131,7 +132,7 @@ module Galley
     # of its last line's, and that is what `stand` places and what has to fit.
     # By their capitals, then, a paragraph can fit though the tails of letters
     # such as "g" on its last line hang below the space.
-    def in: (Box space, ?align: Symbol, ?stand: Symbol, ?by: :caps | :box, ?gap: Float?, ?leading: Float?) -> SetParagraph
+    def in: (Box space, ?align: :start | :center | :middle | :finish, ?stand: :start | :center | :middle | :finish, ?by: :caps | :box, ?gap: Float?, ?leading: Float?) -> SetParagraph
 
     # A paragraph prints its string, its font, and how it breaks.
     def inspect: () -> String

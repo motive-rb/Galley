@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # The names that an option takes, such as `align:`, and what an option
+  # says of any other value.
+  #
+  # Private to Galley: a caller can't name it.
+  class Choice < Data
+    # The names that `align:` takes.
+    ALIGN: Choice
+
+    # The names that `stand:` takes.
+    STAND: Choice
+
+    # The `option` that takes `names`.
+    def self.new: (Symbol option, Array[Symbol] names) -> instance
+
+    def initialize: (Symbol option, Array[Symbol] names) -> void
+
+    # What the option is called.
+    attr_reader option: Symbol
+
+    # The names it takes, in the order that the error lists them.
+    attr_reader names: Array[Symbol]
+
+    # `value` when the option takes it. For anything else, this raises an
+    # ArgumentError that names the option, shows the value, and lists the
+    # names.
+    def take: [V < Object] (V value) -> V
+
+    private def refuse: (Object value) -> bot
+
+    private def list: () -> String
+  end
+end

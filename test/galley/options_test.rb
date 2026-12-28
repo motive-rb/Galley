@@ -1,0 +1,45 @@
+# frozen_string_literal: true
+
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+require "galley"
+require "fonts"
+
+# An option that takes a name refuses any other value where it's given, even
+# when there's no text to set.
+class OptionsTest < Minitest::Test
+  include Galley
+
+  SPACE = Box.new(x: 0.0, y: 0.0, width: 100.0, height: 100.0)
+
+  SANS = Fonts::Sans.new(10.0)
+
+  LINE = Line.of(SANS, "")
+
+  EMPTY = Paragraph.new(font: SANS, string: "")
+
+  def test_the_error_names_the_option_shows_the_value_and_lists_what_it_takes
+    error = assert_raises(ArgumentError) { Stack.new(space: SPACE, align: :centre) }
+
+    assert_equal "align: :centre isn't one of :start, :center, :middle, :finish", error.message
+  end
+
+  def test_what_places_something_refuses_another_align_or_stand
+    givings = [
+      -> { Stack.new(space: SPACE, stand: :top) },
+      -> { Stack.new(space: SPACE).with(align: "center") },
+      -> { Row.new(space: SPACE, align: :left) },
+      -> { LINE.at(0.0, align: :centre) },
+      -> { LINE.across(SPACE.across, align: :call) },
+      -> { EMPTY.in(SPACE, align: :centre) },
+      -> { EMPTY.in(SPACE, stand: "middle") },
+      -> { Paragraph.filling(SPACE, Fonts::Face.new(Fonts::Sans), "", align: :centre) },
+      -> { Paragraph.filling(SPACE, Fonts::Face.new(Fonts::Sans), "", stand: :centre) },
+    ]
+
+    assert_equal ["stand: :top", 'align: "center"', "align: :left", "align: :centre", "align: :call", "align: :centre", 'stand: "middle"', "align: :centre", "stand: :centre"], givings.map { refused(&it) }
+  end
+
+  private def refused(&) = assert_raises(ArgumentError, &).message[/\A.*(?= isn't)/]
+end

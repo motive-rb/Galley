@@ -10,7 +10,7 @@ module Galley
     PLACING: Array[Symbol]
 
     # `space`, with the options of Paragraph#in.
-    def self.of: (Box space, ?align: Symbol, ?stand: Symbol, ?by: :caps | :box, ?gap: Float?, ?leading: Float?) -> Frame
+    def self.of: (Box space, ?align: :start | :center | :middle | :finish, ?stand: :start | :center | :middle | :finish, ?by: :caps | :box, ?gap: Float?, ?leading: Float?) -> Frame
 
     # Lines that `leading` keeps apart, placed by `stack`.
     def self.new: (Stack stack, Leading leading) -> instance
