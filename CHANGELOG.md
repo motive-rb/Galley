@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-28
+
 ### Changed
 
 - A `Galley::Text`, a `Galley::Line`, a `Galley::Paragraph`, and a `Galley::SetParagraph` print on one line what tells a person which one they have, with each font as the font prints itself.
@@ -160,7 +162,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Galley::Wrap`: text broken into lines that fit a width, filled, balanced, or with an indent kept.
 - `Galley::Kinsoku`: Japanese line breaks fixed by the kinsoku shori rules.
 
-[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/motive-rb/Galley/releases/tag/v0.6.1
 [0.6.0]: https://github.com/motive-rb/Galley/releases/tag/v0.6.0
 [0.5.7]: https://github.com/motive-rb/Galley/releases/tag/v0.5.7
 [0.5.6]: https://github.com/motive-rb/Galley/releases/tag/v0.5.6
