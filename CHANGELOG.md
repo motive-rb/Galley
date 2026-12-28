@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Breaking:** A `Galley::Grid` is those three. It prints them, `to_h` and pattern matching give them, and `with` takes them, where all of these had `across`, `down`, and `columns`.
+
+## [0.8.0] - 2026-12-28
+
+### Changed
+
 - **Breaking:** The block of a line is equal to another only when their lines are, they stand by the same box, and their measures are the same. Blocks of two different lines with the same measures were equal, so `uniq` dropped one of them.
 
 ## [0.7.2] - 2026-12-28
@@ -193,7 +198,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Galley::Wrap`: text broken into lines that fit a width, filled, balanced, or with an indent kept.
 - `Galley::Kinsoku`: Japanese line breaks fixed by the kinsoku shori rules.
 
-[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.7.2...HEAD
+[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/motive-rb/Galley/releases/tag/v0.8.0
 [0.7.2]: https://github.com/motive-rb/Galley/releases/tag/v0.7.2
 [0.7.1]: https://github.com/motive-rb/Galley/releases/tag/v0.7.1
 [0.7.0]: https://github.com/motive-rb/Galley/releases/tag/v0.7.0
