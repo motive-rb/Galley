@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.3] - 2026-12-28
+
 ### Added
 
 - `Galley::Line.filling(width, face, strings)` answers lines all at one size, the largest at which the widest of them fits the width. It works the size out, so it's exact, and you don't have to try one after another. `most:` is a size that they never go past. `face` is a typeface: any object that answers a font `at(size)`, such as a `Fount::Face`.
@@ -121,7 +123,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Galley::Wrap`: text broken into lines that fit a width, filled, balanced, or with an indent kept.
 - `Galley::Kinsoku`: Japanese line breaks fixed by the kinsoku shori rules.
 
-[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.5.2...HEAD
+[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.5.3...HEAD
+[0.5.3]: https://github.com/motive-rb/Galley/releases/tag/v0.5.3
 [0.5.2]: https://github.com/motive-rb/Galley/releases/tag/v0.5.2
 [0.5.1]: https://github.com/motive-rb/Galley/releases/tag/v0.5.1
 [0.5.0]: https://github.com/motive-rb/Galley/releases/tag/v0.5.0
