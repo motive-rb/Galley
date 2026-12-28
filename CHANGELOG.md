@@ -9,8 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- When you type-check against Galley, you get the signatures of the classes you can use, and of no private class or module. Each of those classes declares what you can call on it, such as `inspect`. If your signatures name a private one, such as `Galley::_Gauge`, take it out.
 - The reference has a page for no private class or module. It's made from the signatures, so it no longer shows the source of Galley's methods.
+
+## [0.7.1] - 2026-12-28
+
+### Changed
+
+- When you type-check against Galley, you get the signatures of the classes you can use, and of no private class or module. Each of those classes declares what you can call on it, such as `inspect`. If your signatures name a private one, such as `Galley::_Gauge`, take it out.
 
 ## [0.7.0] - 2026-12-28
 
@@ -177,7 +182,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Galley::Wrap`: text broken into lines that fit a width, filled, balanced, or with an indent kept.
 - `Galley::Kinsoku`: Japanese line breaks fixed by the kinsoku shori rules.
 
-[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/motive-rb/Galley/releases/tag/v0.7.1
 [0.7.0]: https://github.com/motive-rb/Galley/releases/tag/v0.7.0
 [0.6.1]: https://github.com/motive-rb/Galley/releases/tag/v0.6.1
 [0.6.0]: https://github.com/motive-rb/Galley/releases/tag/v0.6.0
