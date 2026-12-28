@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-28
+
 ### Changed
 
 - **Breaking:** A `Galley::Word` is its `string` and its `box`: two words with the same ones are equal, whatever lines they're from, and `to_h` and pattern matching give those two, where they also gave `spelling` and `first`. `Galley::Word.new` is private, since `words` makes words.
@@ -154,7 +156,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Galley::Wrap`: text broken into lines that fit a width, filled, balanced, or with an indent kept.
 - `Galley::Kinsoku`: Japanese line breaks fixed by the kinsoku shori rules.
 
-[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.5.7...HEAD
+[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/motive-rb/Galley/releases/tag/v0.6.0
 [0.5.7]: https://github.com/motive-rb/Galley/releases/tag/v0.5.7
 [0.5.6]: https://github.com/motive-rb/Galley/releases/tag/v0.5.6
 [0.5.5]: https://github.com/motive-rb/Galley/releases/tag/v0.5.5
