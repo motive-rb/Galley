@@ -7,6 +7,8 @@ module Galley
   class Line < Data.define(:texts, :left, :baseline)
     def self.of(font, string) = new(texts: { text: Text.new(font, string) })
 
+    def self.filling(...) = Headlines.new(...).lines
+
     def initialize(texts:, left: 0.0, baseline: 0.0) = super
 
     def width = stance.width

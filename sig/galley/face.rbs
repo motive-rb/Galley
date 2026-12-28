@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # A typeface at whatever size is asked for: what Galley finds the size of type
+  # in that fills a space (Line.filling). A Face of Fount is one, and so can any
+  # other object be.
+  #
+  # Its fonts have to scale evenly: at twice the size, each measure is twice as
+  # large, but for rounding. For a font that doesn't, use Shrink or Grow.
+  interface _Face
+    # The font at `size`, in the unit in which its measures are.
+    def at: (Float size) -> _Font
+  end
+end

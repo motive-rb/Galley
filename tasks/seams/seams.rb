@@ -9,4 +9,6 @@ module Seams
   def self.type_of(font) = Galley::Type.of(font)
 
   def self.lettered(font) = font
+
+  def self.typeface(face) = face
 end

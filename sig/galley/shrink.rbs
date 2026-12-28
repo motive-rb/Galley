@@ -7,6 +7,11 @@ module Galley
   # fits is yours to say: give a block that takes a size and says whether
   # the type fits at it, such as whether the words measure no wider than
   # their room.
+  #
+  # Use this for sizes that have to be whole, or for a font in which text isn't
+  # twice as wide at twice the size, such as one drawn in whole pixels. In any
+  # other font, Line.filling finds the exact size at which text fills a width,
+  # without trying one after another.
   class Shrink < Data
     # The largest of +sizes+, in any order, at which the block says the
     # type fits, such as whether a Line set at that size fits its room;

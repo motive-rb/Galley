@@ -17,6 +17,34 @@ module Galley
     # A line of +string+ set in +font+, whose one text is named +:text+.
     def self.of: (_Font font, String string) -> Line
 
+    # Lines of `strings`, in order, all at one size: the largest at which the
+    # widest of them fits `width`. So lines that belong together, such as the
+    # headlines of several scenes, are as large as each other.
+    #
+    #     Galley::Line.filling(box.width, face, ["Pay me."])
+    #     Galley::Line.filling(box.width, face, ["We pay", "the app."], most: 96.0)
+    #
+    # `face` is a typeface: any object with a method `at(size)` that answers a
+    # font, such as a Face of Fount. Text in it has to be twice as wide at twice
+    # the size. For a font in which it isn't, such as one drawn in whole pixels,
+    # try sizes with Shrink or Grow.
+    #
+    # The size is rarely a whole number, and never more than `most`. Each line's
+    # font is `line.texts[:text].font`, and a Font of Fount says its size (`em`).
+    #
+    # No line is wider than `width`, even by a rounding error, so don't take
+    # anything off the width to be safe. The lines stand at 0 on a baseline at 0,
+    # as those of ::of do.
+    #
+    # Strings without a width, such as empty ones, don't count. When every one of
+    # `strings` is like that, they fit at any size: the size is `most`, and without
+    # it, this raises ArgumentError. Without any strings, there are no lines. In a
+    # width of 0 or less, the size is 0.
+    #
+    # Each string is measured at size 1, and again at the size found, so keep the
+    # lines rather than fill the width again for each frame you draw.
+    def self.filling: (Float width, _Face face, Array[String] strings, ?most: Float) -> Array[Line]
+
     # A line of +texts+, by name, in order, of which there is at least
     # one, starting at +left+ and standing on +baseline+.
     def self.new: (texts: Hash[untyped, Text], ?left: Float, ?baseline: Float) -> instance

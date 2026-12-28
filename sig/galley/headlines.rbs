@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # Lines that fill a width together, as Line.filling answers them.
+  #
+  # Private to Galley: a caller can't name it.
+  class Headlines
+    @width: Float
+
+    @face: _Face
+
+    @strings: Array[String]
+
+    @most: Float
+
+    # Lines of `strings` in `face` to fill `width`, at a size of `most` or less.
+    def initialize: (Float width, _Face face, Array[String] strings, ?most: Float) -> void
+
+    # The lines, all at the largest size at which each of them fits the width.
+    def lines: () -> Array[Line]
+
+    private def filled: () -> SetParagraph
+
+    # `lines`, and whether each of them fits the width.
+    private def fitted: (Array[Line] lines) -> SetParagraph
+
+    # The lines in `font`.
+    private def set: (_Font font) -> Array[Line]
+
+    # The largest size, but for rounding.
+    private def size: () -> Float
+
+    # For each line that has a width, the size at which it's as wide as the width
+    # to fill: that width over the line's width at size 1.
+    private def limits: () -> Array[Float]
+
+    # How wide each line is at size 1.
+    private def widths: () -> Array[Float]
+  end
+end

@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # Type set at a size at which it just fits.
+  #
+  # A size that was worked out can be too large by a rounding error: at that size,
+  # a font adds up the widths of its characters, and rounds each sum.
+  #
+  # Private to Galley: a caller can't name it.
+  class Snug < Data
+    # The message of the error for type that fits at any size.
+    #
+    # Private to Galley: a caller can't name it.
+    ENDLESS: String
+
+    # How much of the size to try, in turn: all of it, then less by the least that
+    # changes a Float, and then by twice as much each time, down to none of it. So
+    # it takes few tries, and the size that fits is less than the largest that does
+    # by no more than the rounding error.
+    #
+    # Private to Galley: a caller can't name it.
+    SHARES: Array[Float]
+
+    # Type that was worked out to fit at `size`.
+    def self.new: (Float size) -> instance
+
+    def initialize: (Float size) -> void
+
+    # The size that was worked out.
+    attr_reader size: Float
+
+    # What the block sets at the largest of the sizes tried at which it fits, or at
+    # size 0 when it doesn't fit even there. Raises ArgumentError for an infinite
+    # size.
+    def set: () { (Float size) -> SetParagraph } -> SetParagraph
+
+    private def tries: () { (Float size) -> SetParagraph } -> Enumerator::Lazy[SetParagraph, void]
+
+    private def sizes: () -> Array[Float]
+
+    private def finite: () -> Float
+  end
+end

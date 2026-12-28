@@ -6,4 +6,7 @@ module Seams
 
   # Every Font of Fount says where its letters stand, as Galley asks.
   def self.lettered: (Fount::Font font) -> Galley::_LetteredFont
+
+  # Every Face of Fount answers a font at a size, as Galley asks.
+  def self.typeface: (Fount::Face face) -> Galley::_Face
 end

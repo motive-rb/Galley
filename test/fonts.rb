@@ -20,6 +20,23 @@ module Fonts
     def width(text) = text.size * size * 0.5
   end
 
+  # A typeface: +font+ at whatever size it's asked for, as a Face of Fount is.
+  Face = Data.define(:font) do
+    def at(size) = font.new(size)
+  end
+
+  # A sans whose widths don't come out exact: each character is a tenth of the
+  # size wide, and adding those up rounds.
+  Tenths = Data.define(:size) do
+    def ascent = size * 0.8
+
+    def descent = size * 0.2
+
+    def cap_height = size * 0.7
+
+    def width(text) = text.each_char.reduce(0.0) { |width, _| width + (size * 0.1) }
+  end
+
   # A font measured as given, every character +advance+ wide.
   Measured = Data.define(:ascent, :descent, :cap_height, :advance) do
     def width(text) = text.size * advance

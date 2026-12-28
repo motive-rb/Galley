@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `Galley::Line.filling(width, face, strings)` answers lines all at one size, the largest at which the widest of them fits the width. It works the size out, so it's exact, and you don't have to try one after another. `most:` is a size that they never go past. `face` is a typeface: any object that answers a font `at(size)`, such as a `Fount::Face`.
+
 ## [0.5.2] - 2026-12-28
 
 ### Fixed
