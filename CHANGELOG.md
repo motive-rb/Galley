@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-28
+
 ### Changed
 
 - **Breaking:** `by:` takes only `:caps` or `:box`, and raises ArgumentError for anything else where you give it, naming the option, the value, and what it takes. A String such as `"caps"` worked, and another name raised NoMethodError, or nothing when there were no lines.
@@ -217,7 +219,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Galley::Wrap`: text broken into lines that fit a width, filled, balanced, or with an indent kept.
 - `Galley::Kinsoku`: Japanese line breaks fixed by the kinsoku shori rules.
 
-[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.11.0...HEAD
+[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/motive-rb/Galley/releases/tag/v0.12.0
 [0.11.0]: https://github.com/motive-rb/Galley/releases/tag/v0.11.0
 [0.10.0]: https://github.com/motive-rb/Galley/releases/tag/v0.10.0
 [0.9.0]: https://github.com/motive-rb/Galley/releases/tag/v0.9.0
