@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Gate
+  # One signature file of a gem.
+  class Signature < Data
+    # The folder of the private signatures. RBS leaves out a gem's signature
+    # files under a folder whose name starts with "_" when it loads them for
+    # someone else's project.
+    INTERNAL: String
+
+    # The file at +path+ that holds +source+, of the gem whose module is
+    # called +namespace+.
+    def self.new: (namespace: String, path: String, source: String) -> instance
+
+    def initialize: (namespace: String, path: String, source: String) -> void
+
+    # The name of the gem's module.
+    attr_reader namespace: String
+
+    # Where the file is, from the gem's root.
+    attr_reader path: String
+
+    # The file's text.
+    attr_reader source: String
+
+    # Whether the file is under sig/_internal/.
+    def internal?: () -> bool
+
+    # The names of the constants of the namespace that the file declares, or
+    # declares something inside.
+    def constants: () -> Array[String]
+
+    # A line for each of #constants that isn't one of +callable+, those a
+    # caller can name.
+    def exposures: (Array[String] callable) -> Array[String]
+
+    private def full_names: () -> Array[String]
+
+    private def names_in: (untyped declaration) -> Array[String]
+
+    private def nested: (untyped declaration) -> Array[String]
+  end
+end

@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 require_relative "lib/gate/manifest"
+require_relative "lib/gate/surface"
 
 desc "Fail when Steep finds a type error in a package (Steepfile has a target for each)"
 task :steep do
@@ -25,6 +26,18 @@ namespace :rbs do
       sh "bundle", "exec", "rbs", *Gate::Manifest.in(package.sig).libraries.flat_map { ["-r", it] }, "-I", package.sig, "validate"
     end
   end
+end
+
+# RBS has no visibility for a class, so the signatures of the gem's private
+# classes are under sig/_internal/, which the documentation site leaves out too
+# (.config/rdoculous/config.kdl).
+desc "Fail when a signature isn't where its class's visibility puts it, or the public signatures don't validate alone"
+task :surface do
+  require_relative "../lib/galley"
+  surface = Gate::Surface.new(namespace: Galley, signatures: Dir["sig/**/*.rbs"].to_h { [it, File.read(it)] })
+  faults = surface.faults
+  abort faults.join("\n") unless faults.empty?
+  sh "bundle", "exec", "rbs", *surface.public_files.flat_map { ["-I", it] }, "validate"
 end
 
 namespace :docs do

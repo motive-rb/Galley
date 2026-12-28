@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Gate
+  # Whether each signature of a gem is where its class's visibility puts it:
+  # that of a class a caller can name, where the caller and the reference find
+  # it, and that of a private one under sig/_internal/, where they don't.
+  class Surface < Data
+    # The surface of the gem whose module is +namespace+, and whose signature
+    # files are the keys of +signatures+, each with its text.
+    def self.new: (namespace: Module, signatures: Hash[String, String]) -> instance
+
+    def initialize: (namespace: Module, signatures: Hash[String, String]) -> void
+
+    # The gem's module.
+    attr_reader namespace: Module
+
+    # The text of each signature file, by its path.
+    attr_reader signatures: Hash[String, String]
+
+    # The signature files that someone else's project gets.
+    def public_files: () -> Array[String]
+
+    # A line for each private constant that a public file declares, and for
+    # each public one that no public file declares.
+    def faults: () -> Array[String]
+
+    private def exposed: () -> Array[String]
+
+    private def unshown: () -> Array[String]
+
+    private def declared: () -> Array[String]
+
+    private def shown: () -> Array[Signature]
+
+    private def files: () -> Array[Signature]
+
+    private def file: (String path, String source) -> Signature
+
+    private def callable: () -> Array[String]
+  end
+end
