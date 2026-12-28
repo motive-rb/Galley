@@ -14,6 +14,10 @@ module Galley
     ALIGN = new(:align, %i[start center middle finish].freeze)
 
     STAND = new(:stand, ALIGN.names)
+
+    WRAP = new(:wrap, %i[even full].freeze)
+
+    WIDE_WORDS = new(:wide_words, %i[whole broken].freeze)
   end
   private_constant :Choice
 end

@@ -13,6 +13,12 @@ module Galley
     # The names that `stand:` takes.
     STAND: Choice
 
+    # The names that `wrap:` takes.
+    WRAP: Choice
+
+    # The names that `wide_words:` takes.
+    WIDE_WORDS: Choice
+
     # The `option` that takes `names`.
     def self.new: (Symbol option, Array[Symbol] names) -> instance
 

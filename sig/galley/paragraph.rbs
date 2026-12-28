@@ -89,8 +89,8 @@ module Galley
     #   to stay together for that, such as "剣」。", don't fit a space too narrow
     #   for them.
     #
-    # A misspelled `wrap` or `wide_words` raises KeyError when the paragraph is
-    # set.
+    # For any other `wrap` or `wide_words`, a String among them, this raises
+    # ArgumentError.
     def self.new: (font: _Font, string: String, ?wrap: :even | :full, ?wide_words: :whole | :broken) -> instance
 
     def initialize: (font: _Font, string: String, ?wrap: :even | :full, ?wide_words: :whole | :broken) -> void

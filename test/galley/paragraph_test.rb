@@ -126,7 +126,7 @@ class ParagraphTest < Minitest::Test
 
   def test_a_misspelled_option_is_an_error = assert_raises(ArgumentError) { CAPTION.in(BOX, aline: :start) }
 
-  def test_a_misspelled_way_to_break_is_an_error = [{ wrap: :evn }, { wide_words: :brokn }].each { |way| assert_raises(KeyError) { CAPTION.with(**way).in(BOX) } }
+  def test_a_misspelled_way_to_break_is_an_error = [{ wrap: :evn }, { wide_words: :brokn }].each { |way| assert_raises(ArgumentError) { CAPTION.with(**way).in(BOX) } }
 
   def test_a_paragraph_fits_only_when_it_fits_down_as_well_as_across = assert_equal [true, false], [120.0, 119.0].map { |height| CAPTION.in(BOX.with(height:)).fits? }
 

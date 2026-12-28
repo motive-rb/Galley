@@ -41,5 +41,15 @@ class OptionsTest < Minitest::Test
     assert_equal ["stand: :top", 'align: "center"', "align: :left", "align: :centre", "align: :call", "align: :centre", 'stand: "middle"', "align: :centre", "stand: :centre"], givings.map { refused(&it) }
   end
 
+  def test_a_paragraph_refuses_another_wrap_or_wide_words_when_its_made
+    givings = [
+      -> { Paragraph.new(font: SANS, string: "", wrap: :evn) },
+      -> { EMPTY.with(wide_words: "whole") },
+      -> { Paragraph.filling(SPACE, Fonts::Face.new(Fonts::Sans), "", wrap: "even") },
+    ]
+
+    assert_equal ["wrap: :evn", 'wide_words: "whole"', 'wrap: "even"'], givings.map { refused(&it) }
+  end
+
   private def refused(&) = assert_raises(ArgumentError, &).message[/\A.*(?= isn't)/]
 end

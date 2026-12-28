@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** `wrap:` and `wide_words:` raise ArgumentError for anything but the Symbols they list, when the paragraph is made, naming the option, the value, and what it takes. They raised KeyError, and only when the paragraph was set.
+
 ## [0.11.0] - 2026-12-28
 
 ### Changed

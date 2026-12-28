@@ -9,7 +9,11 @@ module Galley
 
     def self.filling(...) = Poster.new(...).set
 
-    def initialize(font:, string:, wrap: :even, wide_words: :whole) = super
+    def initialize(font:, string:, wrap: :even, wide_words: :whole)
+      Choice::WRAP.take(wrap)
+      Choice::WIDE_WORDS.take(wide_words)
+      super
+    end
 
     def in(space, **how) = Frame.of(space, **how).set(Wording.of(self), font)
 
