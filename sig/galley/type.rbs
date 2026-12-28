@@ -18,8 +18,6 @@ module Galley
     # tallest capitals.
     def self.around: (Array[Type] types) -> Type
 
-    private def self.most: (Array[Type] types) { (Type type) -> Float } -> Float
-
     # The type whose measurements are +ascent+, +descent+, and
     # +cap_height+.
     def self.new: (ascent: Float, descent: Float, cap_height: Float) -> instance

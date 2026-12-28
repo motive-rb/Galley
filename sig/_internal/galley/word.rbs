@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  class Word
+    include Printed
+
+    @spelling: Spelling
+
+    @first: Integer
+
+    # The spelling and the place in it aren't members, as `members` are, so a
+    # word doesn't compare by them, give them, or print them.
+    def initialize: (spelling: Spelling, first: Integer, **String | Box members) -> void
+
+    private def quoted: () -> Array[String]
+
+    private def shown: () -> Hash[Symbol, untyped]
+  end
+end

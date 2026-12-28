@@ -26,9 +26,5 @@ module Galley
     # block says the type fits at the next size; #from when it fits at
     # none above it.
     def size: () { (Integer size) -> bool } -> Integer
-
-    private def grows?: (^(Integer) -> bool fits) -> bool
-
-    private def larger: () -> Integer
   end
 end

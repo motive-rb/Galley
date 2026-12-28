@@ -5,23 +5,7 @@ module Galley
   # A word of a Line, and where it stands: what Line#words and
   # SetParagraph#words answer.
   class Word < Data
-    @spelling: Spelling
-
-    @first: Integer
-
-    # A word prints its string and where it stands, and `to_h`, pattern
-    # matching, and equality go by those two alone:
-    #
-    #     line.words.first  # => #<Galley::Word "Pay" x=0.0, y=-22.8, width=40.44, height=27.96>
-    include Printed
-
-    # The word `string`, standing in `box`, whose first letter comes after the
-    # `first` so many characters of the line that `spelling` spells.
-    private def self.new: (string: String, box: Box, spelling: Spelling, first: Integer) -> instance
-
-    # The spelling and the place in it aren't members, as `members` are, so a
-    # word doesn't compare by them, give them, or print them.
-    def initialize: (spelling: Spelling, first: Integer, **String | Box members) -> void
+    private def self.new: () -> bot
 
     # The word with `changes` to its #string or its #box, whose letters are
     # still those of the line it came from. Data#with would make it without
@@ -46,8 +30,16 @@ module Galley
     # are false.
     def letters: () -> Letters
 
-    private def quoted: () -> Array[String]
+    # A word prints its string and where it stands, and `to_h`, pattern
+    # matching, and equality go by those two alone:
+    #
+    #     line.words.first  # => #<Galley::Word "Pay" x=0.0, y=-22.8, width=40.44, height=27.96>
+    def inspect: () -> String
 
-    private def shown: () -> Hash[Symbol, untyped]
+    # The same line as #inspect.
+    def to_s: () -> String
+
+    # Prints #inspect for `pp` and `irb`, in place of what the object holds.
+    def pretty_print: (untyped printer) -> void
   end
 end

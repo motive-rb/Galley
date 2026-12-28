@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  class Wrap
+    private def filled: (Array[Piece] pieces) -> Array[String]
+
+    private def measure: () -> Measure
+  end
+end

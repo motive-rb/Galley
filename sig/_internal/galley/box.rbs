@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  class Box
+    # The smallest span down around every one of +boxes+.
+    private def self.downs: (Array[Box] boxes) -> Span
+  end
+end

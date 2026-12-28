@@ -3,10 +3,12 @@
 
 // Every Ruby file of a package's lib/ has its signature, with its doc
 // comments, at the matching path of the package's sig/. The gem's folders are
-// at the root, and the tooling's are in tasks/.
+// at the root, and the tooling's are in tasks/. A private class of the gem has
+// its signature at that path under sig/_internal/ (rake surface).
 artifact "gem-file" {
   primary "lib/{path}.rb"
   piece "signature" "sig/{path}.rbs"
+  piece "internal-signature" "sig/_internal/{path}.rbs"
 }
 
 artifact "tooling-file" {
@@ -16,6 +18,9 @@ artifact "tooling-file" {
 
 policy "gem-has-signature" {
   applies-to "gem-file"
+  when not {
+    piece-exists "internal-signature"
+  }
   rule "piece-exists" piece="signature"
 }
 

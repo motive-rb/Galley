@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  class Grow
+    private def grows?: (^(Integer) -> bool fits) -> bool
+
+    private def larger: () -> Integer
+  end
+end

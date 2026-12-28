@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  class Span
+    # The last finish of +spans+.
+    private def self.latest: (Array[Span] spans) -> Float
+  end
+end

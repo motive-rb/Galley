@@ -38,9 +38,5 @@ module Galley
     # #size when the type fits at it, and +nil+ when even #least is too
     # large.
     def fitting: () { (Integer size) -> bool } -> Integer?
-
-    private def smaller: () -> Shrink
-
-    private def shrinks?: (^(Integer) -> bool fits) -> bool
   end
 end

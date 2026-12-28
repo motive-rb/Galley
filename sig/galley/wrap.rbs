@@ -48,9 +48,5 @@ module Galley
     # +line+ #broken, each line it breaks into keeping its leading spaces,
     # so that a line that continues another lines up with it.
     def hanging: (String line) -> Array[String]
-
-    private def filled: (Array[Piece] pieces) -> Array[String]
-
-    private def measure: () -> Measure
   end
 end

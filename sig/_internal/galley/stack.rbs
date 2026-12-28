@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  class Stack
+    private def room: () -> Room
+
+    private def placing: (Array[Block] blocks, Hash[untyped, Box] boxes, Float scale) -> Places
+
+    private def standing: (Array[Block] blocks, Hash[untyped, Box] boxes) -> Hash[untyped, Line]
+
+    private def boxes: (Array[Block] blocks) -> Hash[untyped, Box]
+
+    private def placed: (Array[Block] blocks, Array[Float] tops) -> Hash[untyped, Box]
+
+    private def across: () -> Span
+
+    private def tops: (Array[Block] blocks) -> Array[Float]
+  end
+end

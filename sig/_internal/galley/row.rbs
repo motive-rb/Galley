@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  class Row
+    # Whether +widths+, and the gaps between them, are no wider than the
+    # space, within Stack::SLACK.
+    private def fits?: (Hash[untyped, Float] widths) -> bool
+
+    private def lineup: (Hash[untyped, Float] widths) -> Lineup
+
+    private def boxes: (Hash[untyped, Float] widths) -> Hash[untyped, Box]
+
+    private def starts: (Hash[untyped, Float] widths) -> Hash[untyped, Float]
+  end
+end

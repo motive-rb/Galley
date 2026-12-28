@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # A distance between a paragraph's lines that a caller gave as a number, or as
+  # something that works one out from the size of the type.
+  #
+  # Private to Galley: a caller can't name it.
+  class Distance < Data
+    # The distance `given`.
+    def self.new: (Float | _Distance given) -> instance
+
+    def initialize: (Float | _Distance given) -> void
+
+    # The number, or the _Distance that works one out. It's untyped because Steep
+    # can't tell which of the two it is once #fixed? has.
+    attr_reader given: untyped
+
+    # The distance between lines of type at `size`.
+    def at: (Float size) -> Float
+
+    # Whether the distance is the same at every size.
+    private def fixed?: () -> bool
+  end
+end

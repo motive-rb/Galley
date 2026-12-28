@@ -19,9 +19,6 @@ module Galley
     # least one.
     def self.around: (Array[Span] spans) -> Span
 
-    # The last finish of +spans+.
-    private def self.latest: (Array[Span] spans) -> Float
-
     # A span from +start+ for +length+.
     def self.new: (Float start, Float length) -> instance
 

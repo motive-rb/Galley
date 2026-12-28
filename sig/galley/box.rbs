@@ -13,9 +13,6 @@ module Galley
     # least one.
     def self.around: (Array[Box] boxes) -> Box
 
-    # The smallest span down around every one of +boxes+.
-    private def self.downs: (Array[Box] boxes) -> Span
-
     # A box from +x+, +y+, +width+ across and +height+ down.
     def self.new: (x: Float, y: Float, width: Float, height: Float) -> instance
 

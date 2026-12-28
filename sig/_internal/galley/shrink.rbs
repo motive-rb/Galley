@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  class Shrink
+    private def smaller: () -> Shrink
+
+    private def shrinks?: (^(Integer) -> bool fits) -> bool
+  end
+end

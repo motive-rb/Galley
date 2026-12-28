@@ -8,9 +8,6 @@ module Galley
   # block with a #drop rank may be left out when there is no room for it,
   # the lowest rank first; a block without one always stays.
   class Block < Data
-    # A block prints its five measures.
-    include Printed
-
     # A block named +name+, +height+ tall, +gap+ below the block before
     # it, +width+ across, with an optional +drop+ rank.
     def self.new: (name: untyped, height: Float, ?gap: Float, ?width: Float, ?drop: Float?) -> instance
@@ -34,13 +31,13 @@ module Galley
     # +nil+ for a block that always stays.
     attr_reader drop: Float?
 
+    # A block prints its five measures.
+    def inspect: () -> String
 
-    # The block's #name and its box, with its top at +top+, placed in the
-    # span +across+ as +align+ says (Stack.new): what a Stack asks of each
-    # block.
-    private def placed: (Float top, Span across, Symbol align) -> [untyped, Box]
+    # The same line as #inspect.
+    def to_s: () -> String
 
-    # The lines that stand in the block's place among +boxes+: none.
-    private def lines: (Hash[untyped, Box] boxes) -> Hash[untyped, Line]
+    # Prints #inspect for `pp` and `irb`, in place of what the object holds.
+    def pretty_print: (untyped printer) -> void
   end
 end

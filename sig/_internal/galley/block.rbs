@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  class Block
+    include Printed
+
+    # The block's #name and its box, with its top at +top+, placed in the
+    # span +across+ as +align+ says (Stack.new): what a Stack asks of each
+    # block.
+    private def placed: (Float top, Span across, Symbol align) -> [untyped, Box]
+
+    # The lines that stand in the block's place among +boxes+: none.
+    private def lines: (Hash[untyped, Box] boxes) -> Hash[untyped, Line]
+  end
+end

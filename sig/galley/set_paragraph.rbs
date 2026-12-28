@@ -4,9 +4,6 @@
 module Galley
   # A Paragraph set in a space, as Paragraph#in and Paragraph.filling answer it.
   class SetParagraph < Data
-    # A paragraph that has been set prints its lines and whether it fits.
-    include Printed
-
     # The paragraph set in `lines`, which all fit their space when `fits`.
     def self.new: (Array[Line] lines, bool fits) -> instance
                 | (lines: Array[Line], fits: bool) -> instance
@@ -37,5 +34,14 @@ module Galley
     # Each call measures every word again, so when you draw many frames of a
     # paragraph, keep the words.
     def words: () -> Array[Word]
+
+    # A paragraph that has been set prints its lines and whether it fits.
+    def inspect: () -> String
+
+    # The same line as #inspect.
+    def to_s: () -> String
+
+    # Prints #inspect for `pp` and `irb`, in place of what the object holds.
+    def pretty_print: (untyped printer) -> void
   end
 end

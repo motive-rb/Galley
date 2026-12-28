@@ -73,19 +73,5 @@ module Galley
     # the top of the next line's capitals, or by their line boxes (+:box+),
     # each gap from one line box's bottom to the next one's top.
     def lines: (Hash[untyped, Line] lines, by: :caps | :box, ?gap: Float) -> Hash[untyped, Line]
-
-    private def room: () -> Room
-
-    private def placing: (Array[Block] blocks, Hash[untyped, Box] boxes, Float scale) -> Places
-
-    private def standing: (Array[Block] blocks, Hash[untyped, Box] boxes) -> Hash[untyped, Line]
-
-    private def boxes: (Array[Block] blocks) -> Hash[untyped, Box]
-
-    private def placed: (Array[Block] blocks, Array[Float] tops) -> Hash[untyped, Box]
-
-    private def across: () -> Span
-
-    private def tops: (Array[Block] blocks) -> Array[Float]
   end
 end

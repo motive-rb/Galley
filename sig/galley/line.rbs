@@ -14,9 +14,6 @@ module Galley
   # baseline. A line made by ::of or ::new stands at 0 on a baseline at 0;
   # #at and #across place it.
   class Line < Data
-    # A line prints its texts and where it stands.
-    include Printed
-
     # A line of +string+ set in +font+, whose one text is named +:text+.
     def self.of: (_Font font, String string) -> Line
 
@@ -182,6 +179,13 @@ module Galley
     # standing where the stack puts the block.
     def block: (untyped name, by: :caps | :box, ?gap: Float) -> Block
 
-    private def stance: () -> Stance
+    # A line prints its texts and where it stands.
+    def inspect: () -> String
+
+    # The same line as #inspect.
+    def to_s: () -> String
+
+    # Prints #inspect for `pp` and `irb`, in place of what the object holds.
+    def pretty_print: (untyped printer) -> void
   end
 end

@@ -42,7 +42,5 @@ module Galley
 
     # The box around all the letters, or `nil` without any.
     def box: () -> Box?
-
-    private def run: (Range[Integer] places) -> Letters?
   end
 end

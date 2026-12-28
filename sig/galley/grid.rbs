@@ -10,20 +10,7 @@ module Galley
     # +gap+ apart across and down.
     def self.of: (Box cell, columns: Integer, ?gap: Float) -> Grid
 
-    # The grid whose columns go along +across+ and whose rows go along
-    # +down+, in rows of +columns+.
-    private def self.new: (across: Pitch, down: Pitch, columns: Integer) -> instance
-
-    def initialize: (across: Pitch, down: Pitch, columns: Integer) -> void
-
-    # The columns.
-    private attr_reader across: Pitch
-
-    # The rows.
-    private attr_reader down: Pitch
-
-    # How many cells a row holds.
-    private attr_reader columns: Integer
+    private def self.new: () -> bot
 
     # The cell at +column+ and +row+, from 0.
     def box: (Integer column, Integer row) -> Box

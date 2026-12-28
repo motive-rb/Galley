@@ -12,4 +12,23 @@ about #"""
 files "{.config/crosslint/**/*.kdl,**/*.rake}"
 pattern #"enabled[ \t]*=|severity[ \t]*=|optional[ \t]*=|--warnings\b|^[ \t]*+(?:when\b|not\b|warnings\b(?! "error"$)|primary\b(?! "lib/\{path\}\.rb"$| "tasks/lib/\{path\}\.rb"$)|plugin "debt")"#
 
-seal "sha256:ba1a6c2e3ebb121bd80fb415a4adb330c0cb5eda1b49e4c419d19302d9d6879e"
+alibi ".config/crosslint/signatures/plugin.kdl" {
+    id "c284b8b"
+    snippet #"""
+          when not {
+        """#
+    tried #"""
+        A piece's pattern gives one path, so one piece can't stand for either place, and a second artifact over the same lib files would ask each of them for its own piece too.
+        """#
+    evidence #"""
+        CrossLint's plugin reference, "Conditions" (setdef/CrossLint, docs/reference/plugin.md): a policy's `when` takes `piece-exists`, `not`, `all`, or `any`, and its built-in rules are `piece-exists` and `piece-absent` of one piece.
+        """#
+    unfixable #"""
+        CrossLint has no rule that holds when either of two pieces exists, and states the alternative as a condition on a policy.
+        """#
+    reason #"""
+        A library file has its signature under sig/, or, when its class is private, under sig/_internal/, where RBS and the reference leave it out. The policy asks for the first only of a file that lacks the second, so every file is still checked for a signature.
+        """#
+}
+
+seal "sha256:0e8d71dd83e89fefd0340e3defe314a68dc6edd39e5cbf78d8f0a53d863846d3"

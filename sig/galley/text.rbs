@@ -5,10 +5,6 @@ module Galley
   # A string set in one font: one of the texts of a Line. It is measured
   # once, when it is made, and so is one character of its font.
   class Text < Data
-    # A text prints its string, its width, and its font, as the font prints
-    # itself.
-    include Printed
-
     # +string+ set in +font+, and +width+ wide: as wide as +font+
     # measures +string+, unless given. One character of +font+ is +cell+
     # wide: as wide as +font+ measures "0", unless given.
@@ -30,8 +26,14 @@ module Galley
     # are all as wide as each other: the width of "0".
     attr_reader cell: Float
 
-    private def quoted: () -> Array[String]
+    # A text prints its string, its width, and its font, as the font prints
+    # itself.
+    def inspect: () -> String
 
-    private def shown: () -> Hash[Symbol, untyped]
+    # The same line as #inspect.
+    def to_s: () -> String
+
+    # Prints #inspect for `pp` and `irb`, in place of what the object holds.
+    def pretty_print: (untyped printer) -> void
   end
 end

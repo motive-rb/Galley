@@ -42,9 +42,5 @@ module Galley
     # These places and +other+'s together, their lines too, as for two
     # stacks side by side: they fit when both do, at this scale.
     def merge: (Places other) -> Places
-
-    private def both: [K, V] (Places other) { (Places places) -> Hash[K, V] } -> Hash[K, V]
-
-    private def both_fit?: (Places other) -> bool
   end
 end

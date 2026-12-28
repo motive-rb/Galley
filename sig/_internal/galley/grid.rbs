@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  class Grid
+    private def self.new: (across: Pitch, down: Pitch, columns: Integer) -> instance
+                        | ...
+
+    # The grid whose columns go along `across` and whose rows go along `down`,
+    # in rows of `columns`. Grid.of makes one from its first cell.
+    def initialize: (across: Pitch, down: Pitch, columns: Integer) -> void
+
+    # The columns.
+    private attr_reader across: Pitch
+
+    # The rows.
+    private attr_reader down: Pitch
+
+    # How many cells a row holds.
+    private attr_reader columns: Integer
+  end
+end

@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  class Places
+    private def both: [K, V] (Places other) { (Places places) -> Hash[K, V] } -> Hash[K, V]
+
+    private def both_fit?: (Places other) -> bool
+  end
+end
