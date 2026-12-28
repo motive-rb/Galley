@@ -62,6 +62,11 @@ module Galley
     #   only when as many lines can't give it company.
     # - `:full`: each line with as many words as fit.
     #
+    # To find the most even lines, `:even` measures every line that each word could
+    # start. So for a long text in a wide space, use `:full` where the time counts:
+    # 400 words in lines of about 30 take 12,000 measurements with `:even`, and 430
+    # with `:full`.
+    #
     # Lines break between words, at any space but a no-break one: U+00A0, U+2007,
     # or U+202F. Words stand one space apart, however many ordinary spaces or tabs
     # are between them in the string. A space of another width, such as an em space

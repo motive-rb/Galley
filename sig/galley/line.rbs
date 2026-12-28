@@ -70,6 +70,8 @@ module Galley
     # The line standing on +baseline+, by default the one it stands on,
     # placed against +point+ across as +align+ says: starting at it
     # (+:start+), centered on it (+:middle+), or ending at it (+:finish+).
+    # `:center` starts the line at the point, since it centers a line only where
+    # the line fits, and a point has no width.
     def at: (Float point, ?baseline: Float, ?align: Symbol) -> Line
 
     # The line standing on +baseline+, by default the one it stands on,

@@ -37,7 +37,8 @@ module Galley
     # spaces at which a line breaks are left out, and those at the end of the
     # text that its last line has no room for. Each line is as your block answers
     # it, though, so a block that makes the spaces between two words one, as
-    # Wrap does, does it here too.
+    # Wrap does, does it here too. A line that your block has no room for is as the
+    # text has it.
     #
     # Your block gets strings in UTF-8, whatever encoding `text` is in.
     #
