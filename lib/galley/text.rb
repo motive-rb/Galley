@@ -5,6 +5,12 @@
 
 module Galley
   class Text < Data.define(:font, :string, :width, :cell)
+    include Printed
+
     def initialize(font:, string:, width: font.width(string), cell: Cell.new(font).width) = super
+
+    private def quoted = [string.inspect]
+
+    private def shown = { width:, font: }
   end
 end

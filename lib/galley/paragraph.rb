@@ -5,10 +5,16 @@
 
 module Galley
   class Paragraph < Data.define(:font, :string, :wrap, :wide_words)
+    include Printed
+
     def self.filling(...) = Poster.new(...).set
 
     def initialize(font:, string:, wrap: :even, wide_words: :whole) = super
 
     def in(space, **how) = Frame.of(space, **how).set(Wording.of(self), font)
+
+    private def quoted = [string.inspect]
+
+    private def shown = { font:, wrap:, wide_words: }
   end
 end

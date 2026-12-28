@@ -6,7 +6,13 @@ module Galley
   # and what tells a person which one they have, on one line. A Data object
   # lists its members instead, and pp and irb list them whatever #inspect
   # gives.
-  module Printed : Object
+  module Printed : Object, _Members
+    # A Data object, which gives its members by name.
+    interface _Members
+      # The members, by name.
+      def to_h: () -> Hash[Symbol, untyped]
+    end
+
     # What can print #inspect, as PP does.
     interface _Printer
       # Prints +text+ as it is.
@@ -28,7 +34,8 @@ module Galley
     # What the line has after the class's name, without a name of its own.
     private def quoted: () -> Array[String]
 
-    # The values the line has, by name.
+    # The values the line has, by name: the members, unless a class says
+    # otherwise.
     private def shown: () -> Hash[Symbol, untyped]
   end
 end

@@ -5,6 +5,8 @@
 
 module Galley
   class SetParagraph < Data.define(:lines, :fits)
+    include Printed
+
     def fits? = fits
 
     def words = lines.flat_map(&:words)

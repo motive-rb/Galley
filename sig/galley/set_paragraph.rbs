@@ -4,6 +4,9 @@
 module Galley
   # A Paragraph set in a space, as Paragraph#in and Paragraph.filling answer it.
   class SetParagraph < Data
+    # A paragraph that has been set prints its lines and whether it fits.
+    include Printed
+
     # The paragraph set in `lines`, which all fit their space when `fits`.
     def self.new: (Array[Line] lines, bool fits) -> instance
                 | (lines: Array[Line], fits: bool) -> instance

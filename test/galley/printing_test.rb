@@ -16,6 +16,31 @@ class PrintingTest < Minitest::Test
 
   WORD = LINE.words.first
 
+  # What SANS prints.
+  FONT = "#<data Fonts::Sans size=10.0>"
+
+  TEXT = "#<Galley::Text \"Pay me\" width=30.0, font=#{FONT}>".freeze
+
+  PRINTED_LINE = "#<Galley::Line texts={text: #{TEXT}}, left=0.0, baseline=0.0>".freeze
+
+  PARAGRAPH = Paragraph.new(font: SANS, string: "Pay me")
+
+  SET = PARAGRAPH.in(Box.new(x: 0.0, y: 0.0, width: 100.0, height: 10.0), align: :start)
+
+  def test_a_text_prints_its_string_its_width_and_its_font = assert_equal TEXT, LINE.texts[:text].inspect
+
+  def test_a_line_prints_its_texts_and_where_it_stands = assert_equal PRINTED_LINE, LINE.inspect
+
+  def test_a_paragraph_prints_its_string_its_font_and_how_it_breaks = assert_equal "#<Galley::Paragraph \"Pay me\" font=#{FONT}, wrap=:even, wide_words=:whole>", PARAGRAPH.inspect
+
+  def test_a_set_paragraph_prints_its_lines_and_whether_it_fits = assert_equal "#<Galley::SetParagraph lines=[#{SET.lines.first.inspect}], fits=true>", SET.inspect
+
+  def test_what_holds_a_font_prints_the_same_with_puts = holders.each { assert_equal it.inspect, it.to_s }
+
+  def test_what_holds_a_font_prints_the_same_in_irb = holders.each { assert_equal "#{it.inspect}\n", PP.pp(it, +"") }
+
+  private def holders = [LINE.texts[:text], LINE, PARAGRAPH, SET]
+
   def test_a_word_prints_its_string_and_its_box = assert_equal '#<Galley::Word "Pay" x=0.0, y=-7.5, width=15.0, height=10.0>', WORD.inspect
 
   def test_a_word_prints_the_same_with_puts = assert_equal WORD.inspect, WORD.to_s

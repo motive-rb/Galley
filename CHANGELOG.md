@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- A `Galley::Text`, a `Galley::Line`, a `Galley::Paragraph`, and a `Galley::SetParagraph` print on one line what tells a person which one they have, with each font as the font prints itself.
+
 ## [0.6.0] - 2026-12-28
 
 ### Changed

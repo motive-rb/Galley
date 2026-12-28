@@ -15,6 +15,10 @@ module Galley
     def pretty_print(printer) = printer.text(inspect)
 
     private def kind = self.class.name
+
+    private def quoted = []
+
+    private def shown = to_h
   end
   private_constant :Printed
 end

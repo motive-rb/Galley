@@ -23,6 +23,9 @@ module Galley
   # use ::filling. To break text into lines without placing them, use Wrap. To set
   # texts of several fonts on one line, use Line.
   class Paragraph < Data
+    # A paragraph prints its string, its font, and how it breaks.
+    include Printed
+
     # `string` set in `space` at the largest size at which it fits both ways, with
     # its lines broken for that size.
     #
@@ -133,5 +136,9 @@ module Galley
     # such as "g" on its last line hang below the space.
     def in: (Box space, ?align: Symbol, ?stand: Symbol, ?by: :caps | :box, ?gap: Float?, ?leading: Float?) -> SetParagraph
 
+
+    private def quoted: () -> Array[String]
+
+    private def shown: () -> Hash[Symbol, untyped]
   end
 end

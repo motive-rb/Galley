@@ -5,6 +5,8 @@
 
 module Galley
   class Line < Data.define(:texts, :left, :baseline)
+    include Printed
+
     def self.of(font, string) = new(texts: { text: Text.new(font, string) })
 
     def self.filling(...) = Headlines.new(...).lines
