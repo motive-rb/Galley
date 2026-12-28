@@ -9,27 +9,27 @@ module Galley
   # Private to Galley: a caller can't name it.
   class Dropping < Data
     # The dropping of +blocks+ so that they fit +room+.
-    def self.new: (Room room, Array[_Stacked] blocks) -> instance
+    def self.new: (Room room, Array[Block] blocks) -> instance
 
-    def initialize: (Room room, Array[_Stacked] blocks) -> void
+    def initialize: (Room room, Array[Block] blocks) -> void
 
     # The room the blocks go in.
     attr_reader room: Room
 
     # The blocks, at the smallest scale.
-    attr_reader blocks: Array[_Stacked]
+    attr_reader blocks: Array[Block]
 
     # The names of the blocks to leave out.
     def names: () -> Array[untyped]
 
-    private def next_to_go: () -> Array[_Stacked]
+    private def next_to_go: () -> Array[Block]
 
-    private def too_wide: () -> _Stacked?
+    private def too_wide: () -> Block?
 
-    private def lowest: () -> _Stacked?
+    private def lowest: () -> Block?
 
-    private def optional: () -> Array[_Stacked]
+    private def optional: () -> Array[Block]
 
-    private def without: (_Stacked block) -> Dropping
+    private def without: (Block block) -> Dropping
   end
 end

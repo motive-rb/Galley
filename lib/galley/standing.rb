@@ -4,24 +4,19 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Galley
-  class Standing < Data.define(:name, :line, :by, :gap)
-    def height = reach.height
+  class Standing < Block
+    def self.of(footing, name:, gap:) = new(name:, height: footing.height, width: footing.width, gap:, footing:)
 
-    def width = reach.width
+    def initialize(name:, height:, footing:, **measures)
+      @footing = footing
+      super(name:, height:, **measures)
+    end
 
-    def drop = nil
+    def with(**changes) = Standing.new(name:, height:, gap:, width:, drop:, footing: @footing, **changes)
 
-    def placed(top, across, align) = block.placed(top, across, align)
+    private def lines(boxes) = { name => @footing.line_in(boxes.fetch(name)) }
 
-    def lines(boxes) = { name => stand(boxes.fetch(name)) }
-
-    private def stand(place) = line.at(place.x, baseline: baseline_in(place))
-
-    private def baseline_in(place) = place.y - reach.y
-
-    private def block = Block.new(name:, height:, gap:, width:)
-
-    private def reach = line.with(baseline: 0.0).public_send(by)
+    private def kind = self.class.superclass.to_s
   end
   private_constant :Standing
 end

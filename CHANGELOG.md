@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- **Breaking:** `Galley::Block#placed` and `Galley::Block#lines`, which only `Galley::Stack` had a use for, and the `_Stacked` interface in the signatures, so `Galley::Stack#place` and `#fit` take blocks.
+
+### Changed
+
+- `Galley::Line#block` answers a `Galley::Block`, so it has `with`, pattern matching, and `to_h` as any block does, and it prints as one, where it printed its line and every text's font with it.
+
 ## [0.6.1] - 2026-12-28
 
 ### Changed

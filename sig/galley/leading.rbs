@@ -28,7 +28,7 @@ module Galley
 
     # Each of `lines` as a thing in a Stack, named by its place among them,
     # from 0.
-    def blocks: (Array[Line] lines) -> Array[_Stacked]
+    def blocks: (Array[Line] lines) -> Array[Block]
 
     # How tall `count` lines like `line` are together, from the top of the first
     # one's box to the bottom of the last one's.

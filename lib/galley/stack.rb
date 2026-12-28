@@ -19,11 +19,11 @@ module Galley
 
     private def placing(blocks, boxes, scale) = Places.new(boxes:, scale:, fits: room.holds?(blocks), lines: standing(blocks, boxes))
 
-    private def standing(blocks, boxes) = blocks.map { it.lines(boxes) }.reduce({}, :merge)
+    private def standing(blocks, boxes) = blocks.map { it.__send__(:lines, boxes) }.reduce({}, :merge)
 
     private def boxes(blocks) = placed(blocks, tops(blocks))
 
-    private def placed(blocks, tops) = blocks.each_with_index.to_h { |block, index| block.placed(tops.fetch(index), across, align) }
+    private def placed(blocks, tops) = blocks.each_with_index.to_h { |block, index| block.__send__(:placed, tops.fetch(index), across, align) }
 
     private def across = space.across
 

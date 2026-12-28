@@ -5,10 +5,12 @@
 
 module Galley
   class Block < Data.define(:name, :height, :gap, :width, :drop)
+    include Printed
+
     def initialize(name:, height:, gap: 0.0, width: 0.0, drop: nil) = super
 
-    def placed(top, across, align) = [name, Box.new(x: Align.call(align, across, width), y: top, width:, height:)]
+    private def placed(top, across, align) = [name, Box.new(x: Align.call(align, across, width), y: top, width:, height:)]
 
-    def lines(_boxes) = {}
+    private def lines(_boxes) = {}
   end
 end

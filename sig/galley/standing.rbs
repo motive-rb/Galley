@@ -2,58 +2,32 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Galley
-  # A Line in a Stack, by its #name, standing by one of its boxes, its
-  # capitals' (Line#caps) or its line box (Line#box): the stack places
-  # that box as it places a Block, and the line stands where it goes.
-  # Line#block makes one.
+  # The Block of a line, which Line#block makes: a Stack places it as it
+  # places any Block, and the line stands where it goes.
   #
   # Private to Galley: a caller can't name it.
-  class Standing < Data
-    # +line+, named +name+, standing by its +by+ box, +gap+ below the
-    # thing before it.
-    def self.new: (untyped name, Line line, :caps | :box by, Float gap) -> instance
+  class Standing < Block
+    # The line and the box it stands by are no members, so a caller sees a
+    # Block, which has those of a Block alone.
+    @footing: Footing
 
-    def initialize: (untyped name, Line line, :caps | :box by, Float gap) -> void
+    # The Block of +footing+, named +name+ and +gap+ below the thing before
+    # it, as tall and as wide as the footing.
+    def self.of: (Footing footing, name: untyped, gap: Float) -> Standing
 
-    # What the line's place goes by: any object, such as a Symbol.
-    attr_reader name: untyped
+    # A Block that stands the line of +footing+.
+    def self.new: (name: untyped, height: Float, ?gap: Float, ?width: Float, ?drop: Float?, footing: Footing) -> instance
 
-    # The line.
-    attr_reader line: Line
+    def initialize: (name: untyped, height: Float, footing: Footing, **untyped measures) -> void
 
-    # Which of its boxes the line stands by: +:caps+ or +:box+.
-    attr_reader by: :caps | :box
+    # The Block with +changes+ to its measures, standing the same line.
+    # Data#with would make it without the line.
+    def with: (?name: untyped, ?height: Float, ?gap: Float, ?width: Float, ?drop: Float?) -> Standing
 
-    # How far below the thing before it the line's box goes.
-    attr_reader gap: Float
+    # The line, by the block's #name, standing where +boxes+ places the
+    # block.
+    private def lines: (Hash[untyped, Box] boxes) -> Hash[untyped, Line]
 
-    # How tall the line's box is.
-    def height: () -> Float
-
-    # How wide the line's box is.
-    def width: () -> Float
-
-    # +nil+: a line always stays when a stack leaves blocks out.
-    def drop: () -> nil
-
-    # The line's #name and its box, with its top at +top+, placed in the
-    # span +across+ as +align+ says.
-    def placed: (Float top, Span across, Symbol align) -> [untyped, Box]
-
-    # The line, by its #name, standing where +boxes+ places its box.
-    def lines: (Hash[untyped, Box] boxes) -> Hash[untyped, Line]
-
-    # The line moved so that its box is +place+: starting at its left
-    # edge, its baseline as far below the place's top as the box's top
-    # is above the baseline.
-    private def stand: (Box place) -> Line
-
-    private def baseline_in: (Box place) -> Float
-
-    private def block: () -> Block
-
-    # The line's box with the line on a baseline at 0, so that the
-    # baseline is the place's top less the box's y, to the last bit.
-    private def reach: () -> Box
+    private def kind: () -> String
   end
 end

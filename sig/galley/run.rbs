@@ -8,7 +8,7 @@ module Galley
   # Private to Galley: a caller can't name it.
   class Run < Data
     # The run of +blocks+' heights and gaps, in order.
-    def self.of: (Array[_Stacked] blocks) -> Run
+    def self.of: (Array[Block] blocks) -> Run
 
     # A run of +lengths+, each after the gap of the same place in +gaps+;
     # the first gap is left out.

@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Galley
+  # The box that a line stands by in a Stack, its capitals' (Line#caps) or
+  # its line box (Line#box): how tall and wide it is, and where the line
+  # stands when the box goes in a place.
+  #
+  # Private to Galley: a caller can't name it.
+  class Footing < Data
+    # The box of +line+ that +by+ says.
+    def self.new: (Line line, :caps | :box by) -> instance
+
+    def initialize: (Line line, :caps | :box by) -> void
+
+    # The line.
+    attr_reader line: Line
+
+    # Which of its boxes the line stands by: +:caps+ or +:box+.
+    attr_reader by: :caps | :box
+
+    # How tall the box is.
+    def height: () -> Float
+
+    # How wide the box is.
+    def width: () -> Float
+
+    # The line moved so that its box is +place+: starting at its left
+    # edge, its baseline as far below the place's top as the box's top
+    # is above the baseline.
+    def line_in: (Box place) -> Line
+
+    private def baseline_in: (Box place) -> Float
+
+    # The box with the line on a baseline at 0, so that the baseline is
+    # the place's top less the box's y, to the last bit.
+    private def reach: () -> Box
+  end
+end

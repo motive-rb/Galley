@@ -19,14 +19,14 @@ module Galley
     # taller than the #space, and none of them is wider than it, both
     # within Stack::SLACK, so that sizes that add up to the space's with a
     # little rounding fit.
-    def holds?: (Array[_Stacked] blocks) -> bool
+    def holds?: (Array[Block] blocks) -> bool
 
     # Whether +blocks+, their heights and the gaps between them, are no
     # taller than the #space, within Stack::SLACK.
-    def deep_enough?: (Array[_Stacked] blocks) -> bool
+    def deep_enough?: (Array[Block] blocks) -> bool
 
     # Whether +block+ is no wider than the #space, within Stack::SLACK.
-    def wide_enough?: (_Stacked block) -> bool
+    def wide_enough?: (Block block) -> bool
 
     # How wide a thing in the room may be: the #space's width and
     # Stack::SLACK.

@@ -175,12 +175,12 @@ module Galley
     # width, holds 0. The line's text, #left, and #baseline don't matter.
     def columns_within: (Float room) -> Integer
 
-    # The line as one thing in a Stack, among blocks or other lines, named
-    # +name+ and +gap+ below the thing before it. The stack places the
-    # box of the line's capitals (+by+ +:caps+), so that the gap runs to
-    # the top of the capitals, or its line box (+:box+), and Places#lines
-    # has the line standing where that box goes.
-    def block: (untyped name, by: :caps | :box, ?gap: Float) -> _Stacked
+    # The line as a Block, one thing in a Stack among others, named +name+
+    # and +gap+ below the thing before it, as tall and as wide as the box of
+    # the line's capitals (+by+ +:caps+), so that the gap runs to the top of
+    # the capitals, or as its line box (+:box+). Places#lines has the line
+    # standing where the stack puts the block.
+    def block: (untyped name, by: :caps | :box, ?gap: Float) -> Block
 
     private def stance: () -> Stance
   end

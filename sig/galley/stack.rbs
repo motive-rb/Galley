@@ -56,7 +56,7 @@ module Galley
 
     # The places of +blocks+, in order, as sized at +scale+, and each line
     # among them standing in its place (Places#lines).
-    def place: (Array[_Stacked] blocks, ?scale: Float) -> Places
+    def place: (Array[Block] blocks, ?scale: Float) -> Places
 
     # The places of the blocks that +blocks+ gives for a scale, at the
     # largest of +scales+ they fit at, with as few blocks dropped as that
@@ -64,7 +64,7 @@ module Galley
     # of +scales+, or such blocks are too tall together, the places are at
     # that scale and don't fit (Places#fits?). One that's too wide costs no
     # other block its place.
-    def fit: (Array[Float] scales) { (Float scale) -> Array[_Stacked] } -> Places
+    def fit: (Array[Float] scales) { (Float scale) -> Array[Block] } -> Places
 
     # Each of +lines+, by name, standing where the stack puts it: one under
     # another, each +gap+ below the one before, each across the space as
@@ -76,16 +76,16 @@ module Galley
 
     private def room: () -> Room
 
-    private def placing: (Array[_Stacked] blocks, Hash[untyped, Box] boxes, Float scale) -> Places
+    private def placing: (Array[Block] blocks, Hash[untyped, Box] boxes, Float scale) -> Places
 
-    private def standing: (Array[_Stacked] blocks, Hash[untyped, Box] boxes) -> Hash[untyped, Line]
+    private def standing: (Array[Block] blocks, Hash[untyped, Box] boxes) -> Hash[untyped, Line]
 
-    private def boxes: (Array[_Stacked] blocks) -> Hash[untyped, Box]
+    private def boxes: (Array[Block] blocks) -> Hash[untyped, Box]
 
-    private def placed: (Array[_Stacked] blocks, Array[Float] tops) -> Hash[untyped, Box]
+    private def placed: (Array[Block] blocks, Array[Float] tops) -> Hash[untyped, Box]
 
     private def across: () -> Span
 
-    private def tops: (Array[_Stacked] blocks) -> Array[Float]
+    private def tops: (Array[Block] blocks) -> Array[Float]
   end
 end
