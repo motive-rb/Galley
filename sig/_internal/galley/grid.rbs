@@ -3,20 +3,24 @@
 
 module Galley
   class Grid
-    private def self.new: (across: Pitch, down: Pitch, columns: Integer) -> instance
+    private def self.new: (cell: Box, columns: Integer, gap: Float) -> instance
                         | ...
 
-    # The grid whose columns go along `across` and whose rows go along `down`,
-    # in rows of `columns`. Grid.of makes one from its first cell.
-    def initialize: (across: Pitch, down: Pitch, columns: Integer) -> void
+    # The grid whose first cell is `cell`, in rows of `columns`, its cells
+    # `gap` apart. Grid.of makes one.
+    def initialize: (cell: Box, columns: Integer, gap: Float) -> void
 
-    # The columns.
-    private attr_reader across: Pitch
+    # The columns as a Pitch, from the first cell across.
+    private def across: () -> Pitch
 
-    # The rows.
-    private attr_reader down: Pitch
+    # The rows as a Pitch, from the first cell down.
+    private def down: () -> Pitch
 
-    # How many cells a row holds.
-    private attr_reader columns: Integer
+    # The grid moved so that `count` of its columns, gaps and all, are
+    # centered on `point` across.
+    private def moved: (Float point, Integer count) -> Grid
+
+    # The grid whose first cell is where the two pitches begin.
+    private def beginning: (Pitch columns_pitch, Pitch rows_pitch) -> Grid
   end
 end

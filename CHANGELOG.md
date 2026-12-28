@@ -7,8 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `Galley::Grid#cell`, `#columns`, and `#gap`: the grid's first cell, how many cells a row holds, and how far apart they are.
+
 ### Changed
 
+- **Breaking:** A `Galley::Grid` is those three. It prints them, `to_h` and pattern matching give them, and `with` takes them, where all of these had `across`, `down`, and `columns`.
 - **Breaking:** The block of a line is equal to another only when their lines are, they stand by the same box, and their measures are the same. Blocks of two different lines with the same measures were equal, so `uniq` dropped one of them.
 
 ## [0.7.2] - 2026-12-28

@@ -11,6 +11,16 @@ class GridTest < Minitest::Test
   # Tiles 100 wide and 50 tall, 10 apart, the first at 20, 30.
   TILES = Grid.of(Box.new(x: 20.0, y: 30.0, width: 100.0, height: 50.0), columns: 3, gap: 10.0)
 
+  def test_a_grid_is_its_first_cell_its_columns_and_its_gap = assert_equal({ cell: Box.new(x: 20.0, y: 30.0, width: 100.0, height: 50.0), columns: 3, gap: 10.0 }, TILES.to_h)
+
+  def test_a_grid_answers_each_of_them = assert_equal [100.0, 3, 10.0], [TILES.cell.width, TILES.columns, TILES.gap]
+
+  def test_a_grid_matches_a_pattern_of_them = assert_pattern { TILES => { cell: Box, columns: 3, gap: 10.0 } }
+
+  def test_a_grid_prints_them = assert_equal "#<data Galley::Grid cell=#{TILES.box(0, 0).inspect}, columns=3, gap=10.0>", TILES.inspect
+
+  def test_a_grid_made_from_what_another_answers_is_one_key_of_a_hash_with_it = assert_equal 1, [TILES, Grid.of(TILES.cell, columns: TILES.columns, gap: TILES.gap)].uniq.size
+
   def test_cells_go_a_cell_and_a_gap_apart_across_and_down = assert_equal Box.new(x: 240.0, y: 90.0, width: 100.0, height: 50.0), TILES.box(2, 1)
 
   def test_names_fill_rows_of_its_columns_from_the_top_left

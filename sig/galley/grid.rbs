@@ -5,12 +5,25 @@ module Galley
   # Cells of one size in rows of #columns, each a cell and a gap from the
   # one before it, across and down, such as the tiles of a menu, the keys
   # of a keypad, or the characters of monospaced text.
+  #
+  # A grid is its first #cell, its #columns, and its #gap. It prints them,
+  # `to_h` and pattern matching give them, and two grids with the same ones
+  # are equal.
   class Grid < Data
     # The grid whose first cell is +cell+, in rows of +columns+, its cells
     # +gap+ apart across and down.
     def self.of: (Box cell, columns: Integer, ?gap: Float) -> Grid
 
     private def self.new: () -> bot
+
+    # The first cell, at column 0 and row 0.
+    attr_reader cell: Box
+
+    # How many cells a row holds.
+    attr_reader columns: Integer
+
+    # How far each cell is from the one before it, across and down.
+    attr_reader gap: Float
 
     # The cell at +column+ and +row+, from 0.
     def box: (Integer column, Integer row) -> Box
