@@ -6,7 +6,7 @@ module Galley
   #
   # Private to Galley: a caller can't name it.
   class Reading < Data
-    # Matches a word: what stands between spaces.
+    # Matches a word: what stands between spaces at which a line may break.
     #
     # Private to Galley: a caller can't name it.
     WORD: Regexp

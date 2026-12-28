@@ -24,7 +24,21 @@ class WordsTest < Minitest::Test
 
   def test_where_the_line_moves_its_words_move = assert_equal [[420.0, 470.0], [440.0, 570.0]], [CAPTION, CAPTION.at(120.0, baseline: 600.0)].map { |line| line.words[2].box.then { [it.x, it.y] } }
 
-  def test_however_many_spaces_there_are_and_of_whatever_kind_they_only_part_words = assert_equal({ "10" => [2.0, 4.0], "km" => [5.0, 7.0], "剣" => [8.0, 9.0], "a" => [12.0, 13.0] }, across("  10\u00A0km\u3000剣 \n a "))
+  def test_however_many_spaces_there_are_and_of_whatever_width_they_only_part_words = assert_equal({ "10" => [2.0, 4.0], "km" => [5.0, 7.0], "剣" => [8.0, 9.0], "a" => [12.0, 13.0] }, across("  10\u2003km\u3000剣 \n a "))
+
+  def test_what_a_no_break_space_joins_is_one_word_with_a_box_around_all_of_it = ["\u00A0", "\u2007", "\u202F"].each do |space|
+    assert_equal({ "10#{space}km" => [0.0, 5.0], "Bonjour#{space}!" => [6.0, 15.0] }, across("10#{space}km Bonjour#{space}!"))
+  end
+
+  # The words of a line are what a paragraph can break lines between, so in a
+  # space with room for none of them, each is alone on a line.
+  def test_a_word_is_what_a_paragraph_keeps_on_one_line
+    text = "«\u00A0Bonjour\u00A0!\u00A0» dit-il\u202F:\u300010\u00A0km\u2003en 2\u202Fh"
+    set = Paragraph.new(font: SANS, string: text).in(Box.new(x: 0.0, y: 0.0, width: 1.0, height: 1.0))
+
+    assert_equal set.lines.map { it.texts.fetch(:text).string }, Line.of(SANS, text).words.map(&:string)
+    assert_equal set.words.map(&:string), Line.of(SANS, text).words.map(&:string)
+  end
 
   def test_a_line_without_words_has_none = assert_equal [[], []], ["", "  "].map { Line.of(SANS, it).words }
 
@@ -42,6 +56,8 @@ class WordsTest < Minitest::Test
   def test_a_word_set_in_several_texts_is_one_word = assert_equal %w[A Cutter now], CUTTER.words.map(&:string)
 
   def test_a_word_set_in_several_texts_has_one_box_as_tall_as_the_line_box = assert_equal Box.new(x: 40.0, y: -60.0, width: 140.0, height: 80.0), CUTTER.words[1].box
+
+  def test_a_no_break_space_in_a_text_between_two_others_joins_their_words = assert_equal ["10\u00A0km"], Line.new(texts: { number: Text.new(SANS, "10"), space: Text.new(SANS, "\u00A0"), unit: Text.new(SANS, "km") }).words.map(&:string)
 
   def test_a_space_in_a_text_between_two_others_parts_their_words = assert_equal %w[a b c], Line.new(texts: { a: Text.new(SANS, "a"), space: Text.new(SANS, " "), b: Text.new(SANS, "b "), c: Text.new(SANS, "c") }).words.map(&:string)
 

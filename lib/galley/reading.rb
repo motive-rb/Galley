@@ -5,7 +5,7 @@
 
 module Galley
   class Reading < Data.define(:text, :first, :start)
-    WORD = /[^[:space:]]+/
+    WORD = /(?:(?!#{Spaces::BREAKING}).)+/m
     private_constant :WORD
 
     def words = Bidi.new(parts, across).placed

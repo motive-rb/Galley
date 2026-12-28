@@ -12,7 +12,8 @@ module Galley
 
     def initialize: (String string, Box box, Spelling spelling, Integer first) -> void
 
-    # The word's characters, the punctuation beside them included.
+    # The word's characters, with the punctuation beside them and any no-break
+    # space among them.
     attr_reader string: String
 
     # Where the word stands: as wide as its font measures it, and as tall as the
@@ -26,7 +27,8 @@ module Galley
     # How many characters of the line are before the word.
     private attr_reader first: Integer
 
-    # The word's letters, in order, where they stand in the line.
+    # The word's letters, in order, where they stand in the line, any no-break
+    # space among them included.
     #
     #     line.words[2].letters[0].box
     #

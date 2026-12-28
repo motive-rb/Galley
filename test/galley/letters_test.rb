@@ -26,6 +26,8 @@ class LettersTest < Minitest::Test
 
   def test_a_word_has_the_line_s_letters_that_are_in_it = assert_equal [LINE.letters[3..5], ["A", "V", "A"]], [LINE.words[1].letters, LINE.words[1].letters.map(&:string)]
 
+  def test_a_word_s_letters_include_a_no_break_space_in_it = assert_equal ["1", "0", "\u00A0", "k", "m"], Line.of(FONT, "at 10\u00A0km").words[1].letters.map(&:string)
+
   def test_a_letter_that_stands_for_several_characters_counts_as_one = assert_equal %w[fi n], LINE.words[2].letters.map(&:string)
 
   # A pair in two texts isn't kerned.

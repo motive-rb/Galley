@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `Galley::Line#words` and `Galley::SetParagraph#words` answer what a no-break space joins as one word, with one box around all of it, as a line keeps it together. "10 km" and "Bonjour !", each with a no-break space in it, were two words each. The word's letters include the space.
+
 ## [0.5.1] - 2026-12-28
 
 ### Changed
