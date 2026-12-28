@@ -39,6 +39,8 @@ module Galley
     # it, though, so a block that makes the spaces between two words one, as
     # Wrap does, does it here too.
     #
+    # Your block gets strings in UTF-8, whatever encoding `text` is in.
+    #
     # A line break in the text stays, and so does a blank line. No text makes no
     # lines.
     #

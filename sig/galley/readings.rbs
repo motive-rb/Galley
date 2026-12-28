@@ -25,6 +25,8 @@ module Galley
     # How many characters are in the texts before the one named `name`.
     private def before: (untyped name) -> Integer
 
+    # The texts by name, each in UTF-8, since Ruby can't match a pattern that has
+    # characters outside ASCII against text in another encoding.
     private def by_name: () -> Hash[untyped, Text]
   end
 end

@@ -72,6 +72,12 @@ class LettersTest < Minitest::Test
 
   def test_a_letter_placed_by_width_keeps_the_marks_that_combine_with_it = assert_equal ["か\u3099", "a"], Line.of(LettersByWidth.new(Fonts::Sans.new(20.0)), "か\u3099a").letters.map(&:string)
 
+  def test_letters_in_another_encoding_are_those_of_the_text_in_utf_8 = [Encoding::ISO_8859_1, Encoding::UTF_16LE].each do |encoding|
+    line = Line.of(LettersByWidth.new(Fonts::Sans.new(20.0)), "un café".encode(encoding))
+
+    assert_equal ["café", %w[c a f é]], [line.letters[3..].string, line.words[1].letters.map(&:string)]
+  end
+
   def test_letters_by_width_measure_as_their_font_does
     line = Line.of(BY_WIDTH, "AV A")
 

@@ -36,4 +36,11 @@ class WrapTest < Minitest::Test
   def test_a_word_too_wide_never_breaks_before_a_combining_mark = assert_equal %W[caf e\u0301], Wrap.within(4, &:size).broken("cafe\u0301")
 
   def test_a_hanging_line_keeps_its_indent_on_every_line_it_breaks_into = assert_equal ["  Permission is", "  granted"], MONO.with(room: 170).hanging("  Permission is granted")
+
+  def test_hanging_lines_are_in_utf_8_whatever_encoding_the_line_is_in = [Encoding::ISO_8859_1, Encoding::UTF_16LE].each do |encoding|
+    lines = MONO.hanging("  un café noir".encode(encoding))
+
+    assert_equal ["  un café", "  noir"], lines
+    assert_equal [Encoding::UTF_8], lines.map(&:encoding).uniq
+  end
 end

@@ -40,6 +40,12 @@ class WordsTest < Minitest::Test
     assert_equal set.words.map(&:string), Line.of(SANS, text).words.map(&:string)
   end
 
+  def test_words_in_another_encoding_are_those_of_the_text_in_utf_8 = [Encoding::ISO_8859_1, Encoding::UTF_16LE].each do |encoding|
+    assert_equal({ "un" => [0.0, 2.0], "café" => [3.0, 7.0] }, across("un café".encode(encoding)))
+  end
+
+  def test_a_word_set_in_texts_of_several_encodings_is_one_word = assert_equal ["été"], Line.new(texts: { start: Text.new(SANS, "ét"), end: Text.new(SANS, "é".encode(Encoding::ISO_8859_1)) }).words.map(&:string)
+
   def test_a_line_without_words_has_none = assert_equal [[], []], ["", "  "].map { Line.of(SANS, it).words }
 
   # The space and the "A" are 3 closer together, and so are the "V" and the

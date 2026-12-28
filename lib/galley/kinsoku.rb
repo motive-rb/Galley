@@ -8,6 +8,6 @@ module Galley
     NOT_AT_START = "、。，．・：；？！ー～）」』】〕〉》｝］」ゝゞヽヾぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ)]}”’,.!?:;"
     NOT_AT_END = "（「『【〔〈《｛［(“‘[{"
 
-    def self.lines(text, &wrap) = text.lines(chomp: true).flat_map { Trial.new(wrap).lines(it) }
+    def self.lines(text, &wrap) = text.encode(Encoding::UTF_8).lines(chomp: true).flat_map { Trial.new(wrap).lines(it) }
   end
 end

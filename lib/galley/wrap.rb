@@ -13,7 +13,7 @@ module Galley
 
     def broken(text) = lines(text).flat_map { filled(Piece.new("", it).within(measure)) }
 
-    def hanging(line) = Hang.new(self, line).lines
+    def hanging(line) = Hang.new(self, line.encode(Encoding::UTF_8)).lines
 
     private def filled(pieces) = Filling.lines(pieces, measure)
 

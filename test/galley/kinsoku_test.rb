@@ -58,5 +58,9 @@ class KinsokuTest < Minitest::Test
 
   def test_a_line_break_in_the_text_stays_and_so_does_a_blank_line = assert_equal ["カード", "", "", "を引く"], Kinsoku.lines("カード\r\n\n \nを引く\n", &wrap(8))
 
+  def test_text_in_another_encoding_breaks_as_it_does_in_utf_8 = [Encoding::Shift_JIS, Encoding::UTF_16LE].each do |encoding|
+    assert_equal %w[カードを 1枚引 く。], lines("カードを1枚引く。".encode(encoding), 4)
+  end
+
   def test_no_text_makes_no_lines = assert_empty lines("", 4)
 end

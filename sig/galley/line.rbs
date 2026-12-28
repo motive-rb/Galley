@@ -99,7 +99,8 @@ module Galley
     #
     # A word that's set in several of the line's texts, such as one with a letter
     # in another color, is one word. An empty line has none, and neither has a line
-    # of spaces alone, unless one of them is a no-break space.
+    # of spaces alone, unless one of them is a no-break space. The words are in
+    # UTF-8, whatever encoding the line's texts are in.
     #
     #     line = Galley::Line.of(font, "Cutter releases each commit").at(100.0, baseline: 500.0)
     #     line.words[2].string  # => "each"
@@ -128,6 +129,9 @@ module Galley
     # letters stand (_LetteredFont), as a Font of Fount does. With any other
     # font, this raises NoMethodError. If that font never moves the second letter
     # of a pair, set the text in LettersByWidth instead.
+    #
+    # The letters are in UTF-8, whatever encoding the line's texts are in, and so is
+    # the text that each font gets.
     #
     # Don't use a letter's box in a script whose letters join, trade places, or go
     # from right to left, such as Arabic, Devanagari, or Hebrew. It's false there,

@@ -11,7 +11,7 @@ module Galley
 
     private def before(name) = by_name.take_while { |other, _| other != name }.sum { |_, text| text.string.size }
 
-    private def by_name = texts.by_name
+    private def by_name = texts.by_name.transform_values { it.with(string: it.string.encode(Encoding::UTF_8)) }
   end
   private_constant :Readings
 end
