@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.1] - 2026-12-30
+
 ### Added
 
 - Galley is on RubyGems.org: run `gem install galley`, or `bundle add galley` in a project with a `Gemfile`.
@@ -223,7 +225,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Galley::Wrap`: text broken into lines that fit a width, filled, balanced, or with an indent kept.
 - `Galley::Kinsoku`: Japanese line breaks fixed by the kinsoku shori rules.
 
-[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.12.0...HEAD
+[Unreleased]: https://github.com/motive-rb/Galley/compare/v0.12.1...HEAD
+[0.12.1]: https://github.com/motive-rb/Galley/releases/tag/v0.12.1
 [0.12.0]: https://github.com/motive-rb/Galley/releases/tag/v0.12.0
 [0.11.0]: https://github.com/motive-rb/Galley/releases/tag/v0.11.0
 [0.10.0]: https://github.com/motive-rb/Galley/releases/tag/v0.10.0
