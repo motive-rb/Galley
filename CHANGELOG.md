@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Galley is on RubyGems.org: run `gem install galley`, or `bundle add galley` in a project with a `Gemfile`.
+
 ## [0.12.0] - 2026-12-28
 
 ### Changed
