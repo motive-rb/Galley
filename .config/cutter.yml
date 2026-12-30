@@ -1,21 +1,17 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-# yaml-language-server: $schema=https://raw.githubusercontent.com/setdef/Cutter/ea5412b8eb13e4fa490505cbf46f12c7009a6623/schema/cutter.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/setdef/Cutter/v3.2.0/schema/cutter.schema.json
 
-# The settings of setdef/Cutter's version, release, and build cop workflows,
-# which .github/workflows/ci.yml and build-cop.yml call
-# (docs/reference/release.md and build-cop.md in Cutter, at the commit that
-# both pin).
+# The settings of setdef/Cutter's workflows, which .github/workflows/ci.yml
+# and build-cop.yml call (docs/reference/settings.md in Cutter, at the release
+# that both pin).
 
-title: Galley
-
-# Cutter writes each release's version into these lines, in a commit on trunk,
-# before the run of that commit releases it, so that the tree of each tag
-# states its version. Bundler refuses a frozen install when Gemfile.lock and
-# the gemspec state different versions of the gem. The gemspec's line is
-# declared, since Cutter's gemspec kind reads single quotes and this gemspec
-# has double quotes.
+# Cutter writes each release's version into these lines, in the commit that it
+# releases, so that the tree of each tag states its version. Bundler refuses a
+# frozen install when Gemfile.lock and the gemspec state different versions of
+# the gem. The gemspec's line is declared, since Cutter's gemspec kind reads
+# single quotes and this gemspec has double quotes.
 version-files:
   - path: galley.gemspec
     before: '.version = "'
@@ -32,5 +28,4 @@ backports:
 
 # checks.yml gives each push a separate run, so its red run shows the build cop
 # which commit broke trunk, without a bisection.
-build-cop:
-  per-push-workflow: checks.yml
+per-push-workflow: checks.yml
